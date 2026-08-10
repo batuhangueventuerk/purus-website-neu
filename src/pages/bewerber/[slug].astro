@@ -1,0 +1,220 @@
+---
+/**
+ * Stellen-Detailseite: eine statische Seite je zvoove-Stelle (LinkSlug als
+ * Routen-Parameter — bei allen Stellen eindeutig). Ansprache: Du.
+ *
+ * Der Anzeigentext kommt sanitisiert aus zvoove (Allowlist p/ul/ol/li/strong/
+ * b/br, feste Abschnitts-Überschriften). Bewerben führt auf die
+ * europersonal-Bewerbungsstrecke der Stelle; als gleichwertige Alternative
+ * steht immer die Zentrale (0611 98635-0) daneben.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CtaSchluss from '../../components/CtaSchluss.astro';
+import JobList from '../../components/jobs/JobList.astro';
+import { getJobs, formatGehalt, type Job } from '../../lib/zvoove';
+import {
+  brancheForJob,
+  standortForJob,
+  similarJobs,
+  BRANCHEN_LABELS,
+} from '../../lib/match';
+import { buildJobPosting } from '../../lib/schema';
+import { SITE } from '../../data/site';
+
+export async function getStaticPaths() {
+  const jobs = await getJobs();
+  return jobs.map((job) => ({ params: { slug: job.slug }, props: { job } }));
+}
+
+interface Props {
+  job: Job;
+}
+
+const { job } = Astro.props;
+
+// getJobs() ist memoisiert — das ist derselbe eine Listen-Fetch des Builds.
+const alleJobs = await getJobs();
+const aehnliche = similarJobs(alleJobs, job, 3);
+
+const branche = brancheForJob(job);
+const standort = standortForJob(job);
+
+const metaTeile = [
+  job.ort,
+  ...job.employmentTags,
+  ...job.scheduleTags,
+  job.gehalt ? formatGehalt(job.gehalt) : '',
+].filter(Boolean);
+
+// Standortseiten existieren für Wiesbaden und Kelsterbach; der
+// Rhein-Main-Sammler verlinkt bewusst nicht (keine eigene Seite bestätigt).
+const standortLink =
+  standort === 'wiesbaden'
+    ? { href: '/standorte/wiesbaden/', label: 'purus in Wiesbaden kennenlernen' }
+    : standort === 'kelsterbach'
+      ? { href: '/standorte/kelsterbach/', label: 'purus in Kelsterbach und am Frankfurter Flughafen kennenlernen' }
+      : null;
+
+const seitenTitel = job.ort ? `${job.titel} ${job.ort}` : job.titel;
+const bewerbenHref = job.bewerbungUrl || '/kontakt/';
+---
+
+<BaseLayout
+  title={seitenTitel}
+  description={job.metaDescription}
+  canonicalPath={`/bewerber/${job.slug}/`}
+  jsonLd={[buildJobPosting(job)]}
+>
+  <Breadcrumbs
+    items={[
+      { name: 'Startseite', path: '/' },
+      { name: 'Jobs', path: '/bewerber/' },
+      { name: job.titel, path: `/bewerber/${job.slug}/` },
+    ]}
+  />
+
+  <!-- Stellenkopf: weiß, Leitkante, Mono-Zeile mit den echten Eckdaten -->
+  <section class="stellenkopf">
+    <div class="container">
+      <div class="hero__inner">
+        {metaTeile.length > 0 && <p class="hero__fakten">{metaTeile.join(' · ')}</p>}
+        <h1>{job.titel}</h1>
+        <div class="hero__ctas">
+          <a class="btn btn--primaer btn--voll-mobil" href={bewerbenHref} rel="noopener">
+            Jetzt auf diese Stelle bewerben
+          </a>
+        </div>
+        <p class="stellenkopf__hinweis">
+          Fragen vorab? Ruf die Zentrale an:
+          <a class="mono" href={`tel:${SITE.telefon.e164}`}>{SITE.telefon.anzeige}</a>,
+          Mo.–Fr. 08:30–17:30 Uhr.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Anzeigentext: sanitisiertes zvoove-HTML mit festen Abschnitts-H2 -->
+  <section class="section--dicht">
+    <div class="container">
+      <div class="stellentext" set:html={job.beschreibungHtml} />
+
+      {(branche || standortLink) && (
+        <nav class="weiter" aria-label="Passende Seiten">
+          <h2 class="weiter__titel">Passt zu dieser Stelle</h2>
+          <ul class="weiter__liste">
+            {branche && (
+              <li>
+                <a href={`/branchen/${branche}/`}>
+                  Alle Jobs in {BRANCHEN_LABELS[branche]} ansehen
+                </a>
+              </li>
+            )}
+            {standortLink && (
+              <li>
+                <a href={standortLink.href}>{standortLink.label}</a>
+              </li>
+            )}
+          </ul>
+        </nav>
+      )}
+    </div>
+  </section>
+
+  <!-- Ähnliche Stellen: Hof-Band -->
+  {
+    aehnliche.length > 0 && (
+      <section class="section flaeche-hof">
+        <div class="container">
+          <h2 class="aehnliche-titel">Ähnliche Stellen bei purus</h2>
+          <JobList jobs={aehnliche} headingLevel="h3" />
+          <p class="aehnliche-link">
+            <a href="/bewerber/">Alle offenen Stellen ansehen</a>
+          </p>
+        </div>
+      </section>
+    )
+  }
+
+  <CtaSchluss
+    titel="Klingt nach deinem Job?"
+    text="Für den Anfang reicht dein Lebenslauf — Zeugnisse kannst du nachreichen. Deine Bewerbung landet bei Menschen, die sie auch lesen."
+    primaer={{ label: 'Jetzt auf diese Stelle bewerben', href: bewerbenHref }}
+  />
+</BaseLayout>
+
+<style>
+  .stellenkopf {
+    padding-block: var(--raum-l) var(--raum-section-dicht);
+  }
+
+  .stellenkopf h1 {
+    font-size: var(--text-3xl);
+    margin-bottom: var(--raum-m);
+  }
+
+  .stellenkopf__hinweis {
+    margin-top: var(--raum-m);
+    color: var(--schiefer);
+    font-size: var(--text-s);
+  }
+
+  /* Anzeigentext: Typografie für das sanitisierte Fremd-HTML (set:html
+     bekommt keine Astro-Scoping-Attribute, daher :global). */
+  .stellentext {
+    max-width: 46rem;
+  }
+
+  .stellentext :global(h2) {
+    font-size: var(--text-xl);
+    margin-top: var(--raum-l);
+    margin-bottom: var(--raum-s);
+  }
+
+  .stellentext :global(p) {
+    margin-bottom: var(--raum-s);
+  }
+
+  .stellentext :global(ul),
+  .stellentext :global(ol) {
+    margin-bottom: var(--raum-s);
+    padding-left: 1.25rem;
+    display: grid;
+    gap: var(--raum-2xs);
+  }
+
+  .stellentext :global(li) {
+    max-width: 60ch;
+  }
+
+  /* Weiterführende Links */
+  .weiter {
+    margin-top: var(--raum-xl);
+    border-top: 1px solid var(--linie-leicht); /* dekorativer Trenner */
+    padding-top: var(--raum-m);
+  }
+
+  .weiter__titel {
+    font-size: var(--text-l);
+    margin-bottom: var(--raum-s);
+  }
+
+  .weiter__liste {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .weiter__liste a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-min);
+  }
+
+  .aehnliche-titel {
+    margin-bottom: var(--raum-l);
+  }
+
+  .aehnliche-link {
+    margin-top: var(--raum-m);
+  }
+</style>

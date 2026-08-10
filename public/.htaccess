@@ -1,0 +1,43 @@
+# ============================================================================
+# purus.de — Apache-Konfiguration (DomainFactory-Hosting)
+# Statischer Astro-Build; PHP laeuft nur fuer /api/kontakt.php.
+# ============================================================================
+
+# ---- Fehlerseite ----------------------------------------------------------
+ErrorDocument 404 /404.html
+
+# ---- Kanonische Domain: https://www.purus.de erzwingen (301) --------------
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # http -> https und nicht-www -> www in einem einzigen Redirect
+  RewriteCond %{HTTPS} off [OR]
+  RewriteCond %{HTTP_HOST} !^www\. [NC]
+  RewriteCond %{HTTP_HOST} ^(?:www\.)?(.+)$ [NC]
+  RewriteRule ^ https://www.%1%{REQUEST_URI} [R=301,L]
+</IfModule>
+
+# ---- Security-Header ------------------------------------------------------
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+
+  # Astro-Assets tragen einen Content-Hash im Dateinamen und aendern sich
+  # nie -> unbegrenzt cachen.
+  <If "%{REQUEST_URI} =~ m#^/_astro/#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+</IfModule>
+
+# ---- 301-Redirect-Map: alte TYPO3-URLs ------------------------------------
+# TODO: Vor Livegang die Pfade der alten TYPO3-Site erfassen (Sitemap,
+# Suchkonsole, Analytics) und hier je Pfad einen 301 eintragen, damit
+# Rankings und Bookmarks nicht ins Leere laufen. Muster (auskommentiert):
+#
+# Redirect permanent /unternehmen/wir.html /ueber-uns/
+# Redirect permanent /dienstleistungen/personal-services.html /unternehmen/personal-services/
+# Redirect permanent /dienstleistungen/gebaeudereinigung.html /unternehmen/facility-services/
+# Redirect permanent /jobs.html /bewerber/
+# Redirect permanent /kontakt.html /kontakt/

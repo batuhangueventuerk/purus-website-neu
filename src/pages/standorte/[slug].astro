@@ -1,0 +1,391 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CtaSchluss from '../../components/CtaSchluss.astro';
+import JobListeKompakt from '../../components/JobListeKompakt.astro';
+import { STANDORT_SEITEN, type StandortSeite } from '../../data/standorte';
+import { BEREICHE, type Bereich } from '../../data/services';
+import { STANDORTE, SITE } from '../../data/site';
+import { buildLocalBusiness } from '../../lib/schema';
+import { getJobs } from '../../lib/zvoove';
+import { matchJobsToStandort } from '../../lib/match';
+
+export function getStaticPaths() {
+  return STANDORT_SEITEN.map((seite) => ({
+    params: { slug: seite.slug },
+    props: { seite },
+  }));
+}
+
+interface Props {
+  seite: StandortSeite;
+}
+
+const { seite } = Astro.props;
+
+// Ein memoisierter Fetch pro Build; disjunkte Standort-Zuordnung via match.ts.
+const jobs = await getJobs();
+const standortJobs = matchJobsToStandort(jobs, seite.slug);
+
+// NAP aus der zentralen Quelle (site.ts) — nur für echte Standorte vorhanden.
+const napStandort = STANDORTE.find((s) => s.id === seite.slug);
+
+// LocalBusiness-JSON-LD NUR für Wiesbaden und Kelsterbach. Das Einsatzgebiet
+// Rhein-Main hat keine eigene Adresse — eine Region ist kein LocalBusiness,
+// dort bleibt es bei der BreadcrumbList (kommt aus der Breadcrumbs-Komponente).
+const jsonLd = !seite.isRegion && napStandort ? [buildLocalBusiness(napStandort)] : [];
+
+// Bereiche vor Ort aus der zentralen Quelle (services.ts).
+const bereiche = seite.bereiche.slugs
+  .map((slug) => BEREICHE.find((bereich) => bereich.slug === slug))
+  .filter((bereich): bereich is Bereich => bereich !== undefined);
+
+// Route-Link statt Karten-Embed (Designsystem §8.12, kein externer Embed).
+const mapsUrl = napStandort
+  ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+      `purus AG, ${napStandort.strasse}, ${napStandort.plz} ${napStandort.ort}`,
+    )}`
+  : null;
+---
+
+<BaseLayout
+  title={seite.title}
+  description={seite.description}
+  canonicalPath={seite.pfad}
+  jsonLd={jsonLd}
+>
+  <Breadcrumbs
+    items={[
+      { name: 'Startseite', path: '/' },
+      { name: 'Standorte', path: '/standorte/' },
+      { name: seite.name, path: seite.pfad },
+    ]}
+  />
+
+  <!-- Einleitung: neutral, keine direkte Anrede -->
+  <section class="hero hero--unterseite">
+    <div class="container">
+      <div class="hero__inner">
+        <p class="hero__fakten">{seite.fakten}</p>
+        <h1>{seite.h1}</h1>
+        <p class="lead">{seite.einleitung}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- NAP: Adresse, Telefon, Mail, Geschäftszeiten — an der Leitkante -->
+  <section class="section--dicht">
+    <div class="container section-rand">
+      <div class="section-rand__rand">
+        <h2 class="leitkante">{seite.erreichbarkeit.titel}</h2>
+      </div>
+      <div class="section-rand__inhalt">
+        <div class="nap">
+          {napStandort ? (
+            <address class="standort__adresse">
+              <strong class="nap__name">purus AG</strong><br />
+              {napStandort.strasse}<br />
+              {napStandort.plz} {napStandort.ort}
+            </address>
+          ) : (
+            <address class="standort__adresse">
+              <strong class="nap__name">purus AG — Zentrale</strong><br />
+              {STANDORTE[0].strasse}<br />
+              {STANDORTE[0].plz} {STANDORTE[0].ort}
+            </address>
+          )}
+          <div class="standort__kontakt">
+            <a href={`tel:${SITE.telefon.e164}`}>Telefon: {SITE.telefon.anzeige}</a>
+            <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+            <span class="mono nap__zeiten">Geschäftszeiten: {SITE.oeffnungszeiten.anzeige}</span>
+          </div>
+          <p class="nap__hinweis">{seite.erreichbarkeit.text}</p>
+          {mapsUrl && (
+            <a class="nap__route" href={mapsUrl} rel="noopener">
+              Route in Google Maps öffnen
+            </a>
+          )}
+          <!-- [PLATZHALTER: Anfahrtsbeschreibung ergänzen — ÖPNV-Anbindung,
+               Parkmöglichkeiten und Autobahn-Anschluss vor Livegang
+               verifizieren, nichts schätzen.] -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Nur rhein-main: die Region in echten Einsatzorten -->
+  {seite.einsatzorte && (
+    <section class="section flaeche-hof">
+      <div class="container section-rand">
+        <div class="section-rand__rand">
+          <h2 class="leitkante">{seite.einsatzorte.titel}</h2>
+        </div>
+        <div class="section-rand__inhalt">
+          <p class="einsatzorte-intro">{seite.einsatzorte.intro}</p>
+          <ul class="leitliste einsatzorte">
+            {seite.einsatzorte.orte.map((eintrag) => (
+              <li class="einsatzorte__eintrag">
+                <p class="einsatzorte__ort">{eintrag.ort}</p>
+                <p class="einsatzorte__text">{eintrag.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Block Bewerber (durchgehend Du) — Job-Karten auf Hof-Grund -->
+  <section
+    class:list={['section', 'zielblock', { 'flaeche-hof': !seite.einsatzorte }]}
+  >
+    <div class="container">
+      <p class="eyebrow">Für Bewerber</p>
+      <h2>{seite.bewerber.titel}</h2>
+      {seite.bewerber.absaetze.map((absatz) => (
+        <p class="zielblock__absatz">{absatz}</p>
+      ))}
+      <div class:list={['jobs-wrap', { 'jobs-wrap--rahmen': seite.einsatzorte }]}>
+        <JobListeKompakt jobs={standortJobs} leerHinweis={seite.bewerber.jobsLeerHinweis} />
+      </div>
+      {seite.bewerber.jobsNachsatz && (
+        <p class="zielblock__absatz zielblock__absatz--nachsatz">{seite.bewerber.jobsNachsatz}</p>
+      )}
+      <a class="btn btn--primaer btn--voll-mobil" href="/bewerber/">
+        {seite.bewerber.ctaLabel}
+      </a>
+    </div>
+  </section>
+
+  <!-- Block Unternehmen (durchgehend Sie) -->
+  <section class="section zielblock">
+    <div class="container section-rand">
+      <div class="section-rand__rand">
+        <p class="eyebrow">Für Unternehmen</p>
+        <h2 class="leitkante">{seite.unternehmen.titel}</h2>
+      </div>
+      <div class="section-rand__inhalt">
+        {seite.unternehmen.absaetze.map((absatz) => (
+          <p class="zielblock__absatz">{absatz}</p>
+        ))}
+        <a class="btn btn--sekundaer btn--voll-mobil" href="/kontakt/">
+          {seite.unternehmen.ctaLabel}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bereiche vor Ort: Leitlinien-Logik, keine Karten -->
+  <section class="section--dicht flaeche-hof">
+    <div class="container">
+      <h2 class="bereiche-titel">{seite.bereiche.titel}</h2>
+      <p class="bereiche-intro">{seite.bereiche.intro}</p>
+      <ul class="leitliste bereiche-liste">
+        {bereiche.map((bereich) => (
+          <li class="bereiche-liste__eintrag">
+            <p class="bereiche-liste__name">
+              <a href={bereich.pfad}>{bereich.name}</a>
+            </p>
+            <p class="bereiche-liste__meta mono">seit {bereich.seit}</p>
+            <p class="bereiche-liste__text">{bereich.teaser}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Zusatzabschnitt: Geschichte / Zusammenspiel / Anbindung -->
+  <section class="section--dicht extra">
+    <div class="container">
+      <h2>{seite.extra.titel}</h2>
+      {seite.extra.absaetze.map((absatz) => (
+        <p class="extra__absatz">{absatz}</p>
+      ))}
+      {seite.extra.link && (
+        <a class="extra__link" href={seite.extra.link.pfad}>{seite.extra.link.label}</a>
+      )}
+    </div>
+  </section>
+
+  <CtaSchluss
+    titel={seite.ctaSchluss.titel}
+    text={seite.ctaSchluss.text}
+    primaer={seite.ctaSchluss.primaer}
+    sekundaer={seite.ctaSchluss.sekundaer}
+  />
+</BaseLayout>
+
+<style>
+  .hero--unterseite {
+    padding-block: var(--raum-section-dicht) var(--raum-section);
+  }
+
+  .hero--unterseite h1 {
+    font-size: var(--text-3xl);
+  }
+
+  @media (min-width: 56.25em) {
+    .section-rand__inhalt {
+      grid-column: 3;
+    }
+  }
+
+  /* NAP-Block */
+  .nap {
+    display: grid;
+    gap: var(--raum-m);
+    justify-items: start;
+  }
+
+  .nap__name {
+    font-family: var(--font-display);
+    font-variation-settings: 'wdth' 115;
+    font-stretch: var(--display-stretch);
+    font-weight: 660;
+    font-size: var(--text-l);
+    color: var(--tinte);
+  }
+
+  .nap__zeiten {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-min);
+    color: var(--schiefer);
+  }
+
+  .nap__hinweis {
+    color: var(--schiefer);
+    max-width: 60ch;
+  }
+
+  .nap__route {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-min);
+    font-weight: 600;
+  }
+
+  /* Einsatzorte (nur rhein-main) */
+  .einsatzorte-intro {
+    color: var(--schiefer);
+    margin-bottom: var(--raum-l);
+  }
+
+  .einsatzorte__eintrag {
+    display: grid;
+    gap: var(--raum-2xs);
+  }
+
+  .einsatzorte__ort {
+    font-weight: 600;
+    font-size: var(--text-l);
+  }
+
+  .einsatzorte__text {
+    color: var(--schiefer);
+    max-width: 60ch;
+  }
+
+  /* Zielgruppen-Blöcke */
+  .zielblock .eyebrow {
+    margin-bottom: var(--raum-xs);
+  }
+
+  .zielblock h2 {
+    margin-bottom: var(--raum-m);
+  }
+
+  .zielblock__absatz {
+    color: var(--schiefer);
+    margin-bottom: var(--raum-m);
+    max-width: 60ch;
+  }
+
+  .zielblock__absatz--nachsatz {
+    margin-top: var(--raum-m);
+  }
+
+  .jobs-wrap {
+    margin-block: var(--raum-m) var(--raum-l);
+  }
+
+  /* Liegt der Bewerber-Block auf Weiß (rhein-main), brauchen die weißen
+     Job-Karten eine Hof-Fläche als Grund. */
+  .jobs-wrap--rahmen {
+    background: var(--hof);
+    border-radius: var(--radius-flaeche);
+    padding: clamp(0.75rem, 0.6rem + 0.75vw, 1.25rem);
+  }
+
+  .zielblock .btn {
+    margin-top: var(--raum-s);
+  }
+
+  /* Bereiche vor Ort */
+  .bereiche-titel {
+    margin-bottom: var(--raum-xs);
+  }
+
+  .bereiche-intro {
+    color: var(--schiefer);
+    margin-bottom: var(--raum-l);
+  }
+
+  .bereiche-liste__eintrag {
+    display: grid;
+    gap: var(--raum-2xs);
+  }
+
+  .bereiche-liste__name {
+    font-family: var(--font-display);
+    font-variation-settings: 'wdth' 115;
+    font-stretch: var(--display-stretch);
+    font-weight: 660;
+    font-size: var(--text-xl);
+    line-height: 1.15;
+  }
+
+  .bereiche-liste__name a {
+    color: var(--tinte);
+    text-decoration: none;
+    display: inline-flex;
+    min-height: var(--touch-min);
+    align-items: center;
+  }
+
+  .bereiche-liste__eintrag:hover .bereiche-liste__name a,
+  .bereiche-liste__eintrag:focus-within .bereiche-liste__name a {
+    color: var(--laub);
+  }
+
+  li.bereiche-liste__eintrag:hover::before,
+  li.bereiche-liste__eintrag:focus-within::before {
+    transform: scale(1.4);
+  }
+
+  .bereiche-liste__meta {
+    color: var(--schiefer);
+  }
+
+  .bereiche-liste__text {
+    color: var(--schiefer);
+    max-width: 60ch;
+  }
+
+  /* Zusatzabschnitt */
+  .extra h2 {
+    margin-bottom: var(--raum-s);
+  }
+
+  .extra__absatz {
+    color: var(--schiefer);
+    margin-bottom: var(--raum-m);
+  }
+
+  .extra__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-min);
+    font-weight: 600;
+  }
+</style>

@@ -1,0 +1,32 @@
+---
+/**
+ * Gestapelte Job-Zeilen (kein Grid — Designsystem §8.8). Alle Stellen sind
+ * echte HTML-Links und bleiben immer im DOM; der Filter blendet nur aus.
+ */
+import type { Job } from '../../lib/zvoove';
+import JobCard from './JobCard.astro';
+
+interface Props {
+  jobs: Job[];
+  id?: string;
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { jobs, id, headingLevel = 'h3' } = Astro.props;
+---
+
+{
+  jobs.length > 0 ? (
+    <ul class="job-liste" id={id}>
+      {jobs.map((job) => (
+        <JobCard job={job} headingLevel={headingLevel} />
+      ))}
+    </ul>
+  ) : (
+    <p>
+      Gerade ist hier keine Stelle ausgeschrieben. Ruf uns an unter{' '}
+      <a href="tel:+49611986350">0611 98635-0</a> — wir wissen oft schon vor der
+      Veröffentlichung, was als Nächstes gebraucht wird.
+    </p>
+  )
+}

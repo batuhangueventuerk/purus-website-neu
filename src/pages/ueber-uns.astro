@@ -1,0 +1,239 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CtaSchluss from '../components/CtaSchluss.astro';
+
+const chronik = [
+  {
+    jahr: '1987',
+    titel: 'Ein Mann, ein Mob, ein Lächeln',
+    text: 'Haci Güventürk beginnt als Student mit einfachen Reinigungsutensilien und ohne Angestellte. Was er hat, sind Sorgfalt und Verbindlichkeit — und die sprechen sich herum.',
+  },
+  {
+    jahr: '1992',
+    titel: 'Aus dem Nebenerwerb wird ein Unternehmen',
+    text: 'Gründung der purus Gebäudereinigung GmbH in Wiesbaden. Die Brüder Ahmet und Ilhami steigen ein; schon ein Jahr später arbeiten über 100 Mitarbeitende für purus. Das Unternehmen ist damit endgültig ein Familienbetrieb — im wörtlichen Sinn.',
+  },
+  {
+    jahr: '2006',
+    titel: 'Zwei neue Bereiche in einem Jahr',
+    text: 'Mit der Erlaubnis zur Arbeitnehmerüberlassung entsteht der Geschäftsbereich Personal Services. Parallel startet purus mit den Airport Services am Frankfurter Flughafen — einem Umfeld mit hohen Sicherheitsanforderungen, in dem das Unternehmen bis heute arbeitet.',
+  },
+  {
+    jahr: '2007',
+    titel: 'Umzug und TÜV-Zertifizierung',
+    text: 'purus bezieht den heutigen Hauptsitz in Wiesbaden-Schierstein. Im selben Jahr lässt das Unternehmen sein Qualitäts- und Umweltmanagement vom TÜV nach ISO 9001 und ISO 14001 zertifizieren — aus gewachsener Sorgfalt wird ein dokumentiertes System.',
+  },
+  {
+    jahr: '2009',
+    titel: 'Call Center Services',
+    text: 'Der vierte Geschäftsbereich startet mit Inbound- und Outbound-Telefonie für den Mittelstand.',
+  },
+  {
+    jahr: '2010',
+    titel: 'Die GmbH wird zur purus AG',
+    text: 'Die Rechtsform wächst mit dem Unternehmen mit. An der Führung ändert das nichts: Die Familie Güventürk bleibt am Steuer, Haci Güventürk ist bis heute Vorstandsvorsitzender.',
+  },
+  {
+    jahr: 'Heute',
+    titel: 'Vier Bereiche, zwei Standorte, ein Anspruch',
+    text: 'Über 200 Mitarbeitende sind für purus im Einsatz, mehr als 70 Unternehmen zählen zu den Kunden. Die Bereiche Personal, Facility, Airport und Call Center Services arbeiten unter einem Dach — gesteuert aus Wiesbaden und Kelsterbach.',
+  },
+];
+
+const werte = [
+  {
+    name: 'Persönlichkeit',
+    text: 'Gute Zusammenarbeit beginnt damit, Menschen und Anforderungen wirklich zu verstehen. Deshalb wählen wir Mitarbeitende danach aus, ob sie zu Team und Einsatz passen — nicht nur nach Papierform.',
+  },
+  {
+    name: 'Verbindlichkeit',
+    text: 'Wir sagen klar, was möglich ist, und halten Zusagen nachvollziehbar fest. Mit festen Ansprechpartnern statt wechselnder Zuständigkeiten.',
+  },
+  {
+    name: 'Schnelligkeit',
+    text: 'Wenn Anforderungen kurzfristig entstehen, reagieren wir strukturiert und lösungsorientiert — nicht bürokratisch.',
+  },
+  {
+    name: 'Qualität',
+    text: 'Qualität entsteht durch klare Standards, geschulte Mitarbeitende und konsequente Kontrolle, orientiert an ISO 9001 und ISO 14001.',
+  },
+  {
+    name: 'Transparenz',
+    text: 'Kunden und Mitarbeitende sollen jederzeit wissen, wie Leistungen, Prozesse und Verantwortlichkeiten organisiert sind.',
+  },
+  {
+    name: 'Verantwortung',
+    text: 'Wir übernehmen Verantwortung für Menschen, Prozesse und die Qualität unserer Arbeit — als familiengeführtes Unternehmen mit langfristigem Anspruch.',
+  },
+];
+---
+
+<BaseLayout
+  title="Über uns — Familienunternehmen seit 1987"
+  description="Vom Ein-Mann-Betrieb 1987 zur purus AG mit vier Geschäftsbereichen: die Geschichte der Familie Güventürk, sechs Werte und ein Anspruch, der geblieben ist."
+  canonicalPath="/ueber-uns/"
+>
+  <Breadcrumbs
+    items={[
+      { name: 'Startseite', path: '/' },
+      { name: 'Über uns', path: '/ueber-uns/' },
+    ]}
+  />
+
+  <!-- Einleitung: Hero-Anatomie der Unterseite -->
+  <section class="hero hero--unterseite">
+    <div class="container">
+      <div class="hero__inner">
+        <p class="hero__fakten">seit 1987 · Familie Güventürk · Wiesbaden</p>
+        <h1>Über uns: ein Familienunternehmen aus Wiesbaden</h1>
+        <p class="lead">
+          Manche Unternehmensgeschichten beginnen mit einem Businessplan. Diese
+          beginnt mit einem Mob und einem Lächeln: 1987 gründet Haci Güventürk,
+          damals knapp 21 Jahre alt und Student, in Wiesbaden einen
+          Ein-Mann-Reinigungsbetrieb. Kein Kapital im Rücken, kein Netzwerk —
+          aber der Anspruch, die Arbeit richtig zu machen. Aus diesem Anspruch
+          ist der Claim geworden, der bis heute über allem steht: Wir zeigen,
+          wie es richtig geht.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chronik: die Leitkante wörtlich als Zeitstrahl -->
+  <section class="section">
+    <div class="container section-rand">
+      <div class="section-rand__rand">
+        <h2 class="leitkante">Von 1987 bis heute</h2>
+      </div>
+      <div class="section-rand__inhalt">
+        <ol class="leitliste chronik">
+          {chronik.map((station) => (
+            <li>
+              <h3>
+                <span class="chronik__jahr">{station.jahr}</span>
+                <span class="chronik__titel">{station.titel}</span>
+              </h3>
+              <p class="chronik__text">{station.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Werte: Hof-Vollband, Textraster ohne Boxen -->
+  <section class="section flaeche-hof">
+    <div class="container section-rand">
+      <div class="section-rand__rand">
+        <h2 class="leitkante">Sechs Werte, an denen Sie uns messen können</h2>
+      </div>
+      <div class="section-rand__inhalt">
+        <p class="werte-intro">
+          Persönlich. Schnell. Verbindlich. — so lautet die Kurzformel.
+          Dahinter stehen sechs Werte, die im Alltag konkret werden:
+        </p>
+        <dl class="werte">
+          {werte.map((wert) => (
+            <div class="werte__eintrag">
+              <dt>{wert.name}</dt>
+              <dd>{wert.text}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- Familienunternehmen: dichte weiße Section -->
+  <section class="section--dicht familie">
+    <div class="container">
+      <h2>Was familiengeführt praktisch bedeutet</h2>
+      <p>
+        Es ist leicht, sich Familienunternehmen auf die Website zu schreiben.
+        Bei purus lässt es sich nachprüfen: Der Gründer führt das Unternehmen
+        bis heute, seine Brüder haben es mit aufgebaut, und Entscheidungen
+        fallen dort, wo auch die Verantwortung liegt — in Wiesbaden, nicht in
+        einer entfernten Konzernzentrale. Für Kunden heißt das: Wer Ihnen etwas
+        zusagt, kann es auch halten. Für Mitarbeitende heißt es: Ihr
+        Arbeitgeber ist eine Adresse mit Gesicht, keine Nummer in einem
+        Portfolio.
+      </p>
+    </div>
+  </section>
+
+  <CtaSchluss
+    titel="Lernen Sie uns kennen"
+    text="Am besten im Gespräch: 0611 98635-0, Montag bis Freitag von 08:30 bis 17:30 Uhr. Oder Sie sehen sich zuerst an, wofür wir stehen sollen — auf den Seiten unserer vier Geschäftsbereiche."
+    primaer={{ label: 'Kontakt aufnehmen', href: '/kontakt/' }}
+    sekundaer={{ label: 'Geschäftsbereiche ansehen', href: '/unternehmen/' }}
+  />
+</BaseLayout>
+
+<style>
+  /* Unterseiten-Hero: H1 eine Stufe kleiner als auf der Startseite */
+  .hero--unterseite {
+    padding-block: var(--raum-section-dicht) var(--raum-section);
+  }
+
+  .hero--unterseite h1 {
+    font-size: var(--text-3xl);
+  }
+
+  @media (min-width: 56.25em) {
+    .section-rand__inhalt {
+      grid-column: 3;
+    }
+  }
+
+  /* Chronik: Jahr (Mono) über der Titelzeile (Body-Schrift) */
+  .chronik h3 {
+    display: grid;
+    gap: var(--raum-2xs);
+  }
+
+  .chronik h3 .chronik__titel {
+    font-family: var(--font-body);
+    margin-top: 0;
+  }
+
+  /* Werte: zweispaltiges Textraster, bewusst keine Karten */
+  .werte-intro {
+    color: var(--schiefer);
+    margin-bottom: var(--raum-l);
+  }
+
+  .werte {
+    display: grid;
+    gap: var(--raum-l) var(--raum-xl);
+  }
+
+  @media (min-width: 37.5em) {
+    .werte {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .werte__eintrag dt {
+    font-family: var(--font-display);
+    font-variation-settings: 'wdth' 115;
+    font-stretch: var(--display-stretch);
+    font-weight: 660;
+    font-size: var(--text-l);
+    margin-bottom: var(--raum-2xs);
+  }
+
+  .werte__eintrag dd {
+    margin: 0;
+    color: var(--schiefer);
+    max-width: 55ch;
+  }
+
+  .familie h2 {
+    margin-bottom: var(--raum-s);
+  }
+
+  .familie p {
+    color: var(--schiefer);
+  }
+</style>

@@ -1,0 +1,164 @@
+---
+import { SITE } from '../data/site';
+
+const navPunkte = [
+  { label: 'Jobs', pfad: '/bewerber/' },
+  { label: 'Für Unternehmen', pfad: '/unternehmen/' },
+  { label: 'Branchen', pfad: '/branchen/' },
+  { label: 'Standorte', pfad: '/standorte/' },
+  { label: 'Über uns', pfad: '/ueber-uns/' },
+  { label: 'Kontakt', pfad: '/kontakt/' },
+];
+
+const pfad = Astro.url.pathname.endsWith('/')
+  ? Astro.url.pathname
+  : `${Astro.url.pathname}/`;
+
+function istAktiv(navPfad: string): 'page' | undefined {
+  if (pfad === navPfad) return 'page';
+  if (navPfad !== '/' && pfad.startsWith(navPfad)) return 'page';
+  return undefined;
+}
+---
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="site-header__logo" href="/" aria-label="purus AG — zur Startseite">
+      <img src="/brand/logos/purus-green.svg" alt="purus AG" width="85" height="32" />
+    </a>
+
+    <nav class="nav" aria-label="Hauptnavigation">
+      {navPunkte.map((punkt) => (
+        <a class="nav__link" href={punkt.pfad} aria-current={istAktiv(punkt.pfad)}>
+          {punkt.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="site-header__aktionen">
+      <a class="site-header__telefon mono" href={`tel:${SITE.telefon.e164}`}>
+        {SITE.telefon.anzeige}
+      </a>
+      <a class="btn btn--primaer site-header__cta" href="/bewerber/">Offene Stellen</a>
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="nav-mobil"
+        hidden
+      >
+        <span class="visually-hidden nav-toggle__label">Menü öffnen</span>
+        <svg class="nav-toggle__icon-offen" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="6" x2="20" y2="6" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="18" x2="20" y2="18" />
+        </svg>
+        <svg class="nav-toggle__icon-zu" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="6" y1="6" x2="18" y2="18" />
+          <line x1="18" y1="6" x2="6" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <nav class="nav-mobil" id="nav-mobil" aria-label="Menü">
+    {navPunkte.map((punkt) => (
+      <a href={punkt.pfad} aria-current={istAktiv(punkt.pfad)}>{punkt.label}</a>
+    ))}
+    <a class="mono" href={`tel:${SITE.telefon.e164}`}>{SITE.telefon.anzeige}</a>
+  </nav>
+
+  <noscript>
+    <style is:inline>
+      /* Ohne JS: Menü-Panel als normaler Seitenfluss unter dem Header —
+         Navigation bleibt ohne JavaScript vollständig erreichbar. */
+      .site-header {
+        height: auto;
+      }
+      .site-header .site-header__inner {
+        height: var(--header-hoehe);
+      }
+      .site-header .nav-mobil {
+        position: static;
+      }
+    </style>
+  </noscript>
+</header>
+
+<script>
+  const toggle = document.querySelector('.nav-toggle');
+  const panel = document.getElementById('nav-mobil');
+  const label = toggle?.querySelector('.nav-toggle__label');
+
+  if (toggle instanceof HTMLButtonElement && panel && label) {
+    panel.hidden = true;
+    toggle.hidden = false;
+
+    const setzeZustand = (offen: boolean) => {
+      toggle.setAttribute('aria-expanded', String(offen));
+      panel.hidden = !offen;
+      label.textContent = offen ? 'Menü schließen' : 'Menü öffnen';
+    };
+
+    toggle.addEventListener('click', () => {
+      setzeZustand(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !panel.hidden) {
+        setzeZustand(false);
+        toggle.focus();
+      }
+    });
+  }
+</script>
+
+<style>
+  .site-header__aktionen {
+    display: flex;
+    align-items: center;
+    gap: var(--raum-s);
+  }
+
+  .site-header__telefon {
+    display: none;
+    align-items: center;
+    min-height: var(--touch-min);
+    color: var(--tinte);
+    text-decoration: none;
+  }
+
+  .site-header__telefon:hover {
+    color: var(--laub);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  @media (min-width: 75em) {
+    .site-header__telefon {
+      display: inline-flex;
+    }
+  }
+
+  .nav-toggle {
+    color: var(--tinte);
+  }
+
+  /* hidden-Attribut muss gegen display-Regeln aus global.css gewinnen. */
+  .nav-toggle[hidden],
+  .nav-mobil[hidden] {
+    display: none;
+  }
+
+  .nav-toggle__icon-zu {
+    display: none;
+  }
+
+  .nav-toggle[aria-expanded='true'] .nav-toggle__icon-offen {
+    display: none;
+  }
+
+  .nav-toggle[aria-expanded='true'] .nav-toggle__icon-zu {
+    display: block;
+  }
+</style>

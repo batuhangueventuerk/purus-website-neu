@@ -1,0 +1,312 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CtaSchluss from '../../components/CtaSchluss.astro';
+import JobListeKompakt from '../../components/JobListeKompakt.astro';
+import { BRANCHEN, BEWERBUNGS_SCHRITTE, type Branche } from '../../data/branchen';
+import { BEREICHE, type Bereich } from '../../data/services';
+import { getJobs } from '../../lib/zvoove';
+import { matchJobsToBranche } from '../../lib/match';
+
+export function getStaticPaths() {
+  return BRANCHEN.map((branche) => ({
+    params: { slug: branche.slug },
+    props: { branche },
+  }));
+}
+
+interface Props {
+  branche: Branche;
+}
+
+const { branche } = Astro.props;
+
+// Ein memoisierter Fetch pro Build; die Liste zeigt echte offene Stellen.
+const jobs = await getJobs();
+const branchenJobs = matchJobsToBranche(jobs, branche.slug);
+
+// Zuständige Geschäftsbereiche aus der zentralen Quelle (services.ts).
+const bereiche = branche.bereichSlugs
+  .map((slug) => BEREICHE.find((bereich) => bereich.slug === slug))
+  .filter((bereich): bereich is Bereich => bereich !== undefined);
+---
+
+<BaseLayout
+  title={branche.title}
+  description={branche.description}
+  canonicalPath={branche.pfad}
+>
+  <Breadcrumbs
+    items={[
+      { name: 'Startseite', path: '/' },
+      { name: 'Branchen', path: '/branchen/' },
+      { name: branche.name, path: branche.pfad },
+    ]}
+  />
+
+  <!-- Einleitung: neutral, keine direkte Anrede -->
+  <section class="hero hero--unterseite">
+    <div class="container">
+      <div class="hero__inner">
+        <p class="hero__fakten">{branche.fakten}</p>
+        <h1>{branche.h1}</h1>
+        <p class="lead">{branche.einleitung}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Block 1: Für Bewerber (durchgehend Du) — Hof-Band, Job-Karten darauf -->
+  <section class="section flaeche-hof zielblock">
+    <div class="container">
+      <p class="eyebrow">Für Bewerber</p>
+      <h2>{branche.bewerber.titel}</h2>
+
+      <h3 class="jobs-titel">{branche.bewerber.jobsTitel}</h3>
+      <p class="jobs-intro">{branche.bewerber.jobsIntro}</p>
+      <JobListeKompakt jobs={branchenJobs} leerHinweis={branche.bewerber.jobsLeerHinweis} />
+      {branche.bewerber.jobsNachsatz && (
+        <p class="jobs-nachsatz">{branche.bewerber.jobsNachsatz}</p>
+      )}
+
+      <div class="abschnitte">
+        {branche.bewerber.abschnitte.map((abschnitt) => (
+          <div class="abschnitte__eintrag">
+            <h3>{abschnitt.titel}</h3>
+            <p>{abschnitt.text}</p>
+            {abschnitt.link && <a href={abschnitt.link.pfad}>{abschnitt.link.label}</a>}
+          </div>
+        ))}
+      </div>
+
+      <a class="btn btn--primaer btn--voll-mobil" href="/bewerber/">
+        {branche.bewerber.ctaLabel}
+      </a>
+    </div>
+  </section>
+
+  <!-- Bewerbungsablauf (weiter Du): echte Sequenz an der Leitkante -->
+  <section class="section">
+    <div class="container section-rand">
+      <div class="section-rand__rand">
+        <p class="eyebrow">Für Bewerber</p>
+        <h2 class="leitkante">So läuft deine Bewerbung</h2>
+      </div>
+      <div class="section-rand__inhalt">
+        <ol class="leitliste ablauf">
+          {BEWERBUNGS_SCHRITTE.map((schritt, index) => (
+            <li>
+              <h3>
+                <span class="ablauf__schritt mono">Schritt {index + 1}</span>
+                <span class="ablauf__titel">{schritt.titel}</span>
+              </h3>
+              <p class="ablauf__text">{schritt.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Block 2: Für Unternehmen (durchgehend Sie) — Hof-Band mit Randspalte -->
+  <section class="section flaeche-hof zielblock">
+    <div class="container section-rand">
+      <div class="section-rand__rand">
+        <p class="eyebrow">Für Unternehmen</p>
+        <h2 class="leitkante">{branche.unternehmen.titel}</h2>
+      </div>
+      <div class="section-rand__inhalt">
+        <div class="abschnitte abschnitte--gestapelt">
+          {branche.unternehmen.abschnitte.map((abschnitt) => (
+            <div class="abschnitte__eintrag">
+              <h3>{abschnitt.titel}</h3>
+              <p>{abschnitt.text}</p>
+              {abschnitt.link && <a href={abschnitt.link.pfad}>{abschnitt.link.label}</a>}
+            </div>
+          ))}
+        </div>
+        <a class="btn btn--sekundaer btn--voll-mobil" href="/kontakt/">
+          {branche.unternehmen.ctaLabel}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Zuständige Geschäftsbereiche: Leitlinien-Logik, keine Karten -->
+  <section class="section--dicht">
+    <div class="container">
+      <h2 class="bereiche-titel">
+        {bereiche.length === 1 ? 'Zuständiger Geschäftsbereich' : 'Zuständige Geschäftsbereiche'}
+      </h2>
+      <ul class="leitliste bereiche-liste">
+        {bereiche.map((bereich) => (
+          <li class="bereiche-liste__eintrag">
+            <p class="bereiche-liste__name">
+              <a href={bereich.pfad}>{bereich.name}</a>
+            </p>
+            <p class="bereiche-liste__meta mono">seit {bereich.seit}</p>
+            <p class="bereiche-liste__text">{bereich.teaser}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CtaSchluss
+    titel={branche.ctaSchluss.titel}
+    text={branche.ctaSchluss.text}
+    primaer={{ label: 'Offene Stellen ansehen', href: '/bewerber/' }}
+    sekundaer={{ label: 'Personal oder Services anfragen', href: '/kontakt/' }}
+  />
+</BaseLayout>
+
+<style>
+  .hero--unterseite {
+    padding-block: var(--raum-section-dicht) var(--raum-section);
+  }
+
+  .hero--unterseite h1 {
+    font-size: var(--text-3xl);
+  }
+
+  @media (min-width: 56.25em) {
+    .section-rand__inhalt {
+      grid-column: 3;
+    }
+  }
+
+  /* Zielgruppen-Blöcke: Eyebrow als Orientierung, H2 direkt darunter */
+  .zielblock .eyebrow {
+    margin-bottom: var(--raum-xs);
+  }
+
+  .zielblock h2 {
+    margin-bottom: var(--raum-l);
+  }
+
+  .jobs-titel {
+    font-size: var(--text-l);
+    margin-bottom: var(--raum-xs);
+  }
+
+  .jobs-intro {
+    color: var(--schiefer);
+    margin-bottom: var(--raum-m);
+  }
+
+  .jobs-nachsatz {
+    color: var(--schiefer);
+    margin-top: var(--raum-m);
+    max-width: 60ch;
+  }
+
+  /* Textabschnitte: zweispaltiges Raster, bewusst keine Boxen */
+  .abschnitte {
+    display: grid;
+    gap: var(--raum-l) var(--raum-xl);
+    margin-block: var(--raum-l);
+  }
+
+  @media (min-width: 37.5em) {
+    .abschnitte {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  /* Im Randspalten-Layout einspaltig lassen — die Spalte ist schmaler. */
+  .abschnitte--gestapelt {
+    grid-template-columns: 1fr;
+    margin-top: 0;
+  }
+
+  @media (min-width: 37.5em) {
+    .abschnitte--gestapelt {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .abschnitte__eintrag h3 {
+    font-size: var(--text-l);
+    margin-bottom: var(--raum-2xs);
+  }
+
+  .abschnitte__eintrag p {
+    color: var(--schiefer);
+    max-width: 55ch;
+  }
+
+  .abschnitte__eintrag a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-min);
+    font-weight: 600;
+  }
+
+  /* Bewerbungsablauf: Schritt-Nummer (Mono) über der Titelzeile */
+  .ablauf h3 {
+    display: grid;
+    gap: var(--raum-2xs);
+  }
+
+  .ablauf__schritt {
+    color: var(--laub);
+    font-weight: 500;
+  }
+
+  .ablauf__titel {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: var(--text-l);
+  }
+
+  .ablauf__text {
+    color: var(--schiefer);
+    margin-top: var(--raum-2xs);
+    max-width: 60ch;
+  }
+
+  /* Geschäftsbereichs-Verweis */
+  .bereiche-titel {
+    margin-bottom: var(--raum-l);
+  }
+
+  .bereiche-liste__eintrag {
+    display: grid;
+    gap: var(--raum-2xs);
+  }
+
+  .bereiche-liste__name {
+    font-family: var(--font-display);
+    font-variation-settings: 'wdth' 115;
+    font-stretch: var(--display-stretch);
+    font-weight: 660;
+    font-size: var(--text-xl);
+    line-height: 1.15;
+  }
+
+  .bereiche-liste__name a {
+    color: var(--tinte);
+    text-decoration: none;
+    display: inline-flex;
+    min-height: var(--touch-min);
+    align-items: center;
+  }
+
+  .bereiche-liste__eintrag:hover .bereiche-liste__name a,
+  .bereiche-liste__eintrag:focus-within .bereiche-liste__name a {
+    color: var(--laub);
+  }
+
+  li.bereiche-liste__eintrag:hover::before,
+  li.bereiche-liste__eintrag:focus-within::before {
+    transform: scale(1.4);
+  }
+
+  .bereiche-liste__meta {
+    color: var(--schiefer);
+  }
+
+  .bereiche-liste__text {
+    color: var(--schiefer);
+    max-width: 60ch;
+  }
+</style>

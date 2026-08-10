@@ -1,0 +1,1232 @@
+/* ==========================================================================
+   purus AG — Designsystem „Einsatzplan" · CSS-Fundament
+   ==========================================================================
+
+   Konzept: design/design-system.md (dort stehen These, Wireframes und
+   Komponenten-Anatomien — diese Datei ist die technische Umsetzung).
+
+   Schriften werden im BaseLayout importiert (Fontsource, npm-Pakete):
+
+     import '@fontsource-variable/archivo/wdth.css';       // Display (wdth-Achse!)
+     import '@fontsource-variable/source-sans-3';          // Body
+     import '@fontsource/ibm-plex-mono/400.css';           // Utility/Daten
+     import '@fontsource/ibm-plex-mono/500.css';
+
+   HARTE FARBREGELN (alle Kontraste gerechnet, WCAG 2.1):
+   - Markengrün #93BA4C erreicht auf Weiß nur 2,24:1 → NIE Textfarbe,
+     nur Fläche/Button/Icon/Marker. Für grünen Text ausschließlich
+     --laub (#3E5A14, 7,84:1 auf Weiß) verwenden.
+   - Auf dunklem Grund (--nacht) gilt dasselbe: grüner TEXT dort nur
+     --hellgruen (#B9D286, 9,02:1 auf Nacht). Markengrün auf Nacht nur
+     als Icon/Fläche (6,70:1, > 3:1 Grafik-Grenze).
+   - Es gibt bewusst KEINEN zweiten Farbton (kein Orange/Blau/Terracotta).
+   - --linie-leicht (1,34:1) ist rein dekorativ und darf nie eine
+     tragende Grenze (z. B. Formularfeld) markieren — dafür --linie.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Design-Tokens
+   -------------------------------------------------------------------------- */
+:root {
+  /* ---- Farbe: Marke ---- */
+  --gruen: #93ba4c;         /* Markengrün, fixiert. NUR Fläche/Button/Icon. */
+  --gruen-hover: #7fa83b;   /* Button-Hover-Fläche (Tinte darauf: 5,88:1)   */
+  --laub: #3e5a14;          /* Text-Grün/Links: 7,84:1 Weiß · 6,94:1 Hof    */
+  --hellgruen: #b9d286;     /* Text-Grün NUR auf Nacht (9,02:1); Marker     */
+
+  /* ---- Farbe: Neutral hell ---- */
+  --weiss: #ffffff;         /* Arbeitsgrund — bewusst reines Weiß, kein Creme */
+  --hof: #eff2ec;           /* helle Wechselfläche (Bänder, Job-Listen)     */
+  --tinte: #1d211c;         /* Haupttext: 16,32:1 Weiß · 7,28:1 auf Grün    */
+  --schiefer: #4a5248;      /* Sekundärtext: 8,10:1 Weiß · 7,17:1 Hof       */
+
+  /* ---- Farbe: Neutral dunkel (max. 2 Flächen/Seite: Footer, CTA-Schluss) */
+  --nacht: #232823;
+  --nacht-text: #f2f4f0;      /* 13,56:1 auf Nacht */
+  --nacht-text-soft: #c7cdc3; /*  9,25:1 auf Nacht */
+
+  /* ---- Farbe: Linien & Status ---- */
+  --linie: #69726a;         /* tragende Grenzen (Formulare): 4,98:1 Weiß    */
+  --linie-leicht: #dae0d6;  /* NUR dekorative Trenner (1,34:1)              */
+  --fehler: #a32c21;        /* Validierung: 7,14:1 Weiß · 6,32:1 Hof        */
+
+  /* ---- Typografie: Familien ---- */
+  --font-display: "Archivo Variable", "Arial Narrow", Arial, sans-serif;
+  --font-body: "Source Sans 3 Variable", "Segoe UI", Frutiger, sans-serif;
+  --font-mono: "IBM Plex Mono", "Courier New", monospace;
+
+  /* Display läuft leicht verbreitert — Beschilderungs-Charakter.
+     Nur mit Archivo Variable wirksam (wdth-Achse), Fallbacks ignorieren es. */
+  --display-stretch: 115%;
+
+  /* ---- Typo-Skala (clamp, mobile first: 360px → 1160px Viewport) ---- */
+  --text-xs: 0.8125rem;                                   /* 13px            */
+  --text-s: clamp(0.875rem, 0.85rem + 0.15vw, 0.9375rem); /* 14 → 15px       */
+  --text-m: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);     /* 16 → 17,5px     */
+  --text-l: clamp(1.125rem, 1.07rem + 0.25vw, 1.25rem);   /* 18 → 20px       */
+  --text-xl: clamp(1.375rem, 1.24rem + 0.7vw, 1.75rem);   /* 22 → 28px       */
+  --text-2xl: clamp(1.75rem, 1.5rem + 1.2vw, 2.375rem);   /* 28 → 38px       */
+  --text-3xl: clamp(2.125rem, 1.7rem + 2.1vw, 3.25rem);   /* 34 → 52px       */
+  --text-display: clamp(2.375rem, 1.8rem + 3vw, 4rem);    /* 38 → 64px       */
+  --text-zahl: clamp(2.5rem, 2rem + 2.8vw, 4rem);         /* Kennzahlen      */
+
+  /* ---- Raum ---- */
+  --raum-2xs: 0.25rem;
+  --raum-xs: 0.5rem;
+  --raum-s: 1rem;
+  --raum-m: 1.5rem;
+  --raum-l: 2.5rem;
+  --raum-xl: 4rem;
+  /* Section-Rhythmus: bewusst DREI Dichten — aufeinanderfolgende Sections
+     sollen Dichte und Hintergrund wechseln (kein gleichförmiger Stapel). */
+  --raum-section: clamp(3.5rem, 2.5rem + 5vw, 6.5rem);
+  --raum-section-dicht: clamp(2.25rem, 1.75rem + 2.5vw, 4rem);
+  --raum-section-weit: clamp(4.5rem, 3rem + 7vw, 9rem);
+
+  /* ---- Form ---- */
+  --radius-control: 8px;    /* Buttons, Selects, Tags        */
+  --radius-flaeche: 12px;   /* Panels, Felder, Job-Karten    */
+
+  /* ---- Signature: Leitkante ---- */
+  --kante-breite: 4px;
+  --punkt-groesse: 10px;
+
+  /* ---- Layout ---- */
+  --container-max: 72.5rem; /* 1160px */
+  --container-pad: clamp(1.25rem, 0.75rem + 2.5vw, 2.5rem); /* 20 → 40px */
+  --header-hoehe: 4rem;     /* 64px mobil; Desktop-Override s. Header      */
+  --touch-min: 44px;
+
+  /* ---- Motion ---- */
+  --dauer-schnell: 140ms;
+  --dauer-standard: 200ms;
+  --dauer-panel: 280ms;
+  --kurve: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (min-width: 56.25em) {
+  :root {
+    --header-hoehe: 4.75rem; /* 76px */
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. Basis-Reset
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-hoehe) + 1rem);
+}
+
+/* Kein scroll-snap — bewusste Entscheidung (siehe Designsystem §4). */
+
+body {
+  background: var(--weiss);
+  color: var(--tinte);
+  font-family: var(--font-body);
+  font-size: var(--text-m);
+  line-height: 1.6;
+  min-height: 100dvh;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+picture,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+ul[class],
+ol[class] {
+  list-style: none;
+  padding: 0;
+}
+
+/* --------------------------------------------------------------------------
+   3. Typografie-Basis
+   -------------------------------------------------------------------------- */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 115;
+  font-stretch: var(--display-stretch);
+  font-weight: 680;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  color: var(--tinte);
+}
+
+h1 { font-size: var(--text-3xl); }
+h2 { font-size: var(--text-2xl); }
+h3 { font-size: var(--text-xl); }
+h4 { font-size: var(--text-l); }
+
+p {
+  max-width: 65ch;
+}
+
+.lead {
+  font-size: var(--text-l);
+  line-height: 1.55;
+  color: var(--schiefer);
+  max-width: 58ch;
+}
+
+/* Fließtext-Links: NUR --laub als Grünton (nie #93BA4C, s. Kopfkommentar). */
+a {
+  color: var(--laub);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: color var(--dauer-schnell) var(--kurve),
+    text-decoration-color var(--dauer-schnell) var(--kurve);
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Protokoll-Ebene: NUR für echte Daten (Jahre, Orte, Zeiten, Telefonnummern,
+   Kennzahlen-Label). Nie für Fließtext, nie als Deko-Eyebrow über jeder
+   Section. */
+.mono {
+  font-family: var(--font-mono);
+  font-size: var(--text-s);
+  font-weight: 400;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Eyebrow (sparsam!): Archivo verbreitert, Versalien. Nicht über jeder
+   Section einsetzen — nur wo ein Zwischen-Label wirklich Orientierung gibt. */
+.eyebrow {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 110;
+  font-weight: 600;
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--schiefer);
+}
+
+/* --------------------------------------------------------------------------
+   4. Fokus & Skip-Link (Pflicht auf jeder Seite)
+   -------------------------------------------------------------------------- */
+:focus-visible {
+  outline: 2px solid var(--laub);
+  outline-offset: 2px;
+}
+
+/* Auf dunklen Flächen hellen Fokus-Ring verwenden. */
+.flaeche-nacht :focus-visible,
+.site-footer :focus-visible,
+.cta-schluss :focus-visible {
+  outline-color: var(--hellgruen);
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--raum-s);
+  top: calc(-1 * var(--touch-min) - 1rem);
+  z-index: 100;
+  display: inline-block;
+  padding: 0.75rem 1.25rem;
+  background: var(--tinte);
+  color: var(--weiss);
+  border-radius: var(--radius-control);
+  text-decoration: none;
+  transition: top var(--dauer-standard) var(--kurve);
+}
+
+.skip-link:focus-visible {
+  top: var(--raum-s);
+}
+
+/* --------------------------------------------------------------------------
+   5. Layout-Utilities: Container, Sections, Raster
+   -------------------------------------------------------------------------- */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+}
+
+/* Drei Section-Dichten — pro Seite mischen (redaktioneller Rhythmus,
+   kein gleichförmiger Stapel). Hintergrund wechselt via .flaeche-hof. */
+.section { padding-block: var(--raum-section); }
+.section--dicht { padding-block: var(--raum-section-dicht); }
+.section--weit { padding-block: var(--raum-section-weit); }
+
+.flaeche-hof { background: var(--hof); }
+
+.flaeche-nacht {
+  background: var(--nacht);
+  color: var(--nacht-text);
+}
+
+.flaeche-nacht a { color: var(--hellgruen); }
+.flaeche-nacht h1,
+.flaeche-nacht h2,
+.flaeche-nacht h3,
+.flaeche-nacht h4 { color: var(--nacht-text); }
+
+/* Randspalten-Section: Protokoll-Layout. Mobil gestapelt, ab 900px
+   asymmetrisch 4/12 + Leerspalte + 7/12; Randspalte sticky. */
+.section-rand { display: block; }
+
+@media (min-width: 56.25em) {
+  .section-rand {
+    display: grid;
+    grid-template-columns: 4fr 1fr 7fr;
+    align-items: start;
+  }
+
+  .section-rand__rand {
+    position: sticky;
+    top: calc(var(--header-hoehe) + var(--raum-l));
+  }
+}
+
+.section-rand__rand {
+  margin-bottom: var(--raum-l);
+}
+
+@media (min-width: 56.25em) {
+  .section-rand__rand { margin-bottom: 0; }
+}
+
+/* --------------------------------------------------------------------------
+   6. Signature-Element: Leitkante + Stationspunkt
+   --------------------------------------------------------------------------
+   Einsatzorte abschließend geregelt (Designsystem §6): Hero, Randspalten-
+   Titel, Bereichs-Liste, Chronik, Weiche, Standorte, Job-Karte (nur
+   Hover/Fokus). Nirgendwo sonst. Nie horizontal. Auf Nacht: --hellgruen. */
+.leitkante {
+  border-left: var(--kante-breite) solid var(--gruen);
+  padding-left: clamp(1rem, 0.75rem + 1vw, 1.75rem);
+}
+
+.flaeche-nacht .leitkante {
+  border-left-color: var(--hellgruen);
+}
+
+/* Leitliste: Einträge hängen mit Stationspunkten an einer durchgehenden
+   Kante — die dokumentierte Alternative zu Karten-Grids. */
+.leitliste {
+  position: relative;
+  border-left: var(--kante-breite) solid var(--gruen);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.75rem, 1.25rem + 2vw, 3rem);
+  padding-left: clamp(1.25rem, 1rem + 1.5vw, 2.25rem);
+}
+
+.leitliste > li,
+.leitliste__eintrag {
+  position: relative;
+}
+
+/* Stationspunkt: sitzt exakt auf der Kante. Ring in Grundfarbe der Fläche
+   (Standard Weiß; auf Hof via --punkt-ring überschreiben). */
+.leitliste > li::before,
+.leitliste__eintrag::before {
+  content: "";
+  position: absolute;
+  top: 0.45em;
+  left: calc(-1 * (clamp(1.25rem, 1rem + 1.5vw, 2.25rem) + var(--kante-breite) / 2 + var(--punkt-groesse) / 2));
+  width: var(--punkt-groesse);
+  height: var(--punkt-groesse);
+  border-radius: 50%;
+  background: var(--gruen);
+  box-shadow: 0 0 0 4px var(--punkt-ring, var(--weiss));
+  transition: transform var(--dauer-standard) var(--kurve);
+}
+
+.flaeche-hof .leitliste > li::before,
+.flaeche-hof .leitliste__eintrag::before {
+  --punkt-ring: var(--hof);
+}
+
+/* --------------------------------------------------------------------------
+   7. Buttons
+   --------------------------------------------------------------------------
+   Markengrün ist Button-FLÄCHE mit Tinte-Text (7,28:1). Nie weißer Text
+   auf Markengrün (2,24:1). Button-Texte benennen konkret, was passiert. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: var(--touch-min);
+  padding: 0.7rem 1.4rem;
+  border: none;
+  border-radius: var(--radius-control);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--text-m);
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--dauer-schnell) var(--kurve),
+    color var(--dauer-schnell) var(--kurve),
+    border-color var(--dauer-schnell) var(--kurve);
+}
+
+.btn--primaer {
+  background: var(--gruen);
+  color: var(--tinte);
+}
+
+.btn--primaer:hover {
+  background: var(--gruen-hover); /* Tinte darauf: 5,88:1 */
+}
+
+.btn--sekundaer {
+  background: transparent;
+  color: var(--tinte);
+  border: 1.5px solid var(--linie);
+}
+
+.btn--sekundaer:hover {
+  border-color: var(--tinte);
+}
+
+/* Auf Nacht-Flächen: Outline hell, Primär bleibt Grün+Tinte. */
+.flaeche-nacht .btn--sekundaer {
+  color: var(--nacht-text);
+  border-color: var(--nacht-text-soft);
+}
+
+.flaeche-nacht .btn--sekundaer:hover {
+  border-color: var(--nacht-text);
+}
+
+/* Mobil: CTAs in voller Breite stapeln. */
+.btn--voll-mobil {
+  width: 100%;
+}
+
+@media (min-width: 37.5em) {
+  .btn--voll-mobil { width: auto; }
+}
+
+/* --------------------------------------------------------------------------
+   8. Header
+   -------------------------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--weiss);
+  border-bottom: 1px solid var(--linie-leicht); /* dekorativ */
+  height: var(--header-hoehe);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--raum-s);
+  height: 100%;
+}
+
+.site-header__logo {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-min);
+}
+
+.site-header__logo img,
+.site-header__logo svg {
+  height: 2rem;
+  width: auto;
+}
+
+.nav {
+  display: none;
+}
+
+@media (min-width: 56.25em) {
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 0.5rem + 1.5vw, 2rem);
+  }
+}
+
+.nav__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-min);
+  font-weight: 600;
+  font-size: var(--text-s);
+  color: var(--tinte);
+  text-decoration: none;
+}
+
+.nav__link:hover { color: var(--laub); }
+
+/* Aktive Seite: Markengrün-Unterstrich (3px Kante) + Gewicht — nie Farbe
+   allein als einziges Signal. */
+.nav__link[aria-current="page"] {
+  font-weight: 700;
+}
+
+.nav__link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.35rem;
+  height: 3px;
+  background: var(--gruen);
+  border-radius: 2px;
+}
+
+/* Mobiles Menü: Button (44px) + Panel unter dem Header. Muss auch ohne JS
+   erreichbar sein (details-/`:target`-Fallback im Markup). */
+.nav-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--touch-min);
+  min-height: var(--touch-min);
+  background: none;
+  border: none;
+  border-radius: var(--radius-control);
+  cursor: pointer;
+}
+
+@media (min-width: 56.25em) {
+  .nav-toggle { display: none; }
+}
+
+.nav-mobil {
+  position: absolute;
+  top: var(--header-hoehe);
+  left: 0;
+  right: 0;
+  background: var(--weiss);
+  border-bottom: 1px solid var(--linie-leicht);
+  padding: var(--raum-s) var(--container-pad) var(--raum-l);
+  display: flex;
+  flex-direction: column;
+}
+
+.nav-mobil a {
+  display: flex;
+  align-items: center;
+  min-height: 3rem; /* 48px Touchziel */
+  font-weight: 600;
+  color: var(--tinte);
+  text-decoration: none;
+  border-bottom: 1px solid var(--linie-leicht);
+}
+
+.nav-mobil a[aria-current="page"] {
+  color: var(--laub);
+  box-shadow: inset 3px 0 0 var(--gruen);
+  padding-left: var(--raum-s);
+}
+
+@media (min-width: 56.25em) {
+  .nav-mobil { display: none; }
+}
+
+/* --------------------------------------------------------------------------
+   9. Hero
+   -------------------------------------------------------------------------- */
+.hero {
+  padding-block: var(--raum-section) var(--raum-section-weit);
+}
+
+.hero__inner {
+  /* Leitkante links am Textblock; wächst beim Laden einmalig (s. §17). */
+  border-left: var(--kante-breite) solid var(--gruen);
+  padding-left: clamp(1.25rem, 1rem + 2vw, 2.5rem);
+  max-width: 46rem; /* Desktop: Spalten 1–8, rechts bewusst Weißraum */
+}
+
+.hero__fakten {
+  /* Mono-Zeile mit ECHTEN Fakten (z. B. „1987 gegründet · familiengeführt ·
+     Wiesbaden & Kelsterbach") — keine Deko-Eyebrow, keine Statistik-Zeile. */
+  font-family: var(--font-mono);
+  font-size: var(--text-s);
+  color: var(--schiefer);
+  margin-bottom: var(--raum-m);
+}
+
+.hero h1 {
+  font-size: var(--text-display);
+  margin-bottom: var(--raum-m);
+}
+
+.hero .lead {
+  margin-bottom: var(--raum-l);
+}
+
+.hero__ctas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--raum-s);
+}
+
+@media (min-width: 37.5em) {
+  .hero__ctas { flex-direction: row; }
+}
+
+/* --------------------------------------------------------------------------
+   10. Zielgruppen-Weiche
+   --------------------------------------------------------------------------
+   Hof-Vollband, zwei weiße Panels auf gemeinsamer Leitkante — asymmetrisch
+   7/5 (Bewerber größer), damit kein Karten-Grid-Eindruck entsteht.
+   Anrede: Bewerber-Panel duzt, Unternehmens-Panel siezt. */
+.weiche {
+  display: grid;
+  gap: var(--raum-m);
+  border-left: var(--kante-breite) solid var(--gruen);
+  padding-left: clamp(1rem, 0.75rem + 1.5vw, 2rem);
+}
+
+@media (min-width: 56.25em) {
+  .weiche { grid-template-columns: 7fr 5fr; }
+}
+
+.weiche__panel {
+  position: relative;
+  background: var(--weiss);
+  border-radius: var(--radius-flaeche);
+  padding: clamp(1.5rem, 1.25rem + 1.5vw, 2.5rem);
+  transition: outline-color var(--dauer-schnell) var(--kurve);
+}
+
+.weiche__panel h2 {
+  font-size: var(--text-xl);
+  margin-bottom: var(--raum-xs);
+}
+
+.weiche__panel p {
+  color: var(--schiefer);
+  margin-bottom: var(--raum-m);
+}
+
+/* Ganze Panelfläche klickbar: Pseudo-Element auf dem (einzigen) Link. */
+.weiche__link {
+  font-weight: 600;
+}
+
+.weiche__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-flaeche);
+}
+
+.weiche__panel:has(.weiche__link:focus-visible) {
+  outline: 2px solid var(--laub);
+  outline-offset: 2px;
+}
+
+.weiche__panel:hover .weiche__link {
+  text-decoration-thickness: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   11. Bereichs-Liste (vier Geschäftsbereiche — Zeilen, keine Boxen)
+   -------------------------------------------------------------------------- */
+.bereiche__name {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 115;
+  font-stretch: var(--display-stretch);
+  font-weight: 660;
+  font-size: var(--text-xl);
+  line-height: 1.15;
+}
+
+.bereiche__eintrag {
+  display: grid;
+  gap: var(--raum-xs);
+}
+
+@media (min-width: 56.25em) {
+  .bereiche__eintrag {
+    grid-template-columns: 5fr 6fr 1fr;
+    gap: var(--raum-m);
+    align-items: baseline;
+  }
+}
+
+.bereiche__text {
+  color: var(--schiefer);
+}
+
+.bereiche__eintrag a {
+  color: var(--tinte);
+  text-decoration: none;
+}
+
+/* Zeile reagiert als Ganzes: Name → Laub, Stationspunkt wächst. */
+.bereiche__eintrag:hover .bereiche__name,
+.bereiche__eintrag:focus-within .bereiche__name {
+  color: var(--laub);
+}
+
+li.bereiche__eintrag:hover::before,
+li.bereiche__eintrag:focus-within::before {
+  transform: scale(1.4);
+}
+
+/* --------------------------------------------------------------------------
+   12. Kennzahlen (Hof-Band, eine Zeile / 2×2 mobil — keine Boxen)
+   --------------------------------------------------------------------------
+   Nur verifizierte Werte (35+, 200+, 2, 70+). Keine Zähler-Animation:
+   die Zahlen sind sofort da — Verbindlichkeit. */
+.kennzahlen {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--raum-l) var(--raum-m);
+}
+
+@media (min-width: 56.25em) {
+  .kennzahlen {
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
+  }
+}
+
+.kennzahlen__wert {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 115;
+  font-stretch: var(--display-stretch);
+  font-weight: 700;
+  font-size: var(--text-zahl);
+  line-height: 1;
+  letter-spacing: -0.015em;
+  color: var(--tinte);
+}
+
+.kennzahlen__label {
+  font-family: var(--font-mono);
+  font-size: var(--text-s);
+  color: var(--schiefer);
+  margin-top: var(--raum-xs);
+}
+
+/* --------------------------------------------------------------------------
+   13. Chronik / Zeitstrahl (die Leitkante wörtlich genommen)
+   -------------------------------------------------------------------------- */
+.chronik__jahr {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: var(--text-s);
+  color: var(--laub);
+}
+
+.chronik__titel {
+  font-weight: 600;
+  font-size: var(--text-l);
+  margin-top: var(--raum-2xs);
+}
+
+.chronik__text {
+  color: var(--schiefer);
+  margin-top: var(--raum-2xs);
+  max-width: 60ch;
+}
+
+/* --------------------------------------------------------------------------
+   14. Job-Karte + Job-Filter
+   -------------------------------------------------------------------------- */
+/* Liste: gestapelte weiße Zeilen auf Hof-Grund — kein Grid. */
+.job-liste {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Markup-Anatomie: .job-karte > .job-karte__inhalt (Titel, Meta, Tag)
+   + .job-karte__pfeil (nur Desktop sichtbar). */
+.job-karte {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--raum-xs);
+  background: var(--weiss);
+  border-radius: var(--radius-flaeche);
+  padding: clamp(1rem, 0.9rem + 0.75vw, 1.5rem);
+  /* Ruhezustand: transparente Kante → nichts springt bei Hover. */
+  border-left: var(--kante-breite) solid transparent;
+  transition: border-color var(--dauer-schnell) var(--kurve);
+}
+
+.job-karte__inhalt {
+  display: grid;
+  gap: var(--raum-xs);
+}
+
+@media (min-width: 56.25em) {
+  .job-karte {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--raum-m);
+  }
+}
+
+.job-karte:hover,
+.job-karte:focus-within {
+  border-left-color: var(--gruen);
+}
+
+.job-karte__titel {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 110;
+  font-weight: 620;
+  font-size: var(--text-l);
+  line-height: 1.2;
+}
+
+.job-karte__titel a {
+  color: var(--tinte);
+  text-decoration: none;
+}
+
+/* Ganze Karte klickbar über den Titel-Link. */
+.job-karte__titel a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-flaeche);
+}
+
+.job-karte:hover .job-karte__titel a,
+.job-karte:focus-within .job-karte__titel a {
+  color: var(--laub);
+}
+
+/* Meta-Zeile: echte Daten in Mono (Ort · Arbeitszeit · Bereich).
+   Fehlende Felder weglassen, nie erfinden. */
+.job-karte__meta {
+  font-family: var(--font-mono);
+  font-size: var(--text-s);
+  color: var(--schiefer);
+}
+
+.job-karte__tag {
+  display: inline-block;
+  background: var(--hof);
+  color: var(--tinte);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+}
+
+.job-karte__pfeil {
+  color: var(--laub);
+  flex: none;
+  display: none;
+}
+
+@media (min-width: 56.25em) {
+  .job-karte__pfeil { display: block; }
+}
+
+/* Filter: funktioniert als GET-Formular ohne JS; JS blendet nur visuell aus. */
+.job-filter {
+  display: grid;
+  gap: var(--raum-s);
+  margin-bottom: var(--raum-l);
+}
+
+@media (min-width: 56.25em) {
+  .job-filter {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+    align-items: end;
+  }
+}
+
+.job-filter__zaehler {
+  font-family: var(--font-mono);
+  font-size: var(--text-s);
+  color: var(--schiefer);
+  margin-bottom: var(--raum-m);
+}
+
+/* --------------------------------------------------------------------------
+   15. FAQ (native <details> an der Leitlinie — KEIN FAQPage-Schema)
+   -------------------------------------------------------------------------- */
+.faq {
+  max-width: 46rem;
+}
+
+.faq details {
+  border-bottom: 1px solid var(--linie-leicht); /* dekorativer Trenner */
+}
+
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--raum-s);
+  min-height: var(--touch-min);
+  padding-block: 1rem;
+  font-weight: 600;
+  font-size: var(--text-m);
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq summary::-webkit-details-marker { display: none; }
+
+.faq summary .faq__icon {
+  flex: none;
+  color: var(--laub);
+  transition: transform var(--dauer-standard) var(--kurve);
+}
+
+.faq details[open] summary .faq__icon {
+  transform: rotate(45deg); /* Plus → × */
+}
+
+.faq details > div {
+  padding-bottom: var(--raum-m);
+  color: var(--schiefer);
+  max-width: 65ch;
+}
+
+/* --------------------------------------------------------------------------
+   16. Formular
+   -------------------------------------------------------------------------- */
+.formular {
+  display: grid;
+  gap: var(--raum-m);
+  max-width: 40rem;
+}
+
+.feld {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.feld label {
+  font-weight: 600;
+  font-size: var(--text-s);
+}
+
+.feld__hilfe {
+  font-size: var(--text-s);
+  color: var(--schiefer);
+}
+
+.feld input,
+.feld select,
+.feld textarea {
+  width: 100%;
+  min-height: 3rem; /* 48px */
+  padding: 0.65rem 0.9rem;
+  background: var(--weiss);
+  border: 1px solid var(--linie); /* tragende Grenze: 4,98:1 */
+  border-radius: var(--radius-flaeche);
+  font-size: 1rem; /* nie < 16px — verhindert iOS-Auto-Zoom */
+  transition: border-color var(--dauer-schnell) var(--kurve);
+}
+
+.feld textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+.feld input:hover,
+.feld select:hover,
+.feld textarea:hover {
+  border-color: var(--tinte);
+}
+
+/* Fehler: Rahmen + Meldung DIREKT unter dem Feld (aria-describedby im
+   Markup verknüpfen). Nie nur Sammelmeldung oben, nie Farbe allein. */
+.feld--fehler input,
+.feld--fehler select,
+.feld--fehler textarea {
+  border-color: var(--fehler);
+  border-width: 2px;
+}
+
+.feld__fehlermeldung {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: var(--fehler);
+  font-size: var(--text-s);
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   17. Standort-Block
+   -------------------------------------------------------------------------- */
+.standort__ort {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 115;
+  font-stretch: var(--display-stretch);
+  font-weight: 660;
+  font-size: var(--text-xl);
+}
+
+.standort__adresse {
+  font-style: normal;
+  color: var(--schiefer);
+  margin-top: var(--raum-xs);
+}
+
+/* Telefon/Mail: Mono, klickbar, 44px-Ziele. */
+.standort__kontakt {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-top: var(--raum-xs);
+}
+
+.standort__kontakt a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-min);
+  font-family: var(--font-mono);
+  font-size: var(--text-s);
+}
+
+/* --------------------------------------------------------------------------
+   18. CTA-Schluss (Nacht-Band — genau einer pro Seite)
+   -------------------------------------------------------------------------- */
+.cta-schluss {
+  background: var(--nacht);
+  color: var(--nacht-text);
+  padding-block: var(--raum-section);
+}
+
+.cta-schluss h2 {
+  color: var(--nacht-text);
+  max-width: 24ch;
+  margin-bottom: var(--raum-s);
+}
+
+.cta-schluss p {
+  color: var(--nacht-text-soft);
+  margin-bottom: var(--raum-l);
+}
+
+.cta-schluss__aktionen {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--raum-s);
+}
+
+@media (min-width: 37.5em) {
+  .cta-schluss__aktionen {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--raum-l);
+  }
+}
+
+/* Telefon als gleichwertige Alternative: Mono, Hellgrün (9,02:1 auf Nacht). */
+.cta-schluss__telefon {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-min);
+  font-family: var(--font-mono);
+  font-size: var(--text-l);
+  color: var(--hellgruen);
+  text-decoration: none;
+}
+
+.cta-schluss__telefon:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* --------------------------------------------------------------------------
+   19. Footer
+   -------------------------------------------------------------------------- */
+.site-footer {
+  background: var(--nacht);
+  color: var(--nacht-text);
+  padding-block: var(--raum-section-dicht);
+}
+
+.site-footer a {
+  color: var(--nacht-text);
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  color: var(--hellgruen);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.site-footer__wertformel {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 112;
+  font-weight: 620;
+  font-size: var(--text-l);
+  color: var(--nacht-text);
+}
+
+.site-footer__spalten {
+  display: grid;
+  gap: var(--raum-l);
+  margin-block: var(--raum-l);
+}
+
+@media (min-width: 37.5em) {
+  .site-footer__spalten { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 56.25em) {
+  .site-footer__spalten { grid-template-columns: repeat(4, 1fr); }
+}
+
+.site-footer__titel {
+  font-weight: 600;
+  font-size: var(--text-s);
+  color: var(--nacht-text-soft);
+  margin-bottom: var(--raum-s);
+}
+
+.site-footer__spalten ul {
+  display: flex;
+  flex-direction: column;
+}
+
+.site-footer__spalten li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem; /* Listenlinks: kompakt, aber tippbar */
+}
+
+.site-footer address {
+  font-style: normal;
+  color: var(--nacht-text-soft);
+}
+
+.site-footer .mono { color: var(--nacht-text-soft); }
+
+/* Social: 6 SVG-Icons, je volle 44px-Touchfläche, aria-label im Markup. */
+.site-footer__social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--raum-xs);
+}
+
+.site-footer__social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--touch-min);
+  height: var(--touch-min);
+  border-radius: var(--radius-control);
+  color: var(--nacht-text-soft);
+}
+
+.site-footer__social a:hover { color: var(--hellgruen); }
+
+.site-footer__rechtliches {
+  border-top: 1px solid rgba(242, 244, 240, 0.15); /* dekorativ */
+  padding-top: var(--raum-m);
+  font-size: var(--text-xs);
+  color: var(--nacht-text-soft);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--raum-xs) var(--raum-m);
+}
+
+/* --------------------------------------------------------------------------
+   20. Motion — EIN orchestrierter Moment + Mikro-Transitions
+   --------------------------------------------------------------------------
+   Der einzige Auftritt: die Hero-Leitkante wächst beim Laden von oben.
+   CSS-only, kein JS, Endzustand ohne Animation identisch. */
+@keyframes kante-wachsen {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+.hero__inner {
+  border-left: none; /* Kante als Pseudo-Element, damit sie animierbar ist */
+  position: relative;
+}
+
+.hero__inner::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.2em;
+  bottom: 0.2em;
+  width: var(--kante-breite);
+  background: var(--gruen);
+  transform-origin: top;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero__inner::before {
+    animation: kante-wachsen 400ms var(--kurve) both;
+  }
+}
+
+/* Reduced Motion: ALLE Transitions/Animationen aus, Zustände bleiben. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   21. Kleine Helfer
+   -------------------------------------------------------------------------- */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Breite Inhalte (Tabellen o. ä.) scrollen im eigenen Container,
+   nie die Seite horizontal. */
+.scroll-x {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}

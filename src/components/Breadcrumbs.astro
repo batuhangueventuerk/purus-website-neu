@@ -1,0 +1,71 @@
+---
+import { buildBreadcrumbs } from '../lib/schema';
+
+interface Krume {
+  name: string;
+  path: string;
+}
+
+interface Props {
+  items: Krume[];
+}
+
+const { items } = Astro.props;
+const jsonLd = buildBreadcrumbs(items);
+---
+
+<nav class="breadcrumbs" aria-label="Brotkrumen-Navigation">
+  <div class="container">
+    <ol class="breadcrumbs__liste">
+      {items.map((krume, index) => (
+        <li>
+          {index < items.length - 1 ? (
+            <a href={krume.path}>{krume.name}</a>
+          ) : (
+            <span aria-current="page">{krume.name}</span>
+          )}
+        </li>
+      ))}
+    </ol>
+  </div>
+</nav>
+
+<script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+<style>
+  .breadcrumbs {
+    padding-block: var(--raum-s);
+  }
+
+  .breadcrumbs__liste {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: var(--text-s);
+    color: var(--schiefer);
+  }
+
+  .breadcrumbs__liste li {
+    display: flex;
+    align-items: center;
+  }
+
+  /* Trenner als Pseudo-Element — kein Inhalt, taucht in Screenreadern nicht auf. */
+  .breadcrumbs__liste li + li::before {
+    content: '/';
+    margin-inline: 0.6em;
+    color: var(--linie);
+  }
+
+  .breadcrumbs__liste a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.25rem;
+    color: var(--laub);
+  }
+
+  .breadcrumbs__liste span[aria-current] {
+    color: var(--tinte);
+  }
+</style>

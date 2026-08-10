@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+
+const weiter = [
+  { label: 'Offene Stellen ansehen', pfad: '/bewerber/' },
+  { label: 'Dienstleistungen für Unternehmen', pfad: '/unternehmen/' },
+  { label: 'Standorte und Kontakt', pfad: '/kontakt/' },
+  { label: 'Zur Startseite', pfad: '/' },
+];
+---
+
+<BaseLayout
+  title="Seite nicht gefunden"
+  description="Diese Seite existiert nicht mehr. Hier geht es weiter zu den offenen Stellen, den Dienstleistungen für Unternehmen und dem Kontakt zur purus AG in Wiesbaden."
+  canonicalPath="/404/"
+  noindex
+>
+  <section class="hero">
+    <div class="container">
+      <div class="hero__inner">
+        <p class="hero__fakten">Fehler 404</p>
+        <h1>Diese Seite gibt es nicht (mehr)</h1>
+        <p class="lead">
+          Die Adresse führt ins Leere — vielleicht ist die Seite umgezogen oder
+          der Link war unvollständig. Das hilft weiter:
+        </p>
+        <ul class="weiter-liste">
+          {weiter.map((link) => (
+            <li><a href={link.pfad}>{link.label}</a></li>
+          ))}
+        </ul>
+        <p class="weiter-telefon">
+          Oder direkt anrufen:
+          <a class="mono" href={`tel:${SITE.telefon.e164}`}>{SITE.telefon.anzeige}</a>
+          ({SITE.oeffnungszeiten.anzeige}).
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero h1 {
+    font-size: var(--text-3xl);
+  }
+
+  .weiter-liste {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: var(--raum-l);
+  }
+
+  .weiter-liste a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-min);
+    font-weight: 600;
+  }
+
+  .weiter-telefon {
+    color: var(--schiefer);
+  }
+</style>

@@ -1,0 +1,66 @@
+---
+/**
+ * Eine Stelle als Listenzeile (Designsystem §8.8): weiße Fläche auf Hof-Grund,
+ * transparente linke Kante, die bei Hover/Fokus zur Markengrün-Leitkante wird.
+ * Ganze Karte klickbar über das Pseudo-Element des Titel-Links.
+ *
+ * Es werden nur echte Felder aus zvoove gerendert — fehlt ein Feld (Ort,
+ * Tags), fällt die Zeile weg, nichts wird erfunden.
+ */
+import type { Job } from '../../lib/zvoove';
+import { brancheForJob, BRANCHEN_LABELS } from '../../lib/match';
+
+interface Props {
+  job: Job;
+  /** Überschriften-Ebene des Titels — je nach umgebender Struktur. */
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { job, headingLevel = 'h3' } = Astro.props;
+const Heading = headingLevel;
+
+const zeiten = [...job.employmentTags, ...job.scheduleTags];
+const meta = [job.ort, ...zeiten].filter(Boolean).join(' · ');
+const branche = brancheForJob(job);
+---
+
+<li
+  class="job-karte"
+  data-ort={job.ort}
+  data-zeiten={zeiten.join('|')}
+>
+  <div class="job-karte__inhalt">
+    <Heading class="job-karte__titel">
+      <a href={`/bewerber/${job.slug}/`}>{job.titel}</a>
+    </Heading>
+    {meta && <p class="job-karte__meta">{meta}</p>}
+    {branche && <span class="job-karte__tag">{BRANCHEN_LABELS[branche]}</span>}
+  </div>
+  <svg
+    class="job-karte__pfeil"
+    width="24"
+    height="24"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <line x1="5" y1="12" x2="19" y2="12" />
+    <polyline points="12 5 19 12 12 19" />
+  </svg>
+</li>
+
+<style>
+  /* Der Filter setzt das hidden-Attribut — es muss gegen die display-Regeln
+     der Karte gewinnen (UA-Stylesheet verliert gegen Autoren-CSS). */
+  .job-karte[hidden] {
+    display: none;
+  }
+
+  .job-karte__tag {
+    justify-self: start;
+  }
+</style>

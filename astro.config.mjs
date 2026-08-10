@@ -10,5 +10,11 @@ export default defineConfig({
   build: {
     format: 'directory',
   },
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      // Rechtsseiten sind noindex und gehoeren nicht in die Sitemap.
+      filter: (page) =>
+        !page.includes('/impressum/') && !page.includes('/datenschutz/'),
+    }),
+  ],
 });

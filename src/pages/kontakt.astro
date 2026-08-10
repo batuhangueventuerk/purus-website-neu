@@ -1,0 +1,580 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE, STANDORTE } from '../data/site';
+import { canonical } from '../lib/seo';
+import { ORG_ID } from '../lib/schema';
+
+const wiesbaden = STANDORTE.find((s) => s.id === 'wiesbaden') ?? STANDORTE[0];
+const kelsterbach = STANDORTE.find((s) => s.id === 'kelsterbach') ?? STANDORTE[1];
+
+/**
+ * Themen-Auswahl des Formulars: die vier Geschäftsbereiche plus Bewerbung.
+ * Muss mit der Whitelist in public/api/kontakt.php übereinstimmen.
+ */
+const themen = [
+  'Bewerbung und Karriere',
+  'Personal Services',
+  'Facility Services',
+  'Airport Services',
+  'Call Center Services',
+];
+
+const contactPage = {
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  '@id': `${canonical('/kontakt/')}#contactpage`,
+  name: 'Kontakt zur purus AG',
+  url: canonical('/kontakt/'),
+  inLanguage: 'de',
+  about: { '@id': ORG_ID },
+};
+---
+
+<BaseLayout
+  title="Kontakt"
+  description="Kontakt zur purus AG in Wiesbaden: Telefon 0611 98635-0, info@purus.de, Mo.–Fr. 08:30–17:30 Uhr. Für Bewerbungen und Anfragen von Unternehmen."
+  canonicalPath="/kontakt/"
+  jsonLd={[contactPage]}
+>
+  <Breadcrumbs
+    items={[
+      { name: 'Startseite', path: '/' },
+      { name: 'Kontakt', path: '/kontakt/' },
+    ]}
+  />
+
+  <!-- Einleitung -->
+  <section class="hero hero--unterseite">
+    <div class="container">
+      <div class="hero__inner">
+        <p class="hero__fakten">
+          {SITE.telefon.anzeige} · {SITE.oeffnungszeiten.anzeige} · {SITE.email}
+        </p>
+        <h1>Kontakt zur purus AG</h1>
+        <p class="lead">
+          Ein Anruf ist der schnellste Weg: 0611 98635-0, Montag bis Freitag
+          von 08:30 bis 17:30 Uhr. Wer lieber schreibt, nutzt das Formular oder
+          info@purus.de — beides landet direkt in der Wiesbadener Zentrale,
+          nicht in einem externen Postfach.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- NAP beider Standorte an der Leitlinie -->
+  <section class="section--dicht">
+    <div class="container section-rand">
+      <div class="section-rand__rand">
+        <h2 class="leitkante">Direkt erreichen</h2>
+      </div>
+      <div class="section-rand__inhalt">
+        <ul class="leitliste standorte">
+          <li>
+            <h3 class="standort__ort">{wiesbaden.name}</h3>
+            <address class="standort__adresse">
+              {SITE.name}<br />
+              {wiesbaden.strasse}<br />
+              {wiesbaden.plz} {wiesbaden.ort}
+            </address>
+            <div class="standort__kontakt">
+              <a href={`tel:${SITE.telefon.e164}`}>{SITE.telefon.anzeige}</a>
+              <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+            </div>
+            <p class="standort__meta mono">Fax: {SITE.fax.anzeige}</p>
+            <p class="standort__meta mono">{SITE.oeffnungszeiten.anzeige}</p>
+          </li>
+          <li>
+            <h3 class="standort__ort">{kelsterbach.name}</h3>
+            <address class="standort__adresse">
+              {SITE.name}<br />
+              {kelsterbach.strasse}<br />
+              {kelsterbach.plz} {kelsterbach.ort}
+            </address>
+            <p class="standort__hinweis">
+              {kelsterbach.hinweis} — Erreichbarkeit über die Zentrale:
+            </p>
+            <div class="standort__kontakt">
+              <a href={`tel:${SITE.telefon.e164}`}>{SITE.telefon.anzeige}</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Zielgruppen-Blöcke: Bewerber (Du) und Unternehmen (Sie), klar getrennt -->
+  <section class="section flaeche-hof">
+    <div class="container">
+      <div class="weiche">
+        <div class="weiche__panel">
+          <h2>Du willst dich bewerben</h2>
+          <p>
+            Am schnellsten geht es über die Jobbörse — dort bewirbst du dich
+            direkt auf eine Stelle. Für allgemeine Fragen oder eine
+            Initiativbewerbung kannst du das Formular nutzen. Lebenslauf
+            reicht, ein Anschreiben brauchst du nicht.
+          </p>
+          <a class="weiche__link" href="/bewerber/">Offene Stellen ansehen</a>
+        </div>
+        <div class="weiche__panel">
+          <h2>Sie möchten anfragen</h2>
+          <p>
+            Schildern Sie kurz Ihr Anliegen — Personalbedarf, Objekt oder
+            gewünschte Dienstleistung. Sie erhalten eine Rückmeldung innerhalb
+            der Geschäftszeiten. Wenn es eilt: 0611 98635-0.
+          </p>
+          <a class="weiche__link" href="#nachricht-formular">Anfrage per Formular senden</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Formular -->
+  <section class="section" id="nachricht-formular">
+    <div class="container section-rand">
+      <div class="section-rand__rand">
+        <h2 class="leitkante">Nachricht an purus</h2>
+      </div>
+      <div class="section-rand__inhalt">
+        <!--
+          Statusmeldungen: ohne JS über :target sichtbar (kontakt.php leitet
+          nach dem POST auf /kontakt/#nachricht-gesendet bzw. #sendefehler /
+          #formular-fehler zurück), mit JS über die Klasse .sichtbar.
+        -->
+        <div
+          class="formular-status formular-status--erfolg"
+          id="nachricht-gesendet"
+          role="status"
+          tabindex="-1"
+        >
+          <p>
+            <strong>Nachricht gesendet.</strong> Wir melden uns innerhalb der
+            Geschäftszeiten (Mo.–Fr. 08:30–17:30 Uhr). Wenn es eilt:
+            <a href={`tel:${SITE.telefon.e164}`}>0611 98635-0</a>.
+          </p>
+        </div>
+        <div
+          class="formular-status formular-status--fehler"
+          id="sendefehler"
+          role="alert"
+          tabindex="-1"
+        >
+          <p>
+            Die Nachricht konnte nicht gesendet werden. Bitte später erneut
+            versuchen oder direkt an
+            <a href={`mailto:${SITE.email}`}>info@purus.de</a> schreiben.
+          </p>
+        </div>
+        <div
+          class="formular-status formular-status--fehler"
+          id="formular-fehler"
+          role="alert"
+          tabindex="-1"
+        >
+          <p>
+            Es fehlen Pflichtangaben — bitte Name, E-Mail-Adresse, Thema,
+            Nachricht und die Datenschutz-Zustimmung prüfen und das Formular
+            erneut senden.
+          </p>
+        </div>
+
+        <!--
+          Funktioniert ohne JS als normaler POST an /api/kontakt.php
+          (läuft nur auf dem PHP-Hosting, nicht im Dev-Server).
+          JS verbessert: Validierung am Feld, Versand ohne Seitenwechsel.
+        -->
+        <form
+          class="formular"
+          id="kontakt-formular"
+          method="post"
+          action="/api/kontakt.php"
+        >
+          <!-- Honeypot: bleibt für Menschen unsichtbar und leer. -->
+          <div class="formular__hp" aria-hidden="true">
+            <label for="k-website">Website</label>
+            <input
+              type="text"
+              id="k-website"
+              name="website"
+              tabindex="-1"
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="feld">
+            <label for="k-thema">Worum geht es? (Pflicht)</label>
+            <select id="k-thema" name="topic" required>
+              <option value="">Bitte auswählen</option>
+              {themen.map((thema) => (
+                <option value={thema}>{thema}</option>
+              ))}
+            </select>
+            <p class="feld__fehlermeldung" id="k-thema-fehler" hidden>
+              Bitte auswählen, worum es geht.
+            </p>
+          </div>
+
+          <div class="feld">
+            <label for="k-name">Name (Pflicht)</label>
+            <input
+              type="text"
+              id="k-name"
+              name="name"
+              placeholder="Vor- und Nachname"
+              autocomplete="name"
+              required
+            />
+            <p class="feld__fehlermeldung" id="k-name-fehler" hidden>
+              Bitte Namen angeben.
+            </p>
+          </div>
+
+          <div class="feld">
+            <label for="k-firma">Firma (optional)</label>
+            <input
+              type="text"
+              id="k-firma"
+              name="company"
+              placeholder="Name des Unternehmens"
+              autocomplete="organization"
+            />
+          </div>
+
+          <div class="feld">
+            <label for="k-email">E-Mail-Adresse (Pflicht)</label>
+            <input
+              type="email"
+              id="k-email"
+              name="email"
+              placeholder="name@beispiel.de"
+              autocomplete="email"
+              required
+            />
+            <p class="feld__fehlermeldung" id="k-email-fehler" hidden>
+              Bitte E-Mail-Adresse angeben.
+            </p>
+          </div>
+
+          <div class="feld">
+            <label for="k-telefon">Telefonnummer (optional)</label>
+            <p class="feld__hilfe">
+              Für eine schnelle Rückmeldung am besten mit angeben.
+            </p>
+            <input type="tel" id="k-telefon" name="phone" autocomplete="tel" />
+          </div>
+
+          <div class="feld">
+            <label for="k-nachricht">Nachricht (Pflicht)</label>
+            <textarea
+              id="k-nachricht"
+              name="message"
+              placeholder="Worum geht es?"
+              required
+            ></textarea>
+            <p class="feld__fehlermeldung" id="k-nachricht-fehler" hidden>
+              Bitte eine Nachricht eingeben.
+            </p>
+          </div>
+
+          <div class="feld feld--checkbox">
+            <div class="feld__checkbox-zeile">
+              <input type="checkbox" id="k-datenschutz" name="privacy" required />
+              <label for="k-datenschutz">
+                Ich habe die <a href="/datenschutz/">Datenschutzerklärung</a>
+                gelesen und bin damit einverstanden, dass meine Angaben zur
+                Bearbeitung meiner Anfrage verarbeitet werden. (Pflicht)
+              </label>
+            </div>
+            <p class="feld__fehlermeldung" id="k-datenschutz-fehler" hidden>
+              Bitte der Datenverarbeitung zustimmen, sonst können wir die
+              Anfrage nicht bearbeiten.
+            </p>
+          </div>
+
+          <div class="formular__senden">
+            <button class="btn btn--primaer" type="submit">Nachricht senden</button>
+          </div>
+        </form>
+
+        <!-- Sichtbarer Fallback ohne Formular -->
+        <p class="formular__fallback">
+          Lieber ohne Formular? Direkt an
+          <a href={`mailto:${SITE.email}`}>{SITE.email}</a> schreiben oder
+          anrufen: <a href={`tel:${SITE.telefon.e164}`} class="mono">{SITE.telefon.anzeige}</a>
+          ({SITE.oeffnungszeiten.anzeige}).
+        </p>
+        <p class="formular__datenschutz">
+          Deine bzw. Ihre Angaben werden ausschließlich zur Bearbeitung der
+          Anfrage verwendet. Details stehen in der
+          <a href="/datenschutz/">Datenschutzerklärung</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  // Progressive Verbesserung: ohne JS sendet das Formular als normaler POST
+  // an /api/kontakt.php (Redirect-Antwort), die Browser-Validierung übernimmt
+  // required/type=email. Mit JS: Meldungen direkt am Feld, Versand per fetch.
+  const form = document.getElementById('kontakt-formular');
+
+  if (form instanceof HTMLFormElement) {
+    form.setAttribute('novalidate', 'novalidate');
+
+    const statusErfolg = document.getElementById('nachricht-gesendet');
+    const statusSendefehler = document.getElementById('sendefehler');
+    const statusFelder = document.getElementById('formular-fehler');
+    const alleStatus = [statusErfolg, statusSendefehler, statusFelder];
+
+    const themaFeld = form.querySelector<HTMLSelectElement>('#k-thema');
+    const nameFeld = form.querySelector<HTMLInputElement>('#k-name');
+    const emailFeld = form.querySelector<HTMLInputElement>('#k-email');
+    const nachrichtFeld = form.querySelector<HTMLTextAreaElement>('#k-nachricht');
+    const datenschutzFeld = form.querySelector<HTMLInputElement>('#k-datenschutz');
+
+    // Platzhalter der Nachricht folgt dem Thema (Bewerber-Du / Unternehmen-Sie).
+    if (themaFeld && nachrichtFeld) {
+      themaFeld.addEventListener('change', () => {
+        const wert = themaFeld.value;
+        if (wert === '') {
+          nachrichtFeld.placeholder = 'Worum geht es?';
+        } else if (wert === 'Bewerbung und Karriere') {
+          nachrichtFeld.placeholder =
+            'Welche Stelle interessiert dich, oder was möchtest du fragen?';
+        } else {
+          nachrichtFeld.placeholder =
+            'Was benötigen Sie, ab wann, an welchem Ort?';
+        }
+      });
+    }
+
+    function zeigeFehler(feld: HTMLElement, text: string) {
+      const wrapper = feld.closest('.feld');
+      if (!wrapper) return;
+      wrapper.classList.add('feld--fehler');
+      const meldung = wrapper.querySelector<HTMLElement>('.feld__fehlermeldung');
+      if (meldung) {
+        if (text) meldung.textContent = text;
+        meldung.hidden = false;
+        feld.setAttribute('aria-describedby', meldung.id);
+      }
+      feld.setAttribute('aria-invalid', 'true');
+    }
+
+    function loescheFehler(feld: Element) {
+      const wrapper = feld.closest('.feld');
+      if (!wrapper) return;
+      wrapper.classList.remove('feld--fehler');
+      const meldung = wrapper.querySelector<HTMLElement>('.feld__fehlermeldung');
+      if (meldung) meldung.hidden = true;
+      feld.removeAttribute('aria-invalid');
+      feld.removeAttribute('aria-describedby');
+    }
+
+    // Fehlermeldung verschwindet, sobald das Feld korrigiert wird.
+    form.addEventListener('input', (event) => {
+      const ziel = event.target;
+      if (ziel instanceof Element && ziel.closest('.feld--fehler')) {
+        loescheFehler(ziel);
+      }
+    });
+
+    function pruefe() {
+      const fehler: HTMLElement[] = [];
+      if (nameFeld && nameFeld.value.trim() === '') {
+        zeigeFehler(nameFeld, 'Bitte Namen angeben.');
+        fehler.push(nameFeld);
+      }
+      if (emailFeld) {
+        const wert = emailFeld.value.trim();
+        if (wert === '') {
+          zeigeFehler(emailFeld, 'Bitte E-Mail-Adresse angeben.');
+          fehler.push(emailFeld);
+        } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(wert)) {
+          zeigeFehler(
+            emailFeld,
+            'Diese E-Mail-Adresse sieht unvollständig aus — bitte prüfen.',
+          );
+          fehler.push(emailFeld);
+        }
+      }
+      if (themaFeld && themaFeld.value === '') {
+        zeigeFehler(themaFeld, 'Bitte auswählen, worum es geht.');
+        fehler.push(themaFeld);
+      }
+      if (nachrichtFeld && nachrichtFeld.value.trim() === '') {
+        zeigeFehler(nachrichtFeld, 'Bitte eine Nachricht eingeben.');
+        fehler.push(nachrichtFeld);
+      }
+      if (datenschutzFeld && !datenschutzFeld.checked) {
+        zeigeFehler(
+          datenschutzFeld,
+          'Bitte der Datenverarbeitung zustimmen, sonst können wir die Anfrage nicht bearbeiten.',
+        );
+        fehler.push(datenschutzFeld);
+      }
+      return fehler;
+    }
+
+    function zeigeStatus(status: HTMLElement | null) {
+      alleStatus.forEach((block) => {
+        if (block) block.classList.remove('sichtbar');
+      });
+      if (status) {
+        status.classList.add('sichtbar');
+        status.focus({ preventScroll: true });
+        status.scrollIntoView({ block: 'nearest' });
+      }
+    }
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      alleStatus.forEach((block) => {
+        if (block) block.classList.remove('sichtbar');
+      });
+
+      const fehler = pruefe();
+      if (fehler.length > 0) {
+        fehler[0].focus();
+        return;
+      }
+
+      const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+      const buttonText = button ? button.textContent : '';
+      if (button) {
+        button.disabled = true;
+        button.textContent = 'Wird gesendet …';
+      }
+
+      let ok = false;
+      try {
+        const antwort = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
+        const daten = await antwort.json().catch(() => null);
+        ok = antwort.ok && !!daten && daten.ok === true;
+      } catch {
+        ok = false;
+      }
+
+      if (button) {
+        button.disabled = false;
+        button.textContent = buttonText;
+      }
+
+      if (ok) form.reset();
+      zeigeStatus(ok ? statusErfolg : statusSendefehler);
+    });
+  }
+</script>
+
+<style>
+  /* Unterseiten-Hero: H1 eine Stufe kleiner als auf der Startseite */
+  .hero--unterseite {
+    padding-block: var(--raum-section-dicht) var(--raum-section);
+  }
+
+  .hero--unterseite h1 {
+    font-size: var(--text-3xl);
+  }
+
+  @media (min-width: 56.25em) {
+    .section-rand__inhalt {
+      grid-column: 3;
+    }
+  }
+
+  /* Standorte an der Leitlinie */
+  .standort__hinweis {
+    color: var(--schiefer);
+    margin-top: var(--raum-xs);
+  }
+
+  .standort__meta {
+    color: var(--schiefer);
+    margin-top: var(--raum-2xs);
+  }
+
+  /* Statusmeldungen: ohne JS via :target, mit JS via .sichtbar */
+  .formular-status {
+    display: none;
+    max-width: 40rem;
+    margin-bottom: var(--raum-m);
+    padding: var(--raum-s) var(--raum-m);
+    border: 1px solid var(--linie);
+    border-radius: var(--radius-flaeche);
+  }
+
+  .formular-status:target,
+  .formular-status.sichtbar {
+    display: block;
+  }
+
+  .formular-status--erfolg {
+    border-color: var(--laub);
+  }
+
+  .formular-status--erfolg strong {
+    color: var(--laub);
+  }
+
+  .formular-status--fehler {
+    border-color: var(--fehler);
+    border-width: 2px;
+  }
+
+  .formular-status--fehler p {
+    color: var(--fehler);
+    font-weight: 600;
+  }
+
+  /* Honeypot: unsichtbar für Menschen, im Zugriffsbaum ausgeblendet */
+  .formular__hp {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* Checkbox-Zeile: 24px-Box, Label als großes Klickziel */
+  .feld__checkbox-zeile {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--raum-s);
+  }
+
+  .feld__checkbox-zeile input[type='checkbox'] {
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    min-height: 0;
+    margin-top: 0.1em;
+    accent-color: var(--laub);
+  }
+
+  .feld__checkbox-zeile label {
+    font-weight: 400;
+    font-size: var(--text-m);
+    max-width: 60ch;
+  }
+
+  .formular__senden {
+    margin-top: var(--raum-xs);
+  }
+
+  .formular__fallback {
+    margin-top: var(--raum-l);
+  }
+
+  .formular__datenschutz {
+    margin-top: var(--raum-s);
+    font-size: var(--text-s);
+    color: var(--schiefer);
+  }
+</style>

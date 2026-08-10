@@ -1,17 +1,297 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Kennzahlen from '../components/Kennzahlen.astro';
+import { SITE, STANDORTE } from '../data/site';
+import { BEREICHE } from '../data/services';
+import { buildWebSite } from '../lib/schema';
 
+const wiesbaden = STANDORTE.find((s) => s.id === 'wiesbaden')!;
+const kelsterbach = STANDORTE.find((s) => s.id === 'kelsterbach')!;
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout
+  title={SITE.titleStartseite}
+  description="Personaldienstleister in Wiesbaden: Personal, Facility, Airport und Call Center Services. Familiengeführt seit 1987, ISO-zertifiziert, persönlich erreichbar."
+  canonicalPath="/"
+  jsonLd={[buildWebSite()]}
+>
+  <!-- Hero: weiß, Leitkante wächst einmalig beim Laden (CSS-only) -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero__inner">
+        <p class="hero__fakten">1987 gegründet · familiengeführt · Wiesbaden &amp; Kelsterbach</p>
+        <h1>Personaldienstleister in Wiesbaden — familiengeführt seit 1987</h1>
+        <p class="lead">
+          Personal Services, Facility Services, Airport Services und Call Center
+          Services — vier Bereiche, ein Unternehmen, feste Ansprechpartner. Von
+          Wiesbaden und Kelsterbach aus für das ganze Rhein-Main-Gebiet.
+        </p>
+        <div class="hero__ctas">
+          <a class="btn btn--primaer btn--voll-mobil" href="/bewerber/">Offene Stellen ansehen</a>
+          <a class="btn btn--sekundaer btn--voll-mobil" href="/kontakt/">Personal oder Services anfragen</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Zielgruppen-Weiche: Hof-Vollband, zwei Panels an gemeinsamer Leitkante -->
+  <section class="section flaeche-hof">
+    <div class="container">
+      <h2 class="weiche-titel">Zwei Anliegen, eine Nummer: <a class="mono weiche-telefon" href={`tel:${SITE.telefon.e164}`}>{SITE.telefon.anzeige}</a></h2>
+      <div class="weiche">
+        <div class="weiche__panel">
+          <h3>Du suchst Arbeit</h3>
+          <p>
+            Bei purus findest du Jobs in Produktion, Lager, Handwerk, Reinigung
+            und im Büro — in Wiesbaden, am Frankfurter Flughafen und im gesamten
+            Rhein-Main-Gebiet. Viele Stellen brauchen keine Ausbildung, manche
+            führen direkt in eine Festanstellung beim Kundenbetrieb. Du bekommst
+            einen Arbeitsvertrag bei purus und weißt vor dem ersten Tag, wo du
+            arbeitest und was du verdienst.
+          </p>
+          <a class="weiche__link" href="/bewerber/">Jobs im Rhein-Main-Gebiet ansehen</a>
+        </div>
+        <div class="weiche__panel">
+          <h3>Sie suchen Personal oder Services</h3>
+          <p>
+            Ob kurzfristige Verstärkung über Arbeitnehmerüberlassung, laufende
+            Gebäudereinigung, Personal für Airport-Prozesse oder Unterstützung
+            in der Kundenkommunikation: Sie schildern uns Ihren Bedarf, wir
+            sagen Ihnen ehrlich, was wir leisten können — und wer bei uns dafür
+            verantwortlich ist.
+          </p>
+          <a class="weiche__link" href="/kontakt/">Anfrage an die Zentrale senden</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vier Geschäftsbereiche: Randspalten-Section mit Leitlinien-Liste -->
+  <section class="section--weit">
+    <div class="container section-rand">
+      <div class="section-rand__rand">
+        <h2 class="leitkante">Vier Bereiche unter einem Dach</h2>
+      </div>
+      <div class="section-rand__inhalt">
+        <p class="bereiche-intro">
+          Die purus AG ist 1987 als Reinigungsbetrieb gestartet und über fast
+          vier Jahrzehnte zu einem Dienstleister mit vier Geschäftsbereichen
+          gewachsen. Das hat einen praktischen Vorteil für Sie: Wer heute
+          Reinigung beauftragt und morgen Personal braucht, spricht mit
+          demselben Unternehmen — und mit Menschen, die sich kennen.
+        </p>
+        <ul class="leitliste bereiche">
+          {BEREICHE.map((bereich) => (
+            <li class="bereiche__eintrag">
+              <h3 class="bereiche__name">
+                <a href={bereich.pfad}>
+                  <span class="visually-hidden">Zu den </span>{bereich.name}
+                </a>
+              </h3>
+              <p class="bereiche__text">{bereich.kurz}</p>
+              <span class="bereiche__pfeil" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vertrauen + Kennzahlen: Hof-Vollband -->
+  <section class="section flaeche-hof">
+    <div class="container">
+      <h2>Woran Sie uns messen können</h2>
+      <p class="vertrauen-text">
+        „Wir zeigen, wie es richtig geht" ist seit den Gründerjahren der
+        Anspruch des Hauses. Damit das kein Spruch bleibt, arbeiten wir mit
+        nachprüfbaren Grundlagen: Unser Qualitäts- und Umweltmanagement ist
+        seit 2007 vom TÜV Süd nach ISO 9001 und ISO 14001 zertifiziert. Für
+        die Arbeitnehmerüberlassung liegt die Erlaubnis der Regionaldirektion
+        Hessen der Bundesagentur für Arbeit vor. Und weil die purus AG von der
+        Familie Güventürk geführt wird, entscheidet hier kein anonymer Konzern
+        über Ihren Auftrag — Zusagen macht jemand, den Sie beim Namen kennen.
+      </p>
+      <Kennzahlen />
+      <p class="vertrauen-link">
+        <a href="/zertifikate/">Zertifikate im Detail ansehen</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Standorte-Teaser: weiß, Standort-Block an der Leitkante -->
+  <section class="section">
+    <div class="container">
+      <h2>Wiesbaden und Kelsterbach — mitten im Rhein-Main-Gebiet</h2>
+      <p class="standorte-intro">
+        Die Zentrale liegt in der Hagenauer Straße 1 in Wiesbaden, der zweite
+        Standort Am Weiher 2 in Kelsterbach, wenige Minuten vom Frankfurter
+        Flughafen. Von dort aus betreut purus Einsätze und Objekte in der
+        ganzen Region — von Taunusstein über Hochheim bis Frankfurt.
+      </p>
+      <ul class="leitliste standorte">
+        <li>
+          <h3 class="standort__ort">{wiesbaden.name}</h3>
+          <address class="standort__adresse">
+            {wiesbaden.strasse}, {wiesbaden.plz} {wiesbaden.ort}
+          </address>
+          <div class="standort__kontakt">
+            <a href={`tel:${SITE.telefon.e164}`}>{SITE.telefon.anzeige}</a>
+            <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+            <span class="mono">{SITE.oeffnungszeiten.anzeige}</span>
+          </div>
+        </li>
+        <li>
+          <h3 class="standort__ort">{kelsterbach.name}</h3>
+          <address class="standort__adresse">
+            {kelsterbach.strasse}, {kelsterbach.plz} {kelsterbach.ort} — {kelsterbach.hinweis}
+          </address>
+          <div class="standort__kontakt">
+            <span class="mono">Erreichbar über die Zentrale:</span>
+            <a href={`tel:${SITE.telefon.e164}`}>{SITE.telefon.anzeige}</a>
+          </div>
+        </li>
+      </ul>
+      <p class="standorte-link">
+        <a href="/standorte/">Standorte und Anfahrt ansehen</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Abschluss-CTA: Nacht-Band, Weiche wird zur Handlung -->
+  <section class="cta-schluss">
+    <div class="container">
+      <h2>Der nächste Schritt</h2>
+      <div class="schluss__bloecke">
+        <div>
+          <h3>Für Bewerber</h3>
+          <p>
+            Sieh dir die offenen Stellen an oder ruf einfach an:
+            <a class="mono" href={`tel:${SITE.telefon.e164}`}>{SITE.telefon.anzeige}</a>,
+            Montag bis Freitag von 08:30 bis 17:30 Uhr. Wenn keine passende
+            Stelle dabei ist, kannst du dich auch initiativ melden.
+          </p>
+          <a class="btn btn--primaer" href="/bewerber/">Offene Stellen ansehen</a>
+        </div>
+        <div>
+          <h3>Für Unternehmen</h3>
+          <p>
+            Schildern Sie uns Ihren Bedarf — telefonisch unter
+            <a class="mono" href={`tel:${SITE.telefon.e164}`}>{SITE.telefon.anzeige}</a>
+            oder über das Kontaktformular. Sie erhalten eine klare Einschätzung
+            statt einer Standardantwort.
+          </p>
+          <a class="btn btn--sekundaer" href="/kontakt/">Kontakt aufnehmen</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* Weiche */
+  .weiche-titel {
+    margin-bottom: var(--raum-l);
+  }
+
+  .weiche-telefon {
+    font-size: 0.85em;
+    color: var(--laub);
+    white-space: nowrap;
+  }
+
+  .weiche__panel h3 {
+    font-size: var(--text-xl);
+    margin-bottom: var(--raum-xs);
+  }
+
+  /* Bereiche: Inhalt in Spalte 3 (Spalte 2 ist die Leerspalte des Rasters) */
+  @media (min-width: 56.25em) {
+    .section-rand__inhalt {
+      grid-column: 3;
+    }
+  }
+
+  .bereiche-intro {
+    color: var(--schiefer);
+    margin-bottom: var(--raum-l);
+  }
+
+  .bereiche__eintrag a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .bereiche__pfeil {
+    display: none;
+    color: var(--laub);
+  }
+
+  @media (min-width: 56.25em) {
+    .bereiche__pfeil {
+      display: block;
+      justify-self: end;
+    }
+  }
+
+  /* Vertrauen */
+  .vertrauen-text {
+    margin-bottom: var(--raum-xl);
+  }
+
+  .vertrauen-link {
+    margin-top: var(--raum-xl);
+  }
+
+  /* Standorte */
+  .standorte-intro {
+    margin-bottom: var(--raum-l);
+  }
+
+  .standorte-link {
+    margin-top: var(--raum-l);
+  }
+
+  /* Abschluss-CTA: zwei Anrede-Blöcke, genau EIN Primär-Button */
+  .schluss__bloecke {
+    display: grid;
+    gap: var(--raum-l);
+  }
+
+  @media (min-width: 56.25em) {
+    .schluss__bloecke {
+      grid-template-columns: 7fr 5fr;
+      gap: var(--raum-xl);
+    }
+  }
+
+  .schluss__bloecke h3 {
+    color: var(--nacht-text);
+    font-size: var(--text-xl);
+    margin-bottom: var(--raum-xs);
+  }
+
+  .schluss__bloecke p {
+    color: var(--nacht-text-soft);
+    margin-bottom: var(--raum-m);
+  }
+
+  /* Links auf Nacht-Fläche: nur Hellgrün (9,02:1), nie Laub */
+  .schluss__bloecke p a {
+    color: var(--hellgruen);
+  }
+
+  .schluss__bloecke .btn--sekundaer {
+    color: var(--nacht-text);
+    border-color: var(--nacht-text-soft);
+  }
+
+  .schluss__bloecke .btn--sekundaer:hover {
+    border-color: var(--nacht-text);
+  }
+</style>

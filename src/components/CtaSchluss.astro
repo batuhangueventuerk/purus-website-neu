@@ -1,0 +1,45 @@
+---
+import { SITE } from '../data/site';
+
+interface Aktion {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  titel: string;
+  text?: string;
+  primaer: Aktion;
+  sekundaer?: Aktion;
+}
+
+const { titel, text, primaer, sekundaer } = Astro.props;
+---
+
+<section class="cta-schluss">
+  <div class="container">
+    <h2>{titel}</h2>
+    {text && <p>{text}</p>}
+    <div class="cta-schluss__aktionen">
+      <a class="btn btn--primaer" href={primaer.href}>{primaer.label}</a>
+      {sekundaer && (
+        <a class="btn btn--sekundaer" href={sekundaer.href}>{sekundaer.label}</a>
+      )}
+      <a class="cta-schluss__telefon" href={`tel:${SITE.telefon.e164}`}>
+        {SITE.telefon.anzeige}
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Sekundär-Button auf Nacht-Fläche: helle Outline (wie .flaeche-nacht). */
+  .cta-schluss .btn--sekundaer {
+    color: var(--nacht-text);
+    border-color: var(--nacht-text-soft);
+  }
+
+  .cta-schluss .btn--sekundaer:hover {
+    border-color: var(--nacht-text);
+  }
+</style>

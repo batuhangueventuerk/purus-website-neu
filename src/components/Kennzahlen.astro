@@ -1,0 +1,19 @@
+---
+import { KENNZAHLEN } from '../data/site';
+---
+
+<ul class="kennzahlen">
+  {KENNZAHLEN.map((zahl) => (
+    <li>
+      <span class="kennzahlen__wert">{zahl.wert}</span>
+      <span class="kennzahlen__label">{zahl.label}</span>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .kennzahlen__wert,
+  .kennzahlen__label {
+    display: block;
+  }
+</style>

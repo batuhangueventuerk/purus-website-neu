@@ -1,0 +1,80 @@
+---
+/**
+ * Kompakte Stellenliste für Branchen- und Standortseiten.
+ *
+ * - Rendert echte HTML-Links auf die Detailseiten (/bewerber/[slug]/),
+ *   keine JS-Abhängigkeit.
+ * - Job-Karten nach Designsystem §8.8: weiße Zeilen auf Hof-Grund,
+ *   transparente Leitkante im Ruhezustand, Meta-Zeile in Mono.
+ * - Leere Liste: ehrlicher Hinweis (Text kommt vom Aufrufer, damit die
+ *   Anrede zum umgebenden Block passt) + Link auf /bewerber/.
+ * - Nur Felder rendern, die wirklich vorhanden sind — nichts erfinden.
+ */
+
+import type { Job } from '../lib/zvoove';
+
+interface Props {
+  jobs: Job[];
+  /** Hinweis bei leerer Liste — Anrede passend zum umgebenden Block wählen. */
+  leerHinweis: string;
+}
+
+const { jobs, leerHinweis } = Astro.props;
+
+/** Meta-Zeile: nur echte Daten, fehlende Teile weglassen. */
+function metaZeile(job: Job): string {
+  return [job.ort, ...job.employmentTags, ...job.scheduleTags]
+    .filter((teil) => teil && teil.trim().length > 0)
+    .join(' · ');
+}
+---
+
+{jobs.length > 0 ? (
+  <ul class="job-liste">
+    {jobs.map((job) => (
+      <li class="job-karte">
+        <div class="job-karte__inhalt">
+          <p class="job-karte__titel">
+            <a href={`/bewerber/${job.slug}/`}>{job.titel}</a>
+          </p>
+          {metaZeile(job).length > 0 && <p class="job-karte__meta">{metaZeile(job)}</p>}
+        </div>
+        <span class="job-karte__pfeil" aria-hidden="true">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+          </svg>
+        </span>
+      </li>
+    ))}
+  </ul>
+) : (
+  <p class="job-liste-leer">
+    {leerHinweis}{' '}
+    <a href="/bewerber/">Alle offenen Stellen ansehen</a>
+  </p>
+)}
+
+<style>
+  /* Leerer Zustand: Einladung zum Handeln, keine Sackgasse. */
+  .job-liste-leer {
+    max-width: 60ch;
+  }
+
+  .job-liste-leer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-min);
+    font-weight: 600;
+  }
+</style>

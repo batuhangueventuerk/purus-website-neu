@@ -1,0 +1,213 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE, STANDORTE } from '../data/site';
+
+const zentrale = STANDORTE.find((s) => s.id === 'wiesbaden') ?? STANDORTE[0];
+---
+
+<BaseLayout
+  title="Datenschutzerklärung"
+  description="Datenschutzerklärung der purus AG: verantwortliche Stelle, Datenschutzbeauftragte, Hosting, Kontaktformular, Bewerbungen und Rechte der Betroffenen."
+  canonicalPath="/datenschutz/"
+  noindex
+>
+  <Breadcrumbs
+    items={[
+      { name: 'Startseite', path: '/' },
+      { name: 'Datenschutz', path: '/datenschutz/' },
+    ]}
+  />
+
+  <section class="hero hero--unterseite">
+    <div class="container">
+      <div class="hero__inner">
+        <h1>Datenschutzerklärung</h1>
+      </div>
+    </div>
+  </section>
+
+  <section class="section--dicht">
+    <div class="container rechtstext">
+      <!-- Sichtbarer Entwurfs-Hinweis: erst nach juristischer Prüfung entfernen. -->
+      <div class="entwurf-hinweis" role="note">
+        <p>
+          <strong>Entwurf — vor Veröffentlichung juristisch prüfen lassen.</strong>
+          Dieser Text ist eine redaktionelle Vorlage und keine Rechtsberatung.
+          Insbesondere Hosting, Formular-Technik und der zvoove-Bewerbungsprozess
+          müssen mit den tatsächlichen technischen Gegebenheiten abgeglichen
+          werden.
+        </p>
+      </div>
+
+      <h2>1. Verantwortliche Stelle</h2>
+      <p>Verantwortlich für die Datenverarbeitung auf dieser Website ist:</p>
+      <address>
+        {SITE.name}<br />
+        {zentrale.strasse}<br />
+        {zentrale.plz} {zentrale.ort}<br />
+        Telefon: <a href={`tel:${SITE.telefon.e164}`}>{SITE.telefon.anzeige}</a><br />
+        E-Mail: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      </address>
+      <p>
+        Vertreten durch den Vorstand: {SITE.vorstandsvorsitzender}
+        (Vorstandsvorsitzender)
+      </p>
+
+      <h2>2. Datenschutzbeauftragte</h2>
+      <p>
+        {SITE.datenschutz.name}<br />
+        Telefon:
+        <a href={`tel:${SITE.datenschutz.telefon.e164}`}>{SITE.datenschutz.telefon.anzeige}</a><br />
+        E-Mail:
+        <a href={`mailto:${SITE.datenschutz.email}`}>{SITE.datenschutz.email}</a>
+      </p>
+      <p>
+        Sie können sich mit allen Fragen zum Datenschutz direkt an unsere
+        Datenschutzbeauftragte wenden.
+      </p>
+
+      <h2>3. Hosting</h2>
+      <p>
+        Diese Website wird bei einem externen Dienstleister gehostet. Beim
+        Aufruf der Seiten verarbeitet der Hoster technisch notwendige Daten
+        (u. a. IP-Adresse, Datum und Uhrzeit des Zugriffs, aufgerufene Seite,
+        Browsertyp) in sogenannten Server-Logfiles. Die Verarbeitung erfolgt
+        auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes
+        Interesse liegt im sicheren und stabilen Betrieb der Website. Mit dem
+        Hoster wurde ein Vertrag über Auftragsverarbeitung nach Art. 28 DSGVO
+        geschlossen.
+      </p>
+      <p class="platzhalter">
+        [PLATZHALTER: Hosting-Anbieter mit Name, Anschrift und Speicherdauer
+        der Logfiles eintragen, sobald final entschieden. AV-Vertrag prüfen.]
+      </p>
+
+      <h2>4. Kontaktformular und E-Mail-Kontakt</h2>
+      <p>
+        Wenn Sie uns über das Kontaktformular oder per E-Mail kontaktieren,
+        verarbeiten wir die von Ihnen angegebenen Daten (Name, E-Mail-Adresse,
+        ggf. Firma und Telefonnummer sowie den Inhalt Ihrer Nachricht)
+        ausschließlich zur Bearbeitung Ihrer Anfrage. Rechtsgrundlage ist
+        Art. 6 Abs. 1 lit. b DSGVO, sofern die Anfrage auf einen Vertrag
+        zielt, im Übrigen Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse
+        an der Beantwortung von Anfragen). Die Daten werden gelöscht, sobald
+        die Anfrage abschließend bearbeitet ist und keine gesetzlichen
+        Aufbewahrungspflichten entgegenstehen.
+      </p>
+      <p class="platzhalter">
+        [PLATZHALTER: Technischen Versandweg des Formulars dokumentieren
+        (Server-seitig? Dienstleister?) und hier ergänzen.]
+      </p>
+
+      <h2>5. Bewerbungen und Jobbörse (zvoove)</h2>
+      <p>
+        Für die Veröffentlichung offener Stellen und die Abwicklung von
+        Bewerbungen nutzen wir die Recruiting-Software zvoove. Wenn Sie sich
+        auf eine Stelle bewerben, werden die von Ihnen übermittelten
+        Bewerbungsdaten (u. a. Name, Kontaktdaten, Lebenslauf,
+        Qualifikationsnachweise) zum Zweck der Durchführung des
+        Bewerbungsverfahrens verarbeitet. Rechtsgrundlage ist Art. 6 Abs. 1
+        lit. b DSGVO in Verbindung mit § 26 BDSG (Entscheidung über die
+        Begründung eines Beschäftigungsverhältnisses). Kommt es nicht zu
+        einer Einstellung, werden die Bewerbungsdaten nach Abschluss des
+        Verfahrens innerhalb der gesetzlich zulässigen Fristen gelöscht,
+        sofern Sie nicht in eine längere Speicherung (Talentpool) eingewilligt
+        haben.
+      </p>
+      <p class="platzhalter">
+        [PLATZHALTER: Vertragsverhältnis mit zvoove (AV-Vertrag), konkrete
+        Löschfristen und ggf. Talentpool-Einwilligungstext juristisch prüfen
+        und ergänzen.]
+      </p>
+
+      <h2>6. Ihre Rechte als betroffene Person</h2>
+      <p>
+        Sie haben gegenüber der purus AG folgende Rechte hinsichtlich der Sie
+        betreffenden personenbezogenen Daten:
+      </p>
+      <ul>
+        <li>Recht auf Auskunft (Art. 15 DSGVO)</li>
+        <li>Recht auf Berichtigung (Art. 16 DSGVO)</li>
+        <li>Recht auf Löschung (Art. 17 DSGVO)</li>
+        <li>Recht auf Einschränkung der Verarbeitung (Art. 18 DSGVO)</li>
+        <li>Recht auf Datenübertragbarkeit (Art. 20 DSGVO)</li>
+        <li>Recht auf Widerspruch gegen die Verarbeitung (Art. 21 DSGVO)</li>
+      </ul>
+      <p>
+        Zur Ausübung Ihrer Rechte genügt eine formlose Nachricht an
+        <a href={`mailto:${SITE.datenschutz.email}`}>{SITE.datenschutz.email}</a>.
+        Ihnen steht zudem ein Beschwerderecht bei einer
+        Datenschutz-Aufsichtsbehörde zu; für Hessen ist dies der Hessische
+        Beauftragte für Datenschutz und Informationsfreiheit.
+      </p>
+
+      <h2>7. Stand dieser Erklärung</h2>
+      <p class="platzhalter">
+        [PLATZHALTER: Datum des Livegangs eintragen. Cookies/Einwilligungs-Banner:
+        Aktuell sind keine einwilligungspflichtigen Dienste vorgesehen (keine
+        Analyse-Tools, keine externen Einbettungen). Sollte sich das ändern,
+        muss diese Erklärung ergänzt und ggf. ein Consent-Banner eingebaut
+        werden.]
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero--unterseite {
+    padding-block: var(--raum-section-dicht) var(--raum-section-dicht);
+  }
+
+  .hero--unterseite h1 {
+    font-size: var(--text-3xl);
+  }
+
+  .rechtstext {
+    padding-bottom: var(--raum-section-dicht);
+  }
+
+  .rechtstext h2 {
+    font-size: var(--text-xl);
+    margin-top: var(--raum-l);
+    margin-bottom: var(--raum-xs);
+  }
+
+  .rechtstext p,
+  .rechtstext address,
+  .rechtstext ul {
+    color: var(--tinte);
+    max-width: 65ch;
+  }
+
+  .rechtstext ul {
+    padding-left: 1.25rem;
+  }
+
+  .rechtstext address {
+    font-style: normal;
+  }
+
+  /* Entwurfs-Hinweis: bewusst auffällig, bis die juristische Prüfung durch ist. */
+  .entwurf-hinweis {
+    max-width: 65ch;
+    margin-bottom: var(--raum-l);
+    padding: var(--raum-s) var(--raum-m);
+    border: 2px solid var(--fehler);
+    border-radius: var(--radius-flaeche);
+  }
+
+  .entwurf-hinweis strong {
+    color: var(--fehler);
+  }
+
+  /* Redaktionelle Platzhalter: sichtbar markiert, vor Livegang klären. */
+  .platzhalter {
+    font-family: var(--font-mono);
+    font-size: var(--text-s);
+    color: var(--schiefer);
+    border-left: 3px solid var(--linie);
+    padding-left: var(--raum-s);
+    margin-top: var(--raum-xs);
+  }
+</style>

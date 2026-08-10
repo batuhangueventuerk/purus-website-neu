@@ -1,0 +1,695 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CtaSchluss from '../../components/CtaSchluss.astro';
+import { SITE } from '../../data/site';
+import { BEREICHE, type Bereich } from '../../data/services';
+import { buildService } from '../../lib/schema';
+
+export function getStaticPaths() {
+  return BEREICHE.map((bereich) => ({
+    params: { slug: bereich.slug },
+    props: { bereich },
+  }));
+}
+
+interface Props {
+  bereich: Bereich;
+}
+
+interface Schritt {
+  titel: string;
+  text: string;
+}
+
+interface Situation {
+  titel: string;
+  text: string;
+}
+
+interface VerwandtLink {
+  label: string;
+  pfad: string;
+}
+
+interface BereichInhalt {
+  /** Title nach Muster "Keyword Stadt" — "| purus AG" hängt buildTitle() an. */
+  title: string;
+  description: string;
+  h1: string;
+  /** Mono-Faktenzeile im Hero — nur verifizierte Angaben. */
+  fakten: string;
+  lead: string;
+  ctaPrimaer: string;
+  nutzenTitel: string;
+  nutzenText: string;
+  situationenTitel: string;
+  situationen: Situation[];
+  ablaufTitel: string;
+  ablauf: Schritt[];
+  qualitaetTitel: string;
+  qualitaet: string[];
+  /** Quersprung für Bewerber — Du-Ansprache, klar abgesetzter Block. */
+  quersprungText: string;
+  verwandtBranchen: VerwandtLink[];
+  verwandtStandorte: VerwandtLink[];
+  schlussTitel: string;
+  schlussText: string;
+  schlussCta: string;
+}
+
+/** Copy verbatim aus content/content-library.md — dort pflegen, hier übernehmen. */
+const INHALTE: Record<string, BereichInhalt> = {
+  'personal-services': {
+    title: 'Arbeitnehmerüberlassung Wiesbaden',
+    description:
+      'Arbeitnehmerüberlassung und Personalvermittlung in Wiesbaden und Rhein-Main: gewerblich, kaufmännisch, Helfer. Mit AÜG-Erlaubnis und festem Ansprechpartner.',
+    h1: 'Arbeitnehmerüberlassung und Personalvermittlung in Wiesbaden',
+    fakten: 'seit 2006 · AÜG-Erlaubnis · Wiesbaden & Rhein-Main',
+    lead: 'Wenn Ihnen Leute fehlen, brauchen Sie keine Datenbank mit tausend Profilen, sondern die drei richtigen. purus sucht gezielt nach Menschen, die fachlich und menschlich in Ihren Betrieb passen — seit 2006 mit Erlaubnis zur Arbeitnehmerüberlassung.',
+    ctaPrimaer: 'Personalbedarf schildern',
+    nutzenTitel: 'Personal, das bleibt, weil es passt',
+    nutzenText:
+      'Zeitarbeit hat oft den Ruf, austauschbar zu sein: heute diese Kraft, morgen jene. Wir arbeiten anders. Bevor wir suchen, klären wir mit Ihnen das Anforderungsprofil — Aufgabe, Team, Schichtmodell, Umfeld. Dann schlagen wir Kandidatinnen und Kandidaten vor, hinter denen wir stehen. Das dauert manchmal einen Tag länger als der schnellste Anbieter, spart Ihnen aber die teuerste Zeit von allen: die für Einarbeitungen, die umsonst waren.',
+    situationenTitel: 'Wann Unternehmen uns rufen',
+    situationen: [
+      {
+        titel: 'Die Produktion fährt hoch, das Team nicht',
+        text: 'Auftragsspitzen, Saisongeschäft, Krankheitswellen: Sie brauchen kurzfristig Verstärkung für Fertigung, Montage oder Schichtbetrieb, ohne dauerhaft Stellen aufzubauen.',
+      },
+      {
+        titel: 'Im Lager fehlt eine Schicht',
+        text: 'Kommissionierung, Versand und Materialfluss dulden keinen Stillstand. Wir stellen Staplerfahrer und Lagerhelfer, die den Betrieb am Laufen halten.',
+      },
+      {
+        titel: 'Eine Fachkraft geht, Ersatz ist nicht in Sicht',
+        text: 'Über die Personalvermittlung besetzen wir Stellen dauerhaft — auch dort, wo der Arbeitsmarkt eng ist. Einige unserer Mandate laufen ausdrücklich als Direkteinstellung ohne Zeitarbeit.',
+      },
+      {
+        titel: 'Das Backoffice braucht Entlastung',
+        text: 'Sachbearbeitung und Verwaltung wachsen leise mit — bis es nicht mehr geht. Kaufmännische Mitarbeitende von purus fangen das auf.',
+      },
+    ],
+    ablaufTitel: 'So arbeiten wir mit Ihnen',
+    ablauf: [
+      {
+        titel: 'Anforderungsprofil klären.',
+        text: 'Wir sprechen über Aufgabe, Team und Rahmenbedingungen — erst dann beginnt die Suche.',
+      },
+      {
+        titel: 'Gezielt rekrutieren.',
+        text: 'Wir suchen aktiv nach passenden Menschen, nicht nach dem nächstbesten Lebenslauf in der Datenbank.',
+      },
+      {
+        titel: 'Auswahl abstimmen.',
+        text: 'Sie lernen die Vorschläge kennen und entscheiden mit.',
+      },
+      {
+        titel: 'Einsatz starten.',
+        text: 'Beginn, Einarbeitung und Konditionen werden gemeinsam festgelegt und schriftlich festgehalten.',
+      },
+      {
+        titel: 'Zusammenarbeit begleiten.',
+        text: 'Ihr fester Ansprechpartner bleibt zuständig — auch nach dem ersten Arbeitstag.',
+      },
+    ],
+    qualitaetTitel: 'Worauf Sie sich verlassen können',
+    qualitaet: [
+      'AÜG-Erlaubnis der Regionaldirektion Hessen der Bundesagentur für Arbeit',
+      'Transparente, vorab vereinbarte Konditionen',
+      'Persönliche Auswahl statt Massenvermittlung',
+      'Fester Ansprechpartner, erreichbar Mo.–Fr. 08:30–17:30 Uhr',
+    ],
+    quersprungText:
+      'Bei purus bekommst du einen Arbeitsvertrag mit allem, was dazugehört — dein Einsatz findet beim Kundenbetrieb statt, dein Arbeitgeber bleibt purus. Viele Stellen kannst du ohne Ausbildung antreten.',
+    verwandtBranchen: [
+      { label: 'Produktion und Industrie', pfad: '/branchen/produktion-industrie/' },
+      { label: 'Lager und Logistik', pfad: '/branchen/lager-logistik/' },
+      { label: 'Handwerk und Technik', pfad: '/branchen/handwerk-technik/' },
+      { label: 'Büro und Verwaltung', pfad: '/branchen/buero-verwaltung/' },
+    ],
+    verwandtStandorte: [
+      { label: 'Standort Wiesbaden', pfad: '/standorte/wiesbaden/' },
+      { label: 'Einsatzgebiet Rhein-Main', pfad: '/standorte/rhein-main/' },
+    ],
+    schlussTitel: 'Ihr Personalbedarf, unsere Aufgabe',
+    schlussText:
+      'Beschreiben Sie uns kurz, wen Sie suchen — telefonisch oder über das Kontaktformular. Sie erhalten eine ehrliche Einschätzung, ob und wie schnell wir liefern können.',
+    schlussCta: 'Personalanfrage senden',
+  },
+  'facility-services': {
+    title: 'Gebäudereinigung Wiesbaden',
+    description:
+      'Gebäudereinigung in Wiesbaden und Rhein-Main: Unterhalts-, Glas- und Industriereinigung, Grünpflege, Winterdienst. ISO 9001/14001, fester Ansprechpartner.',
+    h1: 'Gebäudereinigung und Facility Services in Wiesbaden',
+    fakten: 'seit 1987 · ISO 9001 & ISO 14001 · Rhein-Main-Gebiet',
+    lead: '1987 hat Haci Güventürk mit einem Mob und einem Lächeln angefangen. Heute reinigt und betreut purus Objekte im ganzen Rhein-Main-Gebiet — mit dokumentierter Qualität nach ISO 9001 und ISO 14001 und einem Objektleiter, den Sie beim Namen kennen.',
+    ctaPrimaer: 'Objekt beschreiben und Angebot anfordern',
+    nutzenTitel: 'Sauberkeit ist kein Zufall, sondern ein Prozess',
+    nutzenText:
+      'Ob eine Reinigung gut ist, merken Sie nicht am Angebot, sondern nach acht Wochen: wenn niemand mehr hinschauen muss. Damit es so bleibt, arbeitet purus mit klaren Leistungsverzeichnissen, regelmäßigen Objektkontrollen und dokumentierten Abläufen. Und wenn doch etwas nicht stimmt, rufen Sie keine Hotline an, sondern den Menschen, der Ihr Objekt betreut.',
+    situationenTitel: 'Für wen wir arbeiten',
+    situationen: [
+      {
+        titel: 'Büro- und Verwaltungsobjekte',
+        text: 'Regelmäßige Unterhaltsreinigung, die sich in Ihren Betrieb einfügt statt ihn zu stören — auf Wunsch außerhalb der Kernzeiten.',
+      },
+      {
+        titel: 'Industrie und Produktion',
+        text: 'Produktionsumgebungen und technische Flächen stellen eigene Anforderungen an Mittel, Maschinen und Sicherheit. Unsere Teams werden dafür gezielt eingewiesen.',
+      },
+      {
+        titel: 'Alten- und Pflegeheime',
+        text: 'Hygiene in sensiblen Bereichen verlangt Sorgfalt und Verlässlichkeit — jeden Tag, nicht nur bei der Begehung.',
+      },
+      {
+        titel: 'Objekte mit Außenflächen',
+        text: 'Grünpflege im Sommer, Winterdienst bei Frost, Gebäudereinigung das ganze Jahr: eine Verantwortung, ein Ansprechpartner, eine Rechnung.',
+      },
+    ],
+    ablaufTitel: 'Vom ersten Gespräch zum laufenden Betrieb',
+    ablauf: [
+      {
+        titel: 'Bedarf verstehen.',
+        text: 'Wir sehen uns Ihr Objekt an und klären Anforderungen und Rahmenbedingungen.',
+      },
+      {
+        titel: 'Start planen.',
+        text: 'Leistungsverzeichnis, Abläufe und Personaleinsatz werden transparent festgelegt.',
+      },
+      {
+        titel: 'Team einweisen.',
+        text: 'Die Mitarbeitenden werden passend zum Objekt ausgewählt und fachlich geschult.',
+      },
+      {
+        titel: 'Qualität prüfen.',
+        text: 'Der Start wird eng begleitet, die Leistung von Beginn an kontrolliert und dokumentiert.',
+      },
+      {
+        titel: 'Dauerhaft betreuen.',
+        text: 'Regelmäßige Objektkontrollen und ein fester Objektleiter sichern das Niveau — auf Dauer, nicht nur am Anfang.',
+      },
+    ],
+    qualitaetTitel: 'Nachprüfbar statt versprochen',
+    qualitaet: [
+      'Qualitäts- und Umweltmanagement nach ISO 9001 und ISO 14001, zertifiziert durch den TÜV Süd (seit 2007)',
+      'Regelmäßige, dokumentierte Objektkontrollen',
+      'Fester Objektleiter statt wechselnder Zuständigkeiten',
+      'Ausbildungsbetrieb im Gebäudereiniger-Handwerk — wir bilden aktuell selbst aus',
+    ],
+    quersprungText:
+      'Reinigung ist das Stammgeschäft von purus seit 1987 — und purus bildet im Gebäudereiniger-Handwerk selbst aus. Alle offenen Stellen findest du im Bewerberbereich.',
+    verwandtBranchen: [
+      { label: 'Reinigung und Gebäudeservice', pfad: '/branchen/reinigung-gebaeudeservice/' },
+    ],
+    verwandtStandorte: [
+      { label: 'Standort Wiesbaden', pfad: '/standorte/wiesbaden/' },
+      { label: 'Einsatzgebiet Rhein-Main', pfad: '/standorte/rhein-main/' },
+    ],
+    schlussTitel: 'Lassen Sie uns Ihr Objekt ansehen',
+    schlussText:
+      'Beschreiben Sie uns Größe, Nutzung und gewünschte Leistungen — wir melden uns mit Rückfragen oder direkt mit einem Terminvorschlag für die Begehung.',
+    schlussCta: 'Angebot für Ihr Objekt anfordern',
+  },
+  'airport-services': {
+    title: 'Airport Services Frankfurt',
+    description:
+      'Airport Services am Frankfurter Flughafen: Personal für Frachtabfertigung und Bodenverkehrsdienste. Seit 2006 vor Ort, Standort Kelsterbach, kurze Wege.',
+    h1: 'Airport Services am Frankfurter Flughafen',
+    fakten: 'seit 2006 · Frankfurter Flughafen · Standort Kelsterbach',
+    lead: 'Am Flughafen zählt jede Stunde — und jede Person muss den Anforderungen des Standorts genügen. purus stellt seit 2006 Personal für Frachtabfertigung und Bodenverkehrsdienste, gesteuert vom Standort Kelsterbach, wenige Minuten vom Flughafen entfernt.',
+    ctaPrimaer: 'Personalbedarf am Flughafen schildern',
+    nutzenTitel: 'Verstärkung, die den Flughafen kennt',
+    nutzenText:
+      'Flughafenprozesse verzeihen wenig: Frachtfenster, Slotzeiten und Sicherheitsanforderungen geben den Takt vor. Wer hier Personal stellt, muss wissen, wie der Standort funktioniert. purus arbeitet seit 2006 am Frankfurter Flughafen und wählt Mitarbeitende gezielt für dieses Umfeld aus — vom Vorfeldfahrer bis zur Reinigungskraft im Terminal.',
+    situationenTitel: 'Wann wir am Flughafen gefragt sind',
+    situationen: [
+      {
+        titel: 'Das Frachtaufkommen schwankt',
+        text: 'Saisonspitzen und kurzfristige Mehrmengen lassen sich mit der Stammbelegschaft allein selten abdecken. Wir stellen Personal bereit, wenn das Aufkommen steigt.',
+      },
+      {
+        titel: 'Der Dienstplan hat Lücken',
+        text: 'Ausfälle in Schichtbetrieben müssen schnell geschlossen werden. Über unseren Standort Kelsterbach sind die Wege kurz — organisatorisch und geografisch.',
+      },
+      {
+        titel: 'Ein Prozess braucht dauerhaft Leute',
+        text: 'Nicht jeder Bedarf ist eine Spitze. Auch für laufende Aufgaben in Terminal, Küche oder Vorfeld stellen wir Mitarbeitende, die bleiben.',
+      },
+    ],
+    ablaufTitel: 'So kommen Sie zu Ihrem Team',
+    ablauf: [
+      {
+        titel: 'Anforderung klären.',
+        text: 'Einsatzort, Aufgabe, Schichtmodell und notwendige Qualifikationen werden im Detail besprochen.',
+      },
+      {
+        titel: 'Personal auswählen.',
+        text: 'Wir schlagen Mitarbeitende vor, die zu den Anforderungen des Flughafenumfelds passen.',
+      },
+      {
+        titel: 'Einsatz koordinieren.',
+        text: 'Planung und Kommunikation laufen eng mit Ihrem operativen Team.',
+      },
+      {
+        titel: 'Verlässlich begleiten.',
+        text: 'Bei kurzfristigen Änderungen erreichen Sie Ihren festen Ansprechpartner direkt — ohne Umwege.',
+      },
+    ],
+    qualitaetTitel: 'Worauf Sie am Flughafen zählen können',
+    qualitaet: [
+      'Seit 2006 durchgehend am Frankfurter Flughafen tätig',
+      'Standort Kelsterbach (Am Weiher 2) in unmittelbarer Flughafennähe',
+      'Persönliche Abstimmung bei sensiblen Prozessen',
+      'Fester Ansprechpartner für kurzfristige Anpassungen',
+    ],
+    quersprungText:
+      'purus arbeitet seit 2006 am Frankfurter Flughafen — vom Standort Kelsterbach sind die Wege kurz. Alle offenen Stellen findest du im Bewerberbereich.',
+    verwandtBranchen: [
+      { label: 'Lager und Logistik', pfad: '/branchen/lager-logistik/' },
+      { label: 'Reinigung und Gebäudeservice', pfad: '/branchen/reinigung-gebaeudeservice/' },
+    ],
+    verwandtStandorte: [
+      { label: 'Standort Kelsterbach', pfad: '/standorte/kelsterbach/' },
+      { label: 'Einsatzgebiet Rhein-Main', pfad: '/standorte/rhein-main/' },
+    ],
+    schlussTitel: 'Personal für Ihren Flughafenprozess',
+    schlussText:
+      'Schildern Sie uns Aufgabe und Zeitraum — wir sagen Ihnen schnell und ehrlich, was wir stellen können.',
+    schlussCta: 'Anfrage für Airport-Personal senden',
+  },
+  'call-center-services': {
+    title: 'Call Center Dienstleister Wiesbaden',
+    description:
+      'Call Center Services aus Wiesbaden: Inbound, Outbound, Beschwerdemanagement und Backoffice. Eingearbeitete Teams, seit 2009, mit festem Ansprechpartner.',
+    h1: 'Call Center Services aus Wiesbaden',
+    fakten: 'seit 2009 · Inbound & Outbound · Wiesbaden',
+    lead: 'Ihre Kunden merken sofort, ob am anderen Ende jemand sitzt, der das Produkt kennt. Deshalb arbeiten unsere Teams erst dann für Sie, wenn sie auf Ihre Prozesse und Ihren Ton eingearbeitet sind. Call Center Services gibt es bei purus seit 2009.',
+    ctaPrimaer: 'Erreichbarkeitsbedarf schildern',
+    nutzenTitel: 'Erreichbarkeit, die sich nach Ihrem Unternehmen anhört',
+    nutzenText:
+      'Ausgelagerte Telefonie scheitert selten an der Technik und oft am Ton. Unsere Mitarbeitenden werden vor dem ersten Gespräch auf Ihre Produkte, Abläufe und Kommunikationsstandards eingearbeitet — damit Anrufer nicht merken, dass sie nicht direkt bei Ihnen gelandet sind. Und wenn das Aufkommen schwankt, halten wir die Erreichbarkeit trotzdem.',
+    situationenTitel: 'Wann Unternehmen uns einschalten',
+    situationen: [
+      {
+        titel: 'Das Anrufaufkommen übersteigt das Team',
+        text: 'Ihre Leute sind gut, aber zu wenige. Wir übernehmen Spitzen oder ganze Zeitfenster, damit niemand in der Leitung hängt.',
+      },
+      {
+        titel: 'Beschwerden brauchen geschulte Ansprache',
+        text: 'Gerade schwierige Gespräche entscheiden über Kundenbeziehungen. Unsere Mitarbeitenden sind für sensible Anliegen geschult.',
+      },
+      {
+        titel: 'Das Backoffice hat saisonale Spitzen',
+        text: 'Bestellannahme, Datenpflege, Vorgangsbearbeitung: Wir unterstützen dort, wo schwankendes Aufkommen interne Kapazitäten sprengt.',
+      },
+    ],
+    ablaufTitel: 'Von der Anforderung zum laufenden Betrieb',
+    ablauf: [
+      {
+        titel: 'Anforderung verstehen.',
+        text: 'Gesprächsvolumen, Themen und gewünschte Servicequalität werden gemeinsam geklärt.',
+      },
+      {
+        titel: 'Team einarbeiten.',
+        text: 'Die Mitarbeitenden lernen Ihre Produkte, Prozesse und Kommunikationsstandards kennen, bevor sie das erste Gespräch führen.',
+      },
+      {
+        titel: 'Betrieb aufnehmen.',
+        text: 'Der Start wird eng begleitet, die Qualität laufend geprüft.',
+      },
+      {
+        titel: 'Kontinuierlich betreuen.',
+        text: 'Ein fester Ansprechpartner hält die Erreichbarkeit stabil — auch bei Auslastungsspitzen.',
+      },
+    ],
+    qualitaetTitel: 'Worauf Sie sich verlassen können',
+    qualitaet: [
+      'Geschulte, auf Ihr Unternehmen eingearbeitete Mitarbeitende',
+      'Verlässliche Erreichbarkeit auch bei schwankendem Aufkommen',
+      'Fester Ansprechpartner für Ihre Anforderungen',
+      'Teil eines ISO-9001-zertifizierten Qualitätsmanagements',
+    ],
+    quersprungText:
+      'Inbound, Outbound, Backoffice: Wenn du gern telefonierst und organisierst, sieh dir die offenen Stellen an — oder melde dich initiativ unter 0611 98635-0.',
+    verwandtBranchen: [
+      { label: 'Büro und Verwaltung', pfad: '/branchen/buero-verwaltung/' },
+    ],
+    verwandtStandorte: [
+      { label: 'Standort Wiesbaden', pfad: '/standorte/wiesbaden/' },
+    ],
+    schlussTitel: 'Sprechen wir über Ihre Erreichbarkeit',
+    schlussText:
+      'Erzählen Sie uns, welche Gespräche Sie abgeben möchten — wir melden uns mit einer konkreten Einschätzung.',
+    schlussCta: 'Anfrage für Call Center Services senden',
+  },
+};
+
+const { bereich } = Astro.props;
+const inhalt = INHALTE[bereich.slug];
+
+if (!inhalt) {
+  throw new Error(`Kein Seiteninhalt für Bereich "${bereich.slug}" hinterlegt.`);
+}
+---
+
+<BaseLayout
+  title={inhalt.title}
+  description={inhalt.description}
+  canonicalPath={bereich.pfad}
+  jsonLd={[buildService(bereich)]}
+>
+  <Breadcrumbs
+    items={[
+      { name: 'Startseite', path: '/' },
+      { name: 'Für Unternehmen', path: '/unternehmen/' },
+      { name: bereich.name, path: bereich.pfad },
+    ]}
+  />
+
+  <!-- Hero: Unterseiten-Anatomie, Sie-Ansprache -->
+  <section class="hero hero--unterseite">
+    <div class="container">
+      <div class="hero__inner">
+        <p class="hero__fakten">{inhalt.fakten}</p>
+        <h1>{inhalt.h1}</h1>
+        <p class="lead">{inhalt.lead}</p>
+        <div class="hero__ctas">
+          <a class="btn btn--primaer btn--voll-mobil" href="/kontakt/">{inhalt.ctaPrimaer}</a>
+          <a class="btn btn--sekundaer btn--voll-mobil" href={`tel:${SITE.telefon.e164}`}>
+            Direkt anrufen: {SITE.telefon.anzeige}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Nutzenversprechen: dichtes Hof-Band -->
+  <section class="section--dicht flaeche-hof nutzen">
+    <div class="container">
+      <h2>{inhalt.nutzenTitel}</h2>
+      <p>{inhalt.nutzenText}</p>
+    </div>
+  </section>
+
+  <!-- Leistungskatalog: Randspalten-Section, Listen mit Markern statt Boxen -->
+  <section class="section">
+    <div class="container section-rand">
+      <div class="section-rand__rand">
+        <h2 class="leitkante">Unsere Leistungen im Überblick</h2>
+      </div>
+      <div class="section-rand__inhalt">
+        <div class="leistungen">
+          {bereich.leistungen.map((gruppe) => (
+            <div class="leistungen__gruppe">
+              <h3>{gruppe.titel}</h3>
+              <ul class="leistungen__punkte">
+                {gruppe.punkte.map((punkt) => (
+                  <li>{punkt}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Typische Situationen: Hof-Band, Textraster ohne Boxen -->
+  <section class="section flaeche-hof">
+    <div class="container">
+      <h2 class="situationen-titel">{inhalt.situationenTitel}</h2>
+      <div class="situationen">
+        {inhalt.situationen.map((situation) => (
+          <div class="situationen__eintrag">
+            <h3>{situation.titel}</h3>
+            <p>{situation.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Ablauf: die Leitkante als Zeitstrahl — eine echte Sequenz -->
+  <section class="section">
+    <div class="container section-rand">
+      <div class="section-rand__rand">
+        <h2 class="leitkante">{inhalt.ablaufTitel}</h2>
+      </div>
+      <div class="section-rand__inhalt">
+        <ol class="leitliste ablauf">
+          {inhalt.ablauf.map((schritt, index) => (
+            <li>
+              <h3>
+                <span class="ablauf__schritt mono">Schritt {index + 1}</span>
+                <span class="ablauf__titel">{schritt.titel}</span>
+              </h3>
+              <p class="ablauf__text">{schritt.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Qualitätsnachweise: dichtes Hof-Band, Marker-Liste -->
+  <section class="section--dicht flaeche-hof qualitaet">
+    <div class="container">
+      <h2>{inhalt.qualitaetTitel}</h2>
+      <ul class="nachweise">
+        {inhalt.qualitaet.map((punkt) => (
+          <li>{punkt}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Branchen- und Standort-Absprünge (statische Links, Seiten entstehen parallel) -->
+  <section class="section--dicht verwandt">
+    <div class="container">
+      <h2>Vertiefung: Branchen und Standorte</h2>
+      <p class="verwandt__intro">
+        Auf den Branchenseiten sehen Sie, in welchen Umfeldern purus aktuell
+        arbeitet — die Standortseiten zeigen, von wo aus die Einsätze gesteuert
+        werden.
+      </p>
+      <ul class="linkliste">
+        {inhalt.verwandtBranchen.map((link) => (
+          <li><a href={link.pfad}>{link.label}</a></li>
+        ))}
+        {inhalt.verwandtStandorte.map((link) => (
+          <li><a href={link.pfad}>{link.label}</a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Quersprung für Bewerber: Du-Ansprache, klar abgesetzter Block -->
+  <section class="section--dicht flaeche-hof quersprung" aria-label="Hinweis für Bewerber">
+    <div class="container">
+      <div class="quersprung__panel">
+        <h2>Du suchst einen Job in diesem Bereich?</h2>
+        <p>{inhalt.quersprungText}</p>
+        <a class="btn btn--primaer" href="/bewerber/">Offene Stellen ansehen</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kontakt-CTA: Zentrale, keine erfundenen Ansprechpartner -->
+  <CtaSchluss
+    titel={inhalt.schlussTitel}
+    text={inhalt.schlussText}
+    primaer={{ label: inhalt.schlussCta, href: '/kontakt/' }}
+  />
+</BaseLayout>
+
+<style>
+  /* Unterseiten-Hero: H1 eine Stufe kleiner als auf der Startseite */
+  .hero--unterseite {
+    padding-block: var(--raum-section-dicht) var(--raum-section);
+  }
+
+  .hero--unterseite h1 {
+    font-size: var(--text-3xl);
+  }
+
+  @media (min-width: 56.25em) {
+    .section-rand__inhalt {
+      grid-column: 3;
+    }
+  }
+
+  /* Nutzenversprechen */
+  .nutzen h2 {
+    margin-bottom: var(--raum-s);
+  }
+
+  .nutzen p {
+    color: var(--schiefer);
+  }
+
+  /* Leistungskatalog: Gruppen als Textspalten, Punkte mit Markern an einer Linie */
+  .leistungen {
+    display: grid;
+    gap: var(--raum-l) var(--raum-xl);
+  }
+
+  @media (min-width: 37.5em) {
+    .leistungen {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .leistungen__gruppe h3 {
+    font-size: var(--text-l);
+    margin-bottom: var(--raum-xs);
+  }
+
+  .leistungen__punkte {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--raum-xs);
+  }
+
+  .leistungen__punkte li {
+    position: relative;
+    padding-left: 1.25rem;
+    color: var(--schiefer);
+    max-width: 55ch;
+  }
+
+  /* Marker: kleines Markengrün-Quadrat (Fläche, nie Text) */
+  .leistungen__punkte li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--gruen);
+  }
+
+  /* Typische Situationen: zweispaltiges Textraster, bewusst keine Boxen */
+  .situationen-titel {
+    margin-bottom: var(--raum-l);
+  }
+
+  .situationen {
+    display: grid;
+    gap: var(--raum-l) var(--raum-xl);
+  }
+
+  @media (min-width: 37.5em) {
+    .situationen {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .situationen__eintrag h3 {
+    font-size: var(--text-l);
+    margin-bottom: var(--raum-2xs);
+  }
+
+  .situationen__eintrag p {
+    color: var(--schiefer);
+    max-width: 55ch;
+  }
+
+  /* Ablauf: Schritt-Nummer (Mono) über der Titelzeile — echte Sequenz */
+  .ablauf h3 {
+    display: grid;
+    gap: var(--raum-2xs);
+  }
+
+  .ablauf__schritt {
+    color: var(--laub);
+    font-weight: 500;
+  }
+
+  .ablauf__titel {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: var(--text-l);
+  }
+
+  .ablauf__text {
+    color: var(--schiefer);
+    margin-top: var(--raum-2xs);
+    max-width: 60ch;
+  }
+
+  /* Qualitätsnachweise: Marker-Liste wie Leistungskatalog */
+  .qualitaet h2 {
+    margin-bottom: var(--raum-m);
+  }
+
+  .nachweise {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--raum-s);
+  }
+
+  .nachweise li {
+    position: relative;
+    padding-left: 1.25rem;
+    max-width: 65ch;
+  }
+
+  .nachweise li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--gruen);
+  }
+
+  /* Verwandte Seiten: kompakte Linkliste, 44px-Ziele */
+  .verwandt h2 {
+    font-size: var(--text-xl);
+    margin-bottom: var(--raum-xs);
+  }
+
+  .verwandt__intro {
+    color: var(--schiefer);
+    margin-bottom: var(--raum-s);
+  }
+
+  .linkliste {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--raum-xs) var(--raum-l);
+  }
+
+  .linkliste a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-min);
+    font-weight: 600;
+  }
+
+  /* Quersprung: einzelnes weißes Panel auf Hof — klar abgesetzter Du-Block */
+  .quersprung__panel {
+    background: var(--weiss);
+    border-radius: var(--radius-flaeche);
+    padding: clamp(1.5rem, 1.25rem + 1.5vw, 2.5rem);
+    max-width: 46rem;
+  }
+
+  .quersprung__panel h2 {
+    font-size: var(--text-xl);
+    margin-bottom: var(--raum-xs);
+  }
+
+  .quersprung__panel p {
+    color: var(--schiefer);
+    margin-bottom: var(--raum-m);
+  }
+</style>

@@ -1,0 +1,141 @@
+---
+/**
+ * Filter für die Jobliste (Designsystem §8.9).
+ *
+ * Ohne JavaScript: ein normales GET-Formular — der Submit lädt die Seite neu,
+ * alle Stellen bleiben sichtbar und verlinkt (statisches Hosting, keine
+ * Server-Auswertung). Mit JavaScript: sofortiges Filtern per hidden-Attribut,
+ * die Links bleiben vollständig im DOM (Crawler sehen immer alle Stellen).
+ * URL-Parameter (?ort=…&zeit=…) werden beim Laden übernommen, Deep-Links
+ * funktionieren also.
+ */
+import type { Job } from '../../lib/zvoove';
+
+interface Props {
+  jobs: Job[];
+  /** id des <ul class="job-liste">, das gefiltert wird. */
+  listeId: string;
+}
+
+const { jobs, listeId } = Astro.props;
+
+const orte = [...new Set(jobs.map((job) => job.ort).filter(Boolean))].sort((a, b) =>
+  a.localeCompare(b, 'de'),
+);
+
+// Nur Arbeitszeit-Optionen anbieten, die im aktuellen Bestand vorkommen —
+// tote Filteroptionen führen sonst zu leeren Ergebnissen.
+const ZEIT_REIHENFOLGE = ['Vollzeit', 'Teilzeit', 'Minijob', 'Schicht', 'Nachtarbeit', 'Wochenende'];
+const vorhandeneZeiten = new Set(jobs.flatMap((job) => [...job.employmentTags, ...job.scheduleTags]));
+const zeiten = ZEIT_REIHENFOLGE.filter((zeit) => vorhandeneZeiten.has(zeit));
+---
+
+<form class="job-filter" method="get" action="" data-job-filter data-liste={listeId}>
+  <div class="feld">
+    <label for="filter-ort">Ort</label>
+    <select id="filter-ort" name="ort">
+      <option value="">Alle Orte</option>
+      {orte.map((ort) => <option value={ort}>{ort}</option>)}
+    </select>
+  </div>
+
+  <div class="feld">
+    <label for="filter-zeit">Arbeitszeit</label>
+    <select id="filter-zeit" name="zeit">
+      <option value="">Alle Arbeitszeiten</option>
+      {zeiten.map((zeit) => <option value={zeit}>{zeit}</option>)}
+    </select>
+  </div>
+
+  <button class="btn btn--sekundaer" type="submit">Stellen filtern</button>
+</form>
+
+<p class="job-filter__zaehler" aria-live="polite" data-job-zaehler>
+  {jobs.length === 1 ? '1 Stelle gefunden' : `${jobs.length} Stellen gefunden`}
+</p>
+
+<script is:inline>
+  (function () {
+    var form = document.querySelector('[data-job-filter]');
+    if (!form) return;
+
+    var liste = document.getElementById(form.getAttribute('data-liste') || '');
+    var zaehler = document.querySelector('[data-job-zaehler]');
+    var ortSelect = form.querySelector('#filter-ort');
+    var zeitSelect = form.querySelector('#filter-zeit');
+    if (!liste || !zaehler || !ortSelect || !zeitSelect) return;
+
+    var karten = Array.prototype.slice.call(liste.querySelectorAll('.job-karte'));
+
+    function anwenden() {
+      var ort = ortSelect.value;
+      var zeit = zeitSelect.value;
+      var sichtbar = 0;
+
+      karten.forEach(function (karte) {
+        var zeiten = (karte.getAttribute('data-zeiten') || '').split('|');
+        var passt =
+          (ort === '' || karte.getAttribute('data-ort') === ort) &&
+          (zeit === '' || zeiten.indexOf(zeit) !== -1);
+        // Nur ausblenden — die Links bleiben im DOM.
+        karte.hidden = !passt;
+        if (passt) sichtbar += 1;
+      });
+
+      zaehler.textContent =
+        sichtbar === 1 ? '1 Stelle gefunden' : sichtbar + ' Stellen gefunden';
+    }
+
+    function urlAktualisieren() {
+      if (!window.history.replaceState) return;
+      var params = new URLSearchParams(window.location.search);
+      if (ortSelect.value) params.set('ort', ortSelect.value);
+      else params.delete('ort');
+      if (zeitSelect.value) params.set('zeit', zeitSelect.value);
+      else params.delete('zeit');
+      var query = params.toString();
+      window.history.replaceState(
+        null,
+        '',
+        window.location.pathname + (query ? '?' + query : '')
+      );
+    }
+
+    ortSelect.addEventListener('change', function () {
+      anwenden();
+      urlAktualisieren();
+    });
+    zeitSelect.addEventListener('change', function () {
+      anwenden();
+      urlAktualisieren();
+    });
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      anwenden();
+      urlAktualisieren();
+    });
+
+    // Deep-Link: ?ort=…&zeit=… beim Laden übernehmen (nur gültige Werte).
+    var start = new URLSearchParams(window.location.search);
+    var startOrt = start.get('ort');
+    var startZeit = start.get('zeit');
+    var geaendert = false;
+    if (startOrt && ortSelect.querySelector('option[value="' + CSS.escape(startOrt) + '"]')) {
+      ortSelect.value = startOrt;
+      geaendert = true;
+    }
+    if (startZeit && zeitSelect.querySelector('option[value="' + CSS.escape(startZeit) + '"]')) {
+      zeitSelect.value = startZeit;
+      geaendert = true;
+    }
+    if (geaendert) anwenden();
+  })();
+</script>
+
+<style>
+  /* Der Submit-Button ist das Formularende der No-JS-Variante; mit JS filtert
+     die Auswahl sofort, der Button bleibt als explizite Aktion erhalten. */
+  .job-filter button {
+    justify-self: start;
+  }
+</style>

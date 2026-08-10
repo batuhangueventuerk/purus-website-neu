@@ -1,0 +1,131 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE, STANDORTE } from '../data/site';
+
+const zentrale = STANDORTE.find((s) => s.id === 'wiesbaden') ?? STANDORTE[0];
+---
+
+<BaseLayout
+  title="Impressum"
+  description="Impressum der purus AG, Hagenauer Straße 1, 65203 Wiesbaden: Vertretung, Registereintrag, Umsatzsteuer-ID, Aufsichtsbehörde und Verantwortlicher."
+  canonicalPath="/impressum/"
+  noindex
+>
+  <Breadcrumbs
+    items={[
+      { name: 'Startseite', path: '/' },
+      { name: 'Impressum', path: '/impressum/' },
+    ]}
+  />
+
+  <section class="hero hero--unterseite">
+    <div class="container">
+      <div class="hero__inner">
+        <h1>Impressum</h1>
+      </div>
+    </div>
+  </section>
+
+  <section class="section--dicht">
+    <div class="container rechtstext">
+      <h2>Angaben gemäß § 5 DDG</h2>
+      <address>
+        {SITE.name}<br />
+        {zentrale.strasse}<br />
+        {zentrale.plz} {zentrale.ort}
+      </address>
+
+      <h2>Vertreten durch</h2>
+      <p>Vorstand: {SITE.vorstandsvorsitzender} (Vorstandsvorsitzender)</p>
+      {/* TODO [PLATZHALTER aus der Content-Library]: Für eine AG ist zusätzlich
+          die Angabe des/der Aufsichtsratsvorsitzenden üblich (§ 80 AktG analog
+          für Geschäftsbriefe). Name ist nicht freigegeben — vor Livegang
+          ergänzen. */}
+
+      <h2>Kontakt</h2>
+      <p>
+        Telefon: <a href={`tel:${SITE.telefon.e164}`}>{SITE.telefon.anzeige}</a><br />
+        Telefax: {SITE.fax.anzeige}<br />
+        E-Mail: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      </p>
+
+      <h2>Registereintrag</h2>
+      <p>
+        Eintragung im Handelsregister.<br />
+        Registergericht: {SITE.register.gericht}<br />
+        Registernummer: {SITE.register.hrb}
+      </p>
+
+      <h2>Umsatzsteuer-ID</h2>
+      <p>
+        Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz:<br />
+        {SITE.register.ustId}
+      </p>
+
+      <h2>Aufsichtsbehörde</h2>
+      <p>
+        Erlaubnis zur Arbeitnehmerüberlassung nach § 1 AÜG, erteilt durch:<br />
+        Bundesagentur für Arbeit, Regionaldirektion Hessen<br />
+        Saonestraße 2–4, 60528 Frankfurt am Main
+      </p>
+
+      <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+      <p>
+        {SITE.vorstandsvorsitzender}<br />
+        {zentrale.strasse}<br />
+        {zentrale.plz} {zentrale.ort}
+      </p>
+
+      <h2>EU-Streitschlichtung</h2>
+      <p>
+        Die Europäische Kommission stellt eine Plattform zur
+        Online-Streitbeilegung (OS) bereit:
+        <a href="https://ec.europa.eu/consumers/odr/" rel="noopener">
+          https://ec.europa.eu/consumers/odr/</a>.
+        Unsere E-Mail-Adresse finden Sie oben im Impressum.
+      </p>
+
+      <h2>Verbraucherstreitbeilegung</h2>
+      <p>
+        Wir sind nicht verpflichtet und nicht bereit, an
+        Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle
+        teilzunehmen.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero--unterseite {
+    padding-block: var(--raum-section-dicht) var(--raum-section-dicht);
+  }
+
+  .hero--unterseite h1 {
+    font-size: var(--text-3xl);
+  }
+
+  .rechtstext {
+    padding-bottom: var(--raum-section-dicht);
+  }
+
+  .rechtstext h2 {
+    font-size: var(--text-xl);
+    margin-top: var(--raum-l);
+    margin-bottom: var(--raum-xs);
+  }
+
+  .rechtstext h2:first-child {
+    margin-top: 0;
+  }
+
+  .rechtstext p,
+  .rechtstext address {
+    color: var(--tinte);
+    max-width: 65ch;
+  }
+
+  .rechtstext address {
+    font-style: normal;
+  }
+</style>

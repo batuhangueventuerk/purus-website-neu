@@ -1,0 +1,254 @@
+---
+/**
+ * Bewerber-Hub: alle offenen Stellen aus zvoove als echte HTML-Links,
+ * Filter (nur ausblendend), Warum-purus, Bewerbungsprozess, FAQ-Auszug.
+ * Ansprache: durchgehend Du (Bewerberbereich duzt).
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CtaSchluss from '../../components/CtaSchluss.astro';
+import JobFilter from '../../components/jobs/JobFilter.astro';
+import JobList from '../../components/jobs/JobList.astro';
+import { getJobs } from '../../lib/zvoove';
+import { SITE } from '../../data/site';
+
+const jobs = await getJobs();
+const anzahl = jobs.length;
+---
+
+<BaseLayout
+  title="Stellenangebote Wiesbaden und Rhein-Main"
+  description="Jobs in Wiesbaden, am Frankfurter Flughafen und im Rhein-Main-Gebiet: Produktion, Lager, Handwerk, Reinigung, Büro. Bewirb dich unkompliziert bei purus."
+  canonicalPath="/bewerber/"
+>
+  <!-- Hero: weiß, Leitkante — Mono-Zeile mit echten Fakten -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero__inner">
+        <p class="hero__fakten">
+          {anzahl} offene {anzahl === 1 ? 'Stelle' : 'Stellen'} · Wiesbaden &amp; Rhein-Main · Arbeitgeber seit 1987
+        </p>
+        <h1>Dein nächster Job im Rhein-Main-Gebiet</h1>
+        <p class="lead">
+          Produktion, Lager, Handwerk, Reinigung oder Büro: purus hat aktuell
+          offene Stellen in Wiesbaden, Taunusstein, Niedernhausen, Bad
+          Schwalbach, Hochheim und am Frankfurter Flughafen. Viele davon kannst
+          du ohne Ausbildung antreten.
+        </p>
+        <div class="hero__ctas">
+          <a class="btn btn--primaer btn--voll-mobil" href="#stellen">Alle offenen Stellen ansehen</a>
+          <a class="btn btn--sekundaer btn--voll-mobil" href={`tel:${SITE.telefon.e164}`}>
+            Direkt anrufen: {SITE.telefon.anzeige}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Jobbörse: Hof-Vollband, Filter blendet nur aus (alle Links im DOM) -->
+  <section class="section flaeche-hof" id="stellen">
+    <div class="container">
+      <h2>Alle offenen Stellen</h2>
+      <p class="stellen-intro">
+        Jede Stelle hier ist echt und aktuell aus unserer Jobbörse. Nichts
+        Passendes dabei? Ruf an unter
+        <a class="mono" href={`tel:${SITE.telefon.e164}`}>{SITE.telefon.anzeige}</a> —
+        wir wissen oft schon vor der Veröffentlichung, was als Nächstes
+        gebraucht wird.
+      </p>
+      <JobFilter jobs={jobs} listeId="job-liste" />
+      <JobList jobs={jobs} id="job-liste" headingLevel="h3" />
+    </div>
+  </section>
+
+  <!-- Warum purus: Randspalten-Section, weiß -->
+  <section class="section--weit">
+    <div class="container section-rand">
+      <div class="section-rand__rand">
+        <h2 class="leitkante">Was du von purus erwarten kannst</h2>
+      </div>
+      <div class="section-rand__inhalt warum">
+        <h3>Ein Arbeitsvertrag, der bei uns liegt</h3>
+        <p>
+          Du bist bei der purus AG angestellt — mit allem, was dazugehört. Dein
+          Einsatz findet beim Kundenbetrieb statt, dein Arbeitgeber bleibt
+          purus. Die Erlaubnis zur Arbeitnehmerüberlassung haben wir seit 2006,
+          erteilt von der Regionaldirektion Hessen der Bundesagentur für Arbeit.
+        </p>
+
+        <h3>Menschen, die deine Bewerbung kennen</h3>
+        <p>
+          purus ist ein Familienunternehmen aus Wiesbaden, keine Konzernzentrale
+          mit Ticketsystem. Wenn du anrufst, sprichst du mit jemandem, der deine
+          Bewerbung kennt — Montag bis Freitag von 08:30 bis 17:30 Uhr unter
+          <a class="mono" href={`tel:${SITE.telefon.e164}`}>{SITE.telefon.anzeige}</a>.
+        </p>
+
+        <h3>Einstieg auch ohne Ausbildung</h3>
+        <p>
+          Ein großer Teil unserer Stellen sind Helfer- und Anlerntätigkeiten.
+          Aktuell suchen wir zum Beispiel Produktionshelfer in Taunusstein und
+          Helfer in der Gebäudetechnik in Frankfurt — ausdrücklich mit oder
+          ohne Berufserfahrung.
+        </p>
+
+        <h3>Wege in die Festanstellung</h3>
+        <p>
+          Mehrere unserer aktuellen Stellen laufen mit Option auf Übernahme
+          durch den Kundenbetrieb, etwa als Maschinenbediener in Bad Schwalbach
+          oder Hochheim. Andere sind von Anfang an Direkteinstellungen ohne
+          Zeitarbeit, zum Beispiel als Industriemechaniker oder Elektroniker in
+          Frankfurt.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bewerbungsprozess: Hof-Band, Leitliste — eine echte Sequenz -->
+  <section class="section flaeche-hof">
+    <div class="container">
+      <h2>So läuft deine Bewerbung</h2>
+      <ol class="leitliste prozess">
+        <li>
+          <h3>1. Stelle finden oder initiativ melden</h3>
+          <p>
+            Such dir in der Jobbörse eine Stelle aus. Ist nichts Passendes
+            dabei, melde dich trotzdem — per Telefon oder über das
+            Kontaktformular. Wir wissen oft schon vor der Veröffentlichung, was
+            als Nächstes gebraucht wird.
+          </p>
+        </li>
+        <li>
+          <h3>2. Bewerbung abschicken</h3>
+          <p>
+            Für den Anfang reicht dein Lebenslauf. Zeugnisse und Nachweise
+            kannst du nachreichen, wenn wir sie brauchen.
+          </p>
+        </li>
+        <li>
+          <h3>3. Persönliches Gespräch</h3>
+          <p>
+            Wir melden uns bei dir und laden dich zu einem Gespräch ein — in
+            Wiesbaden, in Kelsterbach oder telefonisch. Dabei klären wir, was
+            du kannst, was du willst und welche Einsätze dazu passen.
+          </p>
+        </li>
+        <li>
+          <h3>4. Vertrag und erster Arbeitstag</h3>
+          <p>
+            Passt es für beide Seiten, bekommst du deinen Arbeitsvertrag bei
+            purus. Vor dem ersten Tag weißt du, wo du arbeitest, in welcher
+            Schicht und wer dein Ansprechpartner ist.
+          </p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- FAQ-Auszug: weiß, dichte Section, native details — KEIN FAQPage-Schema -->
+  <section class="section--dicht faq-auszug">
+    <div class="container">
+      <h2>Kurz beantwortet</h2>
+      <div class="faq">
+        <details>
+          <summary>
+            Kostet mich die Vermittlung etwas?
+            <svg class="faq__icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="10" y1="4" x2="10" y2="16" />
+              <line x1="4" y1="10" x2="16" y2="10" />
+            </svg>
+          </summary>
+          <div>
+            <p>Nein. Du bewirbst dich, wir kümmern uns um den Rest.</p>
+          </div>
+        </details>
+        <details>
+          <summary>
+            Muss ich ein Anschreiben mitschicken?
+            <svg class="faq__icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="10" y1="4" x2="10" y2="16" />
+              <line x1="4" y1="10" x2="16" y2="10" />
+            </svg>
+          </summary>
+          <div>
+            <p>Nein. Lebenslauf genügt für den ersten Schritt.</p>
+          </div>
+        </details>
+        <details>
+          <summary>
+            Was ist, wenn ein Einsatz endet?
+            <svg class="faq__icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="10" y1="4" x2="10" y2="16" />
+              <line x1="4" y1="10" x2="16" y2="10" />
+            </svg>
+          </summary>
+          <div>
+            <p>
+              Dein Arbeitsverhältnis besteht mit purus, nicht mit dem
+              Einsatzbetrieb. Wir besprechen mit dir den nächsten Einsatz.
+            </p>
+          </div>
+        </details>
+      </div>
+      <p class="faq-link">
+        <a href="/faq/">Alle Fragen und Antworten lesen</a>
+      </p>
+    </div>
+  </section>
+
+  <CtaSchluss
+    titel="Bereit? Dann fang an"
+    text={`Sieh dir die offenen Stellen an oder ruf uns an. Wenn du möchtest, kannst du deine Bewerbung auch zuerst per E-Mail an ${SITE.email} schicken.`}
+    primaer={{ label: 'Alle offenen Stellen ansehen', href: '#stellen' }}
+    sekundaer={{ label: 'Fragen zur Bewerbung stellen', href: '/kontakt/' }}
+  />
+</BaseLayout>
+
+<style>
+  .stellen-intro {
+    color: var(--schiefer);
+    margin-bottom: var(--raum-l);
+  }
+
+  #stellen h2,
+  .faq-auszug h2 {
+    margin-bottom: var(--raum-s);
+  }
+
+  /* Warum-purus: Inhalt in Spalte 3 (Spalte 2 ist die Leerspalte des Rasters) */
+  @media (min-width: 56.25em) {
+    .section-rand__inhalt {
+      grid-column: 3;
+    }
+  }
+
+  .warum h3 {
+    margin-bottom: var(--raum-xs);
+  }
+
+  .warum h3 + p {
+    margin-bottom: var(--raum-l);
+  }
+
+  .warum p {
+    color: var(--schiefer);
+  }
+
+  /* Prozess an der Leitkante */
+  .prozess {
+    margin-top: var(--raum-l);
+  }
+
+  .prozess h3 {
+    font-size: var(--text-l);
+    margin-bottom: var(--raum-2xs);
+  }
+
+  .prozess p {
+    color: var(--schiefer);
+    max-width: 60ch;
+  }
+
+  .faq-link {
+    margin-top: var(--raum-m);
+  }
+</style>

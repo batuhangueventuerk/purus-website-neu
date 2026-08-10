@@ -1,0 +1,134 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CtaSchluss from '../../components/CtaSchluss.astro';
+import { BRANCHEN } from '../../data/branchen';
+import { getJobs } from '../../lib/zvoove';
+import { matchJobsToBranche } from '../../lib/match';
+
+// Ein memoisierter Fetch pro Build — die Zähler sind echte Zahlen, keine Deko.
+const jobs = await getJobs();
+const brancheMitZahl = BRANCHEN.map((branche) => ({
+  branche,
+  anzahl: matchJobsToBranche(jobs, branche.slug).length,
+}));
+---
+
+<BaseLayout
+  title="Branchen"
+  description="Jobs und Personal nach Branchen: Produktion und Industrie, Lager und Logistik, Handwerk und Technik, Reinigung und Gebäudeservice, Büro und Verwaltung."
+  canonicalPath="/branchen/"
+>
+  <Breadcrumbs
+    items={[
+      { name: 'Startseite', path: '/' },
+      { name: 'Branchen', path: '/branchen/' },
+    ]}
+  />
+
+  <!-- Einleitung: Unterseiten-Hero -->
+  <section class="hero hero--unterseite">
+    <div class="container">
+      <div class="hero__inner">
+        <p class="hero__fakten">5 Branchen · {jobs.length} offene Stellen · Rhein-Main-Gebiet</p>
+        <h1>Branchen: Hier arbeitet purus</h1>
+        <p class="lead">
+          Fünf Branchen, ein Bild davon, wo purus tatsächlich im Einsatz ist.
+          Jede Branchenseite zeigt beides: welche Jobs es dort aktuell gibt —
+          und was Unternehmen aus diesem Umfeld bei purus beauftragen können.
+          Die genannten Stellen sind echte, offene Positionen aus unserer
+          Jobbörse.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Übersicht: Leitlinien-Liste statt Karten-Grid -->
+  <section class="section--dicht">
+    <div class="container section-rand">
+      <div class="section-rand__rand">
+        <h2 class="leitkante">Die fünf Branchen im Überblick</h2>
+      </div>
+      <div class="section-rand__inhalt">
+        <ul class="leitliste branchen-liste">
+          {brancheMitZahl.map(({ branche, anzahl }) => (
+            <li class="branchen-liste__eintrag">
+              <p class="branchen-liste__name">
+                <a href={branche.pfad}>{branche.name}</a>
+              </p>
+              <p class="branchen-liste__meta mono">
+                {anzahl === 1 ? '1 offene Stelle' : `${anzahl} offene Stellen`}
+              </p>
+              <p class="branchen-liste__text">{branche.hubKurz}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <CtaSchluss
+    titel="Die passende Branche nicht dabei?"
+    text="Ein Anruf klärt es am schnellsten — für Jobsuchende wie für Unternehmen: 0611 98635-0, Montag bis Freitag von 08:30 bis 17:30 Uhr."
+    primaer={{ label: 'Alle offenen Stellen ansehen', href: '/bewerber/' }}
+    sekundaer={{ label: 'Anfrage senden', href: '/kontakt/' }}
+  />
+</BaseLayout>
+
+<style>
+  .hero--unterseite {
+    padding-block: var(--raum-section-dicht) var(--raum-section);
+  }
+
+  .hero--unterseite h1 {
+    font-size: var(--text-3xl);
+  }
+
+  @media (min-width: 56.25em) {
+    .section-rand__inhalt {
+      grid-column: 3;
+    }
+  }
+
+  /* Branchen-Zeile: ganze Zeile reagiert, Name führt den Link. */
+  .branchen-liste__eintrag {
+    display: grid;
+    gap: var(--raum-2xs);
+  }
+
+  .branchen-liste__name {
+    font-family: var(--font-display);
+    font-variation-settings: 'wdth' 115;
+    font-stretch: var(--display-stretch);
+    font-weight: 660;
+    font-size: var(--text-xl);
+    line-height: 1.15;
+  }
+
+  .branchen-liste__name a {
+    color: var(--tinte);
+    text-decoration: none;
+    display: inline-flex;
+    min-height: var(--touch-min);
+    align-items: center;
+  }
+
+  .branchen-liste__eintrag:hover .branchen-liste__name a,
+  .branchen-liste__eintrag:focus-within .branchen-liste__name a {
+    color: var(--laub);
+  }
+
+  li.branchen-liste__eintrag:hover::before,
+  li.branchen-liste__eintrag:focus-within::before {
+    transform: scale(1.4);
+  }
+
+  .branchen-liste__meta {
+    color: var(--schiefer);
+  }
+
+  .branchen-liste__text {
+    color: var(--schiefer);
+    max-width: 55ch;
+  }
+</style>

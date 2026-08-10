@@ -1,0 +1,195 @@
+---
+import { SITE, STANDORTE, SOCIALS } from '../data/site';
+import { BEREICHE } from '../data/services';
+
+const jahr = new Date().getFullYear();
+const wiesbaden = STANDORTE.find((s) => s.id === 'wiesbaden')!;
+const kelsterbach = STANDORTE.find((s) => s.id === 'kelsterbach')!;
+
+const linksPurus = [
+  { label: 'Offene Stellen', pfad: '/bewerber/' },
+  { label: 'Über uns', pfad: '/ueber-uns/' },
+  { label: 'Zertifikate', pfad: '/zertifikate/' },
+  { label: 'Häufige Fragen', pfad: '/faq/' },
+  { label: 'Standorte', pfad: '/standorte/' },
+  { label: 'Kontakt', pfad: '/kontakt/' },
+];
+
+// Einfache SVG-Glyphen (Lucide-Stil) je Plattform — gerendert erst, wenn in
+// site.ts verifizierte Profil-URLs eingetragen sind.
+const socialIcons: Record<string, string> = {
+  LinkedIn:
+    '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4V8h4v2a6 6 0 0 1 2-2z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>',
+  YouTube:
+    '<path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33 2.78 2.78 0 0 0 1.94 2c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.33 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/>',
+  Instagram:
+    '<rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>',
+  Xing:
+    '<path d="M8 7l-3 5 2.5 4.5"/><path d="M18 3l-6 10.5L15.5 21"/>',
+  Facebook:
+    '<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
+  X: '<path d="M4 4l16 16"/><path d="M20 4L4 20"/>',
+};
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__kopf">
+      <a href="/" aria-label="purus AG — zur Startseite">
+        <img
+          src="/brand/logos/purus-white.png"
+          alt="purus AG"
+          width="109"
+          height="40"
+          loading="lazy"
+        />
+      </a>
+      <p class="site-footer__wertformel">{SITE.wertformel}</p>
+    </div>
+
+    <div class="site-footer__spalten">
+      <div>
+        <p class="site-footer__titel">Zentrale Wiesbaden</p>
+        <address>
+          {SITE.name}<br />
+          {wiesbaden.strasse}<br />
+          {wiesbaden.plz} {wiesbaden.ort}
+        </address>
+        <ul class="site-footer__kontakt">
+          <li>
+            <a class="mono" href={`tel:${SITE.telefon.e164}`}>Telefon: {SITE.telefon.anzeige}</a>
+          </li>
+          <li><span class="mono">Fax: {SITE.fax.anzeige}</span></li>
+          <li>
+            <a class="mono" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+          </li>
+          <li><span class="mono">{SITE.oeffnungszeiten.anzeige}</span></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="site-footer__titel">Standort Kelsterbach</p>
+        <address>
+          {SITE.name}<br />
+          {kelsterbach.strasse}<br />
+          {kelsterbach.plz} {kelsterbach.ort}
+        </address>
+        <p class="site-footer__hinweis">Erreichbar über die Zentrale:</p>
+        <ul class="site-footer__kontakt">
+          <li>
+            <a class="mono" href={`tel:${SITE.telefon.e164}`}>{SITE.telefon.anzeige}</a>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="site-footer__titel">Leistungen</p>
+        <ul>
+          {BEREICHE.map((bereich) => (
+            <li><a href={bereich.pfad}>{bereich.name}</a></li>
+          ))}
+          <li><a href="/branchen/">Branchen</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="site-footer__titel">purus</p>
+        <ul>
+          {linksPurus.map((link) => (
+            <li><a href={link.pfad}>{link.label}</a></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    {/* TODO Social: purus ist auf LinkedIn, YouTube, Instagram, Xing, Facebook
+        und X vertreten — die Profil-URLs sind noch nicht verifiziert. Sobald
+        sie in src/data/site.ts (SOCIALS) eingetragen sind, erscheinen die
+        Icons hier automatisch. */}
+    {SOCIALS.length > 0 && (
+      <ul class="site-footer__social">
+        {SOCIALS.map((profil) => (
+          <li>
+            <a href={profil.url} rel="noopener">
+              <span class="visually-hidden">purus AG auf {profil.plattform}</span>
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                set:html={socialIcons[profil.plattform]}
+              />
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
+
+    <div class="site-footer__rechtliches">
+      <span>© {jahr} purus AG</span>
+      <a href="/impressum/">Impressum</a>
+      <a href="/datenschutz/">Datenschutz</a>
+      <span>{SITE.register.hrb} ({SITE.register.gericht})</span>
+      <span>ISO 9001 und ISO 14001 ({SITE.zertifizierung.stelle})</span>
+      <span class="site-footer__claim">{SITE.claim}</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer__kopf {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--raum-s) var(--raum-l);
+    margin-bottom: var(--raum-l);
+  }
+
+  .site-footer__kopf a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-min);
+  }
+
+  .site-footer__kontakt {
+    margin-top: var(--raum-s);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .site-footer__kontakt li {
+    display: flex;
+  }
+
+  .site-footer__kontakt a,
+  .site-footer__kontakt span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.25rem;
+  }
+
+  .site-footer__kontakt a:hover {
+    color: var(--hellgruen);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .site-footer__hinweis {
+    margin-top: var(--raum-s);
+    font-size: var(--text-s);
+    color: var(--nacht-text-soft);
+  }
+
+  .site-footer__social {
+    margin-bottom: var(--raum-m);
+  }
+
+  .site-footer__claim {
+    margin-left: auto;
+  }
+</style>

@@ -1,0 +1,120 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CtaSchluss from '../components/CtaSchluss.astro';
+import { FAQ_GRUPPEN } from '../data/faq';
+
+/**
+ * Bewusst KEIN FAQPage-Schema auf dieser Seite: Google hat die
+ * FAQ-Rich-Results 2026 abgeschaltet — das Markup brächte keinen Nutzen mehr
+ * und bläht nur den Head auf (SEO-Vorgabe des Projekts). Es bleibt bei der
+ * BreadcrumbList aus der Breadcrumbs-Komponente.
+ *
+ * Die Fragen laufen über native <details>/<summary> — ohne JS vollständig
+ * bedienbar, Inhalte für Crawler immer im DOM.
+ */
+---
+
+<BaseLayout
+  title="Häufige Fragen"
+  description="Antworten auf häufige Fragen an die purus AG: Bewerbung und Unterlagen, Zeitarbeit und Übernahme, Personalanfragen und Zusammenarbeit für Unternehmen."
+  canonicalPath="/faq/"
+>
+  <Breadcrumbs
+    items={[
+      { name: 'Startseite', path: '/' },
+      { name: 'Häufige Fragen', path: '/faq/' },
+    ]}
+  />
+
+  <!-- Einleitung: Unterseiten-Hero -->
+  <section class="hero hero--unterseite">
+    <div class="container">
+      <div class="hero__inner">
+        <p class="hero__fakten">0611 98635-0 · Mo.–Fr. 08:30–17:30 Uhr</p>
+        <h1>Häufige Fragen an purus</h1>
+        <p class="lead">
+          Die häufigsten Fragen aus Bewerbungsgesprächen und Kundenanfragen —
+          ehrlich beantwortet. Wenn deine oder Ihre Frage fehlt: 0611 98635-0,
+          Montag bis Freitag von 08:30 bis 17:30 Uhr.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Drei Gruppen, nach Zielgruppe getrennt (Bewerber duzen, Unternehmen siezen) -->
+  {FAQ_GRUPPEN.map((gruppe, index) => (
+    <section
+      class:list={['section--dicht', 'faq-gruppe', { 'flaeche-hof': index % 2 === 1 }]}
+      aria-labelledby={`faq-${gruppe.id}`}
+    >
+      <div class="container section-rand">
+        <div class="section-rand__rand">
+          <p class="eyebrow">
+            {gruppe.zielgruppe === 'du' ? 'Für Bewerber' : 'Für Unternehmen'}
+          </p>
+          <h2 class="leitkante" id={`faq-${gruppe.id}`}>{gruppe.titel}</h2>
+        </div>
+        <div class="section-rand__inhalt">
+          <div class="faq">
+            {gruppe.eintraege.map((eintrag) => (
+              <details>
+                <summary>
+                  {eintrag.frage}
+                  <span class="faq__icon" aria-hidden="true">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                    >
+                      <path d="M12 5v14" />
+                      <path d="M5 12h14" />
+                    </svg>
+                  </span>
+                </summary>
+                <div set:html={eintrag.antwortHtml} />
+              </details>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <CtaSchluss
+    titel="Deine oder Ihre Frage war nicht dabei?"
+    text="Ein Anruf klärt die meisten Fragen am schnellsten: 0611 98635-0, Montag bis Freitag von 08:30 bis 17:30 Uhr. Schriftlich geht es über das Kontaktformular oder an info@purus.de — Antwort innerhalb der Geschäftszeiten."
+    primaer={{ label: 'Zum Kontaktformular', href: '/kontakt/' }}
+    sekundaer={{ label: 'Offene Stellen ansehen', href: '/bewerber/' }}
+  />
+</BaseLayout>
+
+<style>
+  .hero--unterseite {
+    padding-block: var(--raum-section-dicht) var(--raum-section);
+  }
+
+  .hero--unterseite h1 {
+    font-size: var(--text-3xl);
+  }
+
+  @media (min-width: 56.25em) {
+    .section-rand__inhalt {
+      grid-column: 3;
+    }
+  }
+
+  .faq-gruppe .eyebrow {
+    margin-bottom: var(--raum-xs);
+  }
+
+  /* Erste sichtbare Trennlinie über der Gruppe, Rest kommt aus global.css. */
+  .faq details:first-of-type {
+    border-top: 1px solid var(--linie-leicht); /* dekorativ */
+  }
+</style>

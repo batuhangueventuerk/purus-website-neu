@@ -1,0 +1,227 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CtaSchluss from '../components/CtaSchluss.astro';
+import { ORG_ID } from '../lib/schema';
+import { SITE } from '../data/site';
+
+/**
+ * hasCredential wird hier LOKAL ergänzt statt in src/lib/schema.ts —
+ * schema.ts entsteht parallel durch einen anderen Agenten (Kollisionsgefahr).
+ *
+ * Der Block nutzt dieselbe @id wie das Organization-Schema aus dem BaseLayout
+ * (ORG_ID): Schema-Konsumenten führen Knoten mit identischer @id zusammen,
+ * die Credentials hängen sich also an die bestehende Organisation, ohne sie
+ * zu duplizieren.
+ */
+const orgCredentials = {
+  '@context': 'https://schema.org',
+  '@type': 'EmploymentAgency',
+  '@id': ORG_ID,
+  hasCredential: [
+    {
+      '@type': 'Certification',
+      name: 'ISO 9001 — Qualitätsmanagement',
+      issuedBy: { '@type': 'Organization', name: 'TÜV Süd' },
+    },
+    {
+      '@type': 'Certification',
+      name: 'ISO 14001 — Umweltmanagement',
+      issuedBy: { '@type': 'Organization', name: 'TÜV Süd' },
+    },
+    {
+      '@type': 'Certification',
+      name: 'Erlaubnis zur Arbeitnehmerüberlassung (AÜG)',
+      issuedBy: {
+        '@type': 'GovernmentOrganization',
+        name: 'Bundesagentur für Arbeit, Regionaldirektion Hessen',
+      },
+    },
+  ],
+};
+
+const nachweise = [
+  {
+    id: 'iso-9001',
+    titel: 'ISO 9001 — Qualitätsmanagement, zertifiziert durch den TÜV Süd',
+    meta: `seit ${SITE.zertifizierung.seit} · TÜV Süd`,
+    text: 'Seit 2007 ist das Qualitätsmanagement der purus AG nach ISO 9001 zertifiziert. Die Norm verlangt, dass Abläufe definiert, dokumentiert und regelmäßig überprüft werden — vom Angebot über die Leistungserbringung bis zum Umgang mit Reklamationen.',
+    bedeutet: [
+      'Ihre Leistung ist in einem Leistungsverzeichnis beschrieben, nicht nur mündlich vereinbart.',
+      'Kontrollen und Ergebnisse werden dokumentiert — Sie können Qualität nachvollziehen statt sie zu erahnen.',
+      'Reklamationen folgen einem festen Prozess: Sie werden aufgenommen, bearbeitet und ausgewertet, damit derselbe Fehler nicht zweimal passiert.',
+      'Ein externer Auditor des TÜV Süd prüft das System regelmäßig — nicht wir uns selbst.',
+    ],
+  },
+  {
+    id: 'iso-14001',
+    titel: 'ISO 14001 — Umweltmanagement, zertifiziert durch den TÜV Süd',
+    meta: `seit ${SITE.zertifizierung.seit} · TÜV Süd`,
+    text: 'Ebenfalls seit 2007 führt purus ein Umweltmanagementsystem nach ISO 14001. Die Norm verpflichtet dazu, Umweltauswirkungen des eigenen Handelns zu erfassen, zu bewerten und systematisch zu verringern.',
+    bedeutet: [
+      'Reinigungsmittel und Verfahren werden auch nach Umweltkriterien ausgewählt und eingesetzt.',
+      'Der Umgang mit Ressourcen und Abfällen folgt definierten Abläufen.',
+      'Wenn Ihr Unternehmen eigene Nachhaltigkeitsanforderungen an Lieferanten stellt, können Sie die Zertifizierung als Nachweis in Ihre Dokumentation aufnehmen.',
+    ],
+  },
+  {
+    id: 'aueg',
+    titel: 'Erlaubnis zur Arbeitnehmerüberlassung',
+    meta: `seit ${SITE.aueg.seit} · Bundesagentur für Arbeit`,
+    text: 'Arbeitnehmerüberlassung ist in Deutschland erlaubnispflichtig. purus verfügt über die Erlaubnis nach dem Arbeitnehmerüberlassungsgesetz (AÜG), erteilt von der zuständigen Aufsichtsbehörde: Bundesagentur für Arbeit, Regionaldirektion Hessen, Saonestraße 2–4, 60528 Frankfurt am Main. Der Geschäftsbereich Personal Services besteht auf dieser Grundlage seit 2006.',
+    bedeutet: [
+      'Die Überlassung von Mitarbeitenden an Ihr Unternehmen steht auf einer geprüften rechtlichen Grundlage.',
+      'Die Behörde beaufsichtigt die Einhaltung der gesetzlichen Pflichten des Verleihers — ein Schutz auch für Sie als Entleiher.',
+      'Fragen zu gesetzlichen Änderungen rund um die Überlassung beantworten wir im Rahmen der Zusammenarbeit mit.',
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Zertifikate ISO 9001 und ISO 14001"
+  description="ISO 9001, ISO 14001 (TÜV Süd) und die AÜG-Erlaubnis der Bundesagentur für Arbeit: welche Nachweise die purus AG führt und was sie für Kunden bedeuten."
+  canonicalPath="/zertifikate/"
+  jsonLd={[orgCredentials]}
+>
+  <Breadcrumbs
+    items={[
+      { name: 'Startseite', path: '/' },
+      { name: 'Zertifikate', path: '/zertifikate/' },
+    ]}
+  />
+
+  <!-- Einleitung: durchgehend Sie-Ansprache -->
+  <section class="hero hero--unterseite">
+    <div class="container">
+      <div class="hero__inner">
+        <p class="hero__fakten">ISO 9001 · ISO 14001 · AÜG-Erlaubnis</p>
+        <h1>Zertifikate und Erlaubnisse der purus AG</h1>
+        <p class="lead">
+          Vertrauen ist gut — nachprüfbar ist besser. Auf dieser Seite finden
+          Sie die Zertifikate und behördlichen Erlaubnisse, mit denen purus
+          arbeitet, und vor allem: was sie im Alltag für Sie bedeuten. Denn ein
+          Zertifikat nützt Ihnen nur, wenn dahinter gelebte Praxis steht.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Drei Nachweise an der Leitkante: Norm, Erklärung, konkreter Nutzen -->
+  {nachweise.map((nachweis, index) => (
+    <section
+      class:list={['section--dicht', 'nachweis', { 'flaeche-hof': index % 2 === 1 }]}
+      aria-labelledby={`nachweis-${nachweis.id}`}
+    >
+      <div class="container section-rand">
+        <div class="section-rand__rand">
+          <p class="mono nachweis__meta">{nachweis.meta}</p>
+          <h2 class="leitkante" id={`nachweis-${nachweis.id}`}>{nachweis.titel}</h2>
+        </div>
+        <div class="section-rand__inhalt">
+          <p class="nachweis__text">{nachweis.text}</p>
+          <h3>Was das konkret für Sie bedeutet</h3>
+          <ul class="nachweis__punkte">
+            {nachweis.bedeutet.map((punkt) => (
+              <li>{punkt}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <!-- Einordnung -->
+  <section class="section einordnung">
+    <div class="container">
+      <h2>Warum wir das dokumentieren</h2>
+      <p>
+        Ein familiengeführtes Unternehmen lebt von persönlichen Zusagen — aber
+        persönlich und dokumentiert sind kein Widerspruch. Die Kombination aus
+        beidem ist der Kern der Arbeitsweise von purus: kurze Wege und feste
+        Ansprechpartner auf der einen Seite, extern geprüfte Prozesse auf der
+        anderen. Sie müssen sich nicht zwischen Nähe und Nachweisbarkeit
+        entscheiden.
+      </p>
+      <!-- [PLATZHALTER: Zertifikats-PDFs oder Urkunden-Scans verlinken, sobald
+           freigegeben. Gültigkeitszeiträume vor Livegang prüfen.] -->
+    </div>
+  </section>
+
+  <CtaSchluss
+    titel="Fragen zu unseren Nachweisen"
+    text="Wenn Sie für Ihre Lieferantenbewertung Unterlagen benötigen, sprechen Sie uns an: 0611 98635-0 oder info@purus.de."
+    primaer={{ label: 'Unterlagen anfragen', href: '/kontakt/' }}
+  />
+</BaseLayout>
+
+<style>
+  .hero--unterseite {
+    padding-block: var(--raum-section-dicht) var(--raum-section);
+  }
+
+  .hero--unterseite h1 {
+    font-size: var(--text-3xl);
+  }
+
+  @media (min-width: 56.25em) {
+    .section-rand__inhalt {
+      grid-column: 3;
+    }
+  }
+
+  .nachweis__meta {
+    color: var(--laub);
+    font-weight: 500;
+    margin-bottom: var(--raum-2xs);
+  }
+
+  .nachweis h2 {
+    font-size: var(--text-xl);
+  }
+
+  .nachweis__text {
+    color: var(--schiefer);
+    margin-bottom: var(--raum-m);
+    max-width: 60ch;
+  }
+
+  .nachweis h3 {
+    font-size: var(--text-l);
+    margin-bottom: var(--raum-s);
+  }
+
+  /* Marker-Liste an einer Linie — keine Icon-Karten */
+  .nachweis__punkte {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--raum-s);
+  }
+
+  .nachweis__punkte li {
+    position: relative;
+    padding-left: 1.25rem;
+    max-width: 65ch;
+    color: var(--schiefer);
+  }
+
+  .nachweis__punkte li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--gruen);
+  }
+
+  .einordnung h2 {
+    margin-bottom: var(--raum-s);
+  }
+
+  .einordnung p {
+    color: var(--schiefer);
+  }
+</style>

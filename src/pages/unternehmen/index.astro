@@ -1,0 +1,376 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CtaSchluss from '../../components/CtaSchluss.astro';
+import Kennzahlen from '../../components/Kennzahlen.astro';
+import { SITE } from '../../data/site';
+import { BEREICHE } from '../../data/services';
+
+/**
+ * Typische Situationen als Einstieg in die vier Bereiche.
+ * Copy abgeleitet aus den Bereichsseiten der Content-Library (verifiziert).
+ */
+const situationen = [
+  {
+    titel: 'Die Produktion fährt hoch, das Team nicht',
+    text: 'Auftragsspitzen, Saisongeschäft, Krankheitswellen: Sie brauchen kurzfristig Verstärkung für Fertigung, Lager oder Schichtbetrieb, ohne dauerhaft Stellen aufzubauen.',
+    linkLabel: 'Zu den Personal Services',
+    pfad: '/unternehmen/personal-services/',
+  },
+  {
+    titel: 'Ihr Objekt braucht laufende Betreuung',
+    text: 'Unterhaltsreinigung, Grünpflege im Sommer, Winterdienst bei Frost: eine Verantwortung, ein Ansprechpartner, eine Rechnung.',
+    linkLabel: 'Zu den Facility Services',
+    pfad: '/unternehmen/facility-services/',
+  },
+  {
+    titel: 'Das Frachtaufkommen schwankt',
+    text: 'Saisonspitzen und Lücken im Dienstplan lassen sich mit der Stammbelegschaft allein selten abdecken — und am Frankfurter Flughafen zählt jede Stunde.',
+    linkLabel: 'Zu den Airport Services',
+    pfad: '/unternehmen/airport-services/',
+  },
+  {
+    titel: 'Das Anrufaufkommen übersteigt das Team',
+    text: 'Ihre Leute sind gut, aber zu wenige. Wir übernehmen Spitzen oder ganze Zeitfenster, damit niemand in der Leitung hängt.',
+    linkLabel: 'Zu den Call Center Services',
+    pfad: '/unternehmen/call-center-services/',
+  },
+];
+
+const branchen = [
+  { label: 'Produktion und Industrie', pfad: '/branchen/produktion-industrie/' },
+  { label: 'Lager und Logistik', pfad: '/branchen/lager-logistik/' },
+  { label: 'Handwerk und Technik', pfad: '/branchen/handwerk-technik/' },
+  { label: 'Reinigung und Gebäudeservice', pfad: '/branchen/reinigung-gebaeudeservice/' },
+  { label: 'Büro und Verwaltung', pfad: '/branchen/buero-verwaltung/' },
+];
+
+const standorte = [
+  { label: 'Standort Wiesbaden', pfad: '/standorte/wiesbaden/' },
+  { label: 'Standort Kelsterbach', pfad: '/standorte/kelsterbach/' },
+  { label: 'Einsatzgebiet Rhein-Main', pfad: '/standorte/rhein-main/' },
+];
+---
+
+<BaseLayout
+  title="Personaldienstleistungen Rhein-Main"
+  description="Personal, Gebäudereinigung, Airport- und Call-Center-Services im Rhein-Main-Gebiet. Familiengeführt, ISO 9001/14001-zertifiziert, mit festen Ansprechpartnern."
+  canonicalPath="/unternehmen/"
+>
+  <Breadcrumbs
+    items={[
+      { name: 'Startseite', path: '/' },
+      { name: 'Für Unternehmen', path: '/unternehmen/' },
+    ]}
+  />
+
+  <!-- Hero: Unterseiten-Anatomie, durchgehend Sie-Ansprache -->
+  <section class="hero hero--unterseite">
+    <div class="container">
+      <div class="hero__inner">
+        <p class="hero__fakten">seit 1987 · familiengeführt · 200+ Mitarbeitende im Einsatz</p>
+        <h1>Personaldienstleistungen im Rhein-Main-Gebiet</h1>
+        <p class="lead">
+          Vier Geschäftsbereiche, ein Prinzip: Sie wissen jederzeit, wer bei
+          purus für Sie verantwortlich ist. Seit 1987, familiengeführt, mit über
+          200 Mitarbeitenden im Einsatz für mehr als 70 Unternehmen.
+        </p>
+        <div class="hero__ctas">
+          <a class="btn btn--primaer btn--voll-mobil" href="/kontakt/">Bedarf schildern</a>
+          <a class="btn btn--sekundaer btn--voll-mobil" href={`tel:${SITE.telefon.e164}`}>
+            Direkt anrufen: {SITE.telefon.anzeige}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Warum purus: Nähe statt Größe, familiengeführt, Prozesse nach Norm -->
+  <section class="section--dicht flaeche-hof">
+    <div class="container">
+      <h2 class="positionierung__titel">Groß genug für Ihre Anforderungen, klein genug für kurze Wege</h2>
+      <p>
+        Die purus AG ist bewusst kein Konzern. Entscheidungen fallen in
+        Wiesbaden, in einem Unternehmen, das die Familie Güventürk seit der
+        Gründung 1987 führt. Für Sie bedeutet das: Ihr Anliegen landet nicht in
+        einer Zentrale in einer anderen Stadt, sondern bei jemandem, der Ihr
+        Objekt oder Ihren Einsatz persönlich kennt. Gleichzeitig arbeiten wir
+        mit dokumentierten Prozessen — das Qualitäts- und Umweltmanagement ist
+        seit 2007 vom TÜV Süd nach ISO 9001 und ISO 14001 zertifiziert.
+      </p>
+    </div>
+  </section>
+
+  <!-- Typische Situationen: Textraster mit konkreten Absprüngen, keine Boxen -->
+  <section class="section">
+    <div class="container section-rand">
+      <div class="section-rand__rand">
+        <h2 class="leitkante">Womit Unternehmen zu uns kommen</h2>
+      </div>
+      <div class="section-rand__inhalt">
+        <div class="situationen">
+          {situationen.map((situation) => (
+            <div class="situationen__eintrag">
+              <h3>{situation.titel}</h3>
+              <p>{situation.text}</p>
+              <p class="situationen__link">
+                <a href={situation.pfad}>{situation.linkLabel}</a>
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Die vier Bereiche: Leitlinien-Liste, keine Karten -->
+  <section class="section flaeche-hof">
+    <div class="container">
+      <h2 class="bereiche-titel">Was wir für Sie übernehmen</h2>
+      <ul class="leitliste bereiche">
+        {BEREICHE.map((bereich) => (
+          <li class="bereiche__eintrag">
+            <h3 class="bereiche__name">
+              <a href={bereich.pfad}>
+                {bereich.name}<span class="visually-hidden"> im Detail</span>
+              </a>
+            </h3>
+            <p class="bereiche__text">{bereich.teaser}</p>
+            <span class="bereiche__pfeil" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Qualitäts-/ISO-Block: nachprüfbare Grundlagen + Kennzahlen -->
+  <section class="section">
+    <div class="container section-rand">
+      <div class="section-rand__rand">
+        <h2 class="leitkante">Qualität, die Sie prüfen können</h2>
+      </div>
+      <div class="section-rand__inhalt">
+        <p class="qualitaet-intro">
+          „Wir zeigen, wie es richtig geht" ist seit den Gründerjahren der
+          Anspruch des Hauses. Damit das kein Spruch bleibt, arbeiten wir mit
+          Grundlagen, die Sie nachlesen können:
+        </p>
+        <ul class="nachweise">
+          <li>Qualitäts- und Umweltmanagement nach ISO 9001 und ISO 14001, zertifiziert durch den TÜV Süd (seit 2007)</li>
+          <li>Erlaubnis zur Arbeitnehmerüberlassung der Regionaldirektion Hessen der Bundesagentur für Arbeit (seit 2006)</li>
+          <li>Familiengeführt seit 1987 — Zusagen macht jemand, den Sie beim Namen kennen</li>
+        </ul>
+        <Kennzahlen />
+        <p class="qualitaet-link">
+          <a href="/zertifikate/">Zertifikate im Detail ansehen</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Zusammenarbeit: dichtes Hof-Band -->
+  <section class="section--dicht flaeche-hof">
+    <div class="container">
+      <h2 class="zusammenarbeit__titel">So beginnt die Zusammenarbeit</h2>
+      <p>
+        Am Anfang steht ein Gespräch, kein Formularpaket. Sie schildern uns
+        Aufgabe, Objekt oder Einsatz, wir stellen die Fragen, die für eine
+        ehrliche Einschätzung nötig sind — und sagen Ihnen auch, wenn etwas
+        nicht zu uns passt. Danach erhalten Sie ein Angebot mit
+        nachvollziehbaren Konditionen. Nach dem Start bleibt ein fester
+        Ansprechpartner für Sie zuständig, der die Leistung kennt und erreichbar
+        ist: Montag bis Freitag, 08:30 bis 17:30 Uhr, unter
+        <a class="mono" href={`tel:${SITE.telefon.e164}`}>{SITE.telefon.anzeige}</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- Branchen- und Standort-Absprünge -->
+  <section class="section--dicht">
+    <div class="container">
+      <h2 class="branchen__titel">Erfahrung in Ihrer Branche</h2>
+      <p class="branchen__intro">
+        Ob Produktion, Lager und Logistik, Handwerk und Technik, Reinigung und
+        Gebäudeservice oder Büro und Verwaltung — auf den Branchenseiten sehen
+        Sie, in welchen Umfeldern purus aktuell arbeitet und Personal einsetzt.
+      </p>
+      <ul class="linkliste">
+        {branchen.map((branche) => (
+          <li><a href={branche.pfad}>{branche.label}</a></li>
+        ))}
+      </ul>
+      <h3 class="standorte__titel">Vor Ort im Rhein-Main-Gebiet</h3>
+      <p class="standorte__intro">
+        Gesteuert werden alle Einsätze aus der Zentrale in Wiesbaden und vom
+        Standort Kelsterbach, wenige Minuten vom Frankfurter Flughafen.
+      </p>
+      <ul class="linkliste">
+        {standorte.map((standort) => (
+          <li><a href={standort.pfad}>{standort.label}</a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CtaSchluss
+    titel="Sprechen wir über Ihren Bedarf"
+    text="Schreiben Sie an info@purus.de oder fordern Sie einen Rückruf an — wir melden uns innerhalb der Geschäftszeiten bei Ihnen, Montag bis Freitag von 08:30 bis 17:30 Uhr."
+    primaer={{ label: 'Rückruf anfordern', href: '/kontakt/' }}
+    sekundaer={{ label: 'Anfrage per Formular senden', href: '/kontakt/' }}
+  />
+</BaseLayout>
+
+<style>
+  /* Unterseiten-Hero: H1 eine Stufe kleiner als auf der Startseite */
+  .hero--unterseite {
+    padding-block: var(--raum-section-dicht) var(--raum-section);
+  }
+
+  .hero--unterseite h1 {
+    font-size: var(--text-3xl);
+  }
+
+  @media (min-width: 56.25em) {
+    .section-rand__inhalt {
+      grid-column: 3;
+    }
+  }
+
+  .positionierung__titel,
+  .zusammenarbeit__titel {
+    margin-bottom: var(--raum-s);
+  }
+
+  .section--dicht p {
+    color: var(--schiefer);
+  }
+
+  /* Typische Situationen: zweispaltiges Textraster, bewusst keine Boxen */
+  .situationen {
+    display: grid;
+    gap: var(--raum-l) var(--raum-xl);
+  }
+
+  @media (min-width: 37.5em) {
+    .situationen {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .situationen__eintrag h3 {
+    font-size: var(--text-l);
+    margin-bottom: var(--raum-2xs);
+  }
+
+  .situationen__eintrag p {
+    color: var(--schiefer);
+    max-width: 55ch;
+  }
+
+  .situationen__link {
+    margin-top: var(--raum-xs);
+  }
+
+  .situationen__link a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-min);
+    font-weight: 600;
+  }
+
+  /* Bereichs-Liste: Zeilen an der Leitkante (wie Startseite, hier auf Hof) */
+  .bereiche-titel {
+    margin-bottom: var(--raum-l);
+  }
+
+  .bereiche__eintrag a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .bereiche__pfeil {
+    display: none;
+    color: var(--laub);
+  }
+
+  @media (min-width: 56.25em) {
+    .bereiche__pfeil {
+      display: block;
+      justify-self: end;
+    }
+  }
+
+  /* Qualitäts-Block */
+  .qualitaet-intro {
+    color: var(--schiefer);
+    margin-bottom: var(--raum-m);
+  }
+
+  .nachweise {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--raum-s);
+    margin-bottom: var(--raum-xl);
+  }
+
+  .nachweise li {
+    position: relative;
+    padding-left: 1.25rem;
+    max-width: 65ch;
+  }
+
+  /* Marker an einer Linie: kleines Markengrün-Quadrat (Fläche, nie Text) */
+  .nachweise li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--gruen);
+  }
+
+  .qualitaet-link {
+    margin-top: var(--raum-xl);
+  }
+
+  /* Branchen/Standorte: kompakte Linkliste, 44px-Ziele */
+  .branchen__titel {
+    margin-bottom: var(--raum-s);
+  }
+
+  .branchen__intro,
+  .standorte__intro {
+    color: var(--schiefer);
+    margin-bottom: var(--raum-s);
+  }
+
+  .standorte__titel {
+    font-size: var(--text-l);
+    margin-top: var(--raum-l);
+    margin-bottom: var(--raum-xs);
+  }
+
+  .linkliste {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--raum-xs) var(--raum-l);
+  }
+
+  .linkliste a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-min);
+    font-weight: 600;
+  }
+</style>
