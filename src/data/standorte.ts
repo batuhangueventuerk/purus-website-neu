@@ -28,7 +28,10 @@ export interface StandortSeite {
   pfad: string;
   /** true = Einsatzgebiet ohne eigene Adresse (kein LocalBusiness-Schema). */
   isRegion: boolean;
-  /** Title nach Muster "Keyword Stadt" — "| purus AG" hängt buildTitle() an. */
+  /**
+   * Title nach Muster "Suchkeyword Stadt" (z. B. "Zeitarbeit Rhein-Main") —
+   * "| purus AG" hängt buildTitle() an. Die H1 bleibt redaktionell.
+   */
   title: string;
   description: string;
   h1: string;
@@ -65,9 +68,9 @@ export const STANDORT_SEITEN: StandortSeite[] = [
     name: 'Wiesbaden',
     pfad: '/standorte/wiesbaden/',
     isRegion: false,
-    title: 'Standort Wiesbaden',
+    title: 'Zeitarbeit & Personaldienstleister Wiesbaden',
     description:
-      'Die Zentrale der purus AG in Wiesbaden: Hagenauer Straße 1, 65203 Wiesbaden. Seit 1987 in der Stadt — Jobs, Dienstleistungen, Anfahrt und Kontakt.',
+      'Zeitarbeit und Personaldienstleistungen in Wiesbaden: Die purus AG sitzt seit 1987 in der Stadt, seit 2007 in Schierstein. Jobs, Dienstleistungen, Kontakt.',
     h1: 'purus AG in Wiesbaden: die Zentrale',
     fakten: 'Hagenauer Straße 1 · 65203 Wiesbaden · seit 1987',
     einleitung:
@@ -127,9 +130,9 @@ export const STANDORT_SEITEN: StandortSeite[] = [
     name: 'Kelsterbach',
     pfad: '/standorte/kelsterbach/',
     isRegion: false,
-    title: 'Standort Kelsterbach',
+    title: 'Zeitarbeit Kelsterbach am Frankfurter Flughafen',
     description:
-      'purus AG in Kelsterbach: Am Weiher 2, 65451 Kelsterbach — wenige Minuten vom Frankfurter Flughafen. Basis der Airport Services, Jobs am Flughafen, Kontakt.',
+      'Zeitarbeit am Frankfurter Flughafen: purus in Kelsterbach organisiert Personal für Frachtabfertigung, Reinigung und Gastronomie-Zuarbeit. Jobs und Kontakt.',
     h1: 'purus AG in Kelsterbach: nah am Frankfurter Flughafen',
     fakten: 'Am Weiher 2 · 65451 Kelsterbach · seit 2006 am Flughafen',
     einleitung:
@@ -189,9 +192,9 @@ export const STANDORT_SEITEN: StandortSeite[] = [
     name: 'Rhein-Main',
     pfad: '/standorte/rhein-main/',
     isRegion: true,
-    title: 'Einsatzgebiet Rhein-Main',
+    title: 'Zeitarbeit Rhein-Main',
     description:
-      'purus im Rhein-Main-Gebiet: echte Einsatzorte von Taunusstein über Bad Schwalbach, Niedernhausen und Hochheim bis Frankfurt. Jobs und Services in der Region.',
+      'Zeitarbeit im Rhein-Main-Gebiet: purus besetzt Stellen von Taunusstein über Bad Schwalbach und Hochheim bis Frankfurt — gesteuert aus Wiesbaden und Kelsterbach.',
     h1: 'Das Rhein-Main-Gebiet: Einsatzgebiet der purus AG',
     fakten: 'Taunusstein bis Frankfurt · gesteuert aus Wiesbaden & Kelsterbach',
     einleitung:

@@ -57,9 +57,9 @@ const zentrale = STANDORTE.find((s) => s.id === 'wiesbaden') ?? STANDORTE[0];
       <h2>2. Datenschutzbeauftragte</h2>
       <p>
         {SITE.datenschutz.name}<br />
-        Telefon:
+        Telefon:{' '}
         <a href={`tel:${SITE.datenschutz.telefon.e164}`}>{SITE.datenschutz.telefon.anzeige}</a><br />
-        E-Mail:
+        E-Mail:{' '}
         <a href={`mailto:${SITE.datenschutz.email}`}>{SITE.datenschutz.email}</a>
       </p>
       <p>
@@ -135,7 +135,7 @@ const zentrale = STANDORTE.find((s) => s.id === 'wiesbaden') ?? STANDORTE[0];
         <li>Recht auf Widerspruch gegen die Verarbeitung (Art. 21 DSGVO)</li>
       </ul>
       <p>
-        Zur Ausübung Ihrer Rechte genügt eine formlose Nachricht an
+        Zur Ausübung Ihrer Rechte genügt eine formlose Nachricht an{' '}
         <a href={`mailto:${SITE.datenschutz.email}`}>{SITE.datenschutz.email}</a>.
         Ihnen steht zudem ein Beschwerderecht bei einer
         Datenschutz-Aufsichtsbehörde zu; für Hessen ist dies der Hessische

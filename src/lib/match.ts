@@ -49,6 +49,11 @@ export const STANDORT_LABELS: Record<StandortSlug, string> = {
  * Vorsicht bei "Gebäude": "Gebäudetechnik" gehört zu Handwerk & Technik,
  * deshalb matcht Reinigung auf "reinig…"/Hausmeister/Objektleiter, nicht auf
  * das bloße Wort "Gebäude".
+ *
+ * Küche/Spül/Gastro fängt die Gastronomie-Zuarbeit am Flughafen ab
+ * (Küchenhilfe/Spülkraft) — sie gehört bei purus zur Reinigungs- und
+ * Servicewelt. Ohne diesen Fallback bliebe die Stelle die einzige ohne
+ * Branchen-Link (geprüft gegen den Snapshot vom 10.08.2026).
  */
 const BRANCHEN_MUSTER: Record<BrancheSlug, RegExp> = {
   'produktion-industrie':
@@ -56,7 +61,8 @@ const BRANCHEN_MUSTER: Record<BrancheSlug, RegExp> = {
   'lager-logistik': /lager|stapler|logistik|kommissionier|packer|versand|vorfeld/i,
   'handwerk-technik':
     /mechaniker|mechatroniker|elektroniker|elektriker|lackierer|techniker|schlosser|gebäudetechnik/i,
-  'reinigung-gebaeudeservice': /reinigung|reiniger|hausmeister|objektleiter|immobilienbetreuung/i,
+  'reinigung-gebaeudeservice':
+    /reinigung|reiniger|hausmeister|objektleiter|immobilienbetreuung|küche|spül|gastro/i,
   'buero-verwaltung':
     /assistenz|vertrieb|kaufmännisch|sachbearbeit|büro|verwaltung|backoffice|kundenservice/i,
 };

@@ -21,6 +21,7 @@ import {
 } from '../../lib/match';
 import { buildJobPosting } from '../../lib/schema';
 import { SITE } from '../../data/site';
+import { truncateAtWord } from '../../lib/html';
 
 export async function getStaticPaths() {
   const jobs = await getJobs();
@@ -47,22 +48,59 @@ const metaTeile = [
   job.gehalt ? formatGehalt(job.gehalt) : '',
 ].filter(Boolean);
 
-// Standortseiten existieren für Wiesbaden und Kelsterbach; der
-// Rhein-Main-Sammler verlinkt bewusst nicht (keine eigene Seite bestätigt).
+// Jede Stelle bekommt einen Standort-Link: Wiesbaden und Kelsterbach haben
+// eigene Standortseiten, alle übrigen Einsatzorte (Taunusstein, Hochheim,
+// Bad Schwalbach, Niedernhausen, Frankfurt, …) fängt /standorte/rhein-main/
+// auf — die Seite existiert und beschreibt genau diese Orte.
 const standortLink =
   standort === 'wiesbaden'
     ? { href: '/standorte/wiesbaden/', label: 'purus in Wiesbaden kennenlernen' }
     : standort === 'kelsterbach'
       ? { href: '/standorte/kelsterbach/', label: 'purus in Kelsterbach und am Frankfurter Flughafen kennenlernen' }
-      : null;
+      : { href: '/standorte/rhein-main/', label: 'purus im Rhein-Main-Gebiet kennenlernen' };
 
 const seitenTitel = job.ort ? `${job.titel} ${job.ort}` : job.titel;
 const bewerbenHref = job.bewerbungUrl || '/kontakt/';
+
+/**
+ * Meta-Description absichern: zvoove liefert teils zu kurze Descriptions
+ * oder — bei kopierten Anzeigen — den Text eines anderen Einsatzortes
+ * (z. B. Taunusstein-Stelle mit Bad-Schwalbach-Description). Trägt die
+ * gelieferte Description nicht (< 120 Zeichen oder der Einsatzort der
+ * Stelle fehlt darin), wird sie aus den echten Eckdaten der Stelle gebaut:
+ * Titel, Ort, Vertragsart, ggf. freigegebener Verdienst.
+ */
+function sichereDescription(stelle: Job): string {
+  const geliefert = stelle.metaDescription.trim();
+  const ortFehlt =
+    stelle.ort.length > 0 && !geliefert.toLowerCase().includes(stelle.ort.toLowerCase());
+  if (geliefert.length >= 120 && !ortFehlt) return geliefert;
+
+  // Manche Orte kommen schon mit Präposition ("in Wiesbaden und Raum Mainz").
+  const ortsteil =
+    stelle.ort.length === 0
+      ? 'im Rhein-Main-Gebiet'
+      : stelle.ort.toLowerCase().startsWith('in ')
+        ? stelle.ort
+        : `in ${stelle.ort}`;
+
+  const eckdaten = [...stelle.employmentTags];
+  const gehaltText = stelle.gehalt ? formatGehalt(stelle.gehalt) : '';
+  if (gehaltText) eckdaten.push(gehaltText);
+  const eckdatenSatz = eckdaten.length > 0 ? ` ${eckdaten.join(', ')}.` : '';
+
+  return truncateAtWord(
+    `${stelle.titel} ${ortsteil} bei der purus AG.${eckdatenSatz} Bewirb dich mit deinem Lebenslauf — deine Bewerbung landet bei Menschen, die sie lesen.`,
+    160,
+  );
+}
+
+const description = sichereDescription(job);
 ---
 
 <BaseLayout
   title={seitenTitel}
-  description={job.metaDescription}
+  description={description}
   canonicalPath={`/bewerber/${job.slug}/`}
   jsonLd={[buildJobPosting(job)]}
 >
@@ -86,9 +124,8 @@ const bewerbenHref = job.bewerbungUrl || '/kontakt/';
           </a>
         </div>
         <p class="stellenkopf__hinweis">
-          Fragen vorab? Ruf die Zentrale an:
-          <a class="mono" href={`tel:${SITE.telefon.e164}`}>{SITE.telefon.anzeige}</a>,
-          Mo.–Fr. 08:30–17:30 Uhr.
+          {/* Leerzeichen vor dem Link explizit auf derselben Zeile halten, sonst klebt die Nummer am Doppelpunkt. */}
+          Fragen vorab? Ruf die Zentrale an: <a class="mono" href={`tel:${SITE.telefon.e164}`}>{SITE.telefon.anzeige}</a>, Mo.–Fr. 08:30–17:30 Uhr.
         </p>
       </div>
     </div>
@@ -99,25 +136,21 @@ const bewerbenHref = job.bewerbungUrl || '/kontakt/';
     <div class="container">
       <div class="stellentext" set:html={job.beschreibungHtml} />
 
-      {(branche || standortLink) && (
-        <nav class="weiter" aria-label="Passende Seiten">
-          <h2 class="weiter__titel">Passt zu dieser Stelle</h2>
-          <ul class="weiter__liste">
-            {branche && (
-              <li>
-                <a href={`/branchen/${branche}/`}>
-                  Alle Jobs in {BRANCHEN_LABELS[branche]} ansehen
-                </a>
-              </li>
-            )}
-            {standortLink && (
-              <li>
-                <a href={standortLink.href}>{standortLink.label}</a>
-              </li>
-            )}
-          </ul>
-        </nav>
-      )}
+      <nav class="weiter" aria-label="Passende Seiten">
+        <h2 class="weiter__titel">Passt zu dieser Stelle</h2>
+        <ul class="weiter__liste">
+          {branche && (
+            <li>
+              <a href={`/branchen/${branche}/`}>
+                Alle Jobs in {BRANCHEN_LABELS[branche]} ansehen
+              </a>
+            </li>
+          )}
+          <li>
+            <a href={standortLink.href}>{standortLink.label}</a>
+          </li>
+        </ul>
+      </nav>
     </div>
   </section>
 

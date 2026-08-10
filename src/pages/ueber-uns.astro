@@ -110,8 +110,12 @@ const werte = [
         <ol class="leitliste chronik">
           {chronik.map((station) => (
             <li>
+              {/* {' '} zwischen den Spans: sorgt im Textfluss (Screenreader,
+                  Suchmaschinen, Copy-Paste) für "1987 Ein Mann …" statt
+                  "1987Ein Mann …". Reine Whitespace-Textknoten erzeugen im
+                  Grid kein eigenes Item — die optische Trennung bleibt CSS. */}
               <h3>
-                <span class="chronik__jahr">{station.jahr}</span>
+                <span class="chronik__jahr">{station.jahr}</span>{' '}
                 <span class="chronik__titel">{station.titel}</span>
               </h3>
               <p class="chronik__text">{station.text}</p>

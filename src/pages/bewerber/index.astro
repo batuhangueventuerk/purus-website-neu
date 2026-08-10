@@ -5,6 +5,7 @@
  * Ansprache: durchgehend Du (Bewerberbereich duzt).
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import CtaSchluss from '../../components/CtaSchluss.astro';
 import JobFilter from '../../components/jobs/JobFilter.astro';
 import JobList from '../../components/jobs/JobList.astro';
@@ -20,6 +21,15 @@ const anzahl = jobs.length;
   description="Jobs in Wiesbaden, am Frankfurter Flughafen und im Rhein-Main-Gebiet: Produktion, Lager, Handwerk, Reinigung, Büro. Bewirb dich unkompliziert bei purus."
   canonicalPath="/bewerber/"
 >
+  <!-- Breadcrumbs liefern zugleich das BreadcrumbList-Schema (wie auf allen
+       anderen Unterseiten). -->
+  <Breadcrumbs
+    items={[
+      { name: 'Startseite', path: '/' },
+      { name: 'Jobs', path: '/bewerber/' },
+    ]}
+  />
+
   <!-- Hero: weiß, Leitkante — Mono-Zeile mit echten Fakten -->
   <section class="hero">
     <div class="container">
@@ -50,8 +60,7 @@ const anzahl = jobs.length;
       <h2>Alle offenen Stellen</h2>
       <p class="stellen-intro">
         Jede Stelle hier ist echt und aktuell aus unserer Jobbörse. Nichts
-        Passendes dabei? Ruf an unter
-        <a class="mono" href={`tel:${SITE.telefon.e164}`}>{SITE.telefon.anzeige}</a> —
+        Passendes dabei? Ruf an unter <a class="mono" href={`tel:${SITE.telefon.e164}`}>{SITE.telefon.anzeige}</a> —
         wir wissen oft schon vor der Veröffentlichung, was als Nächstes
         gebraucht wird.
       </p>
@@ -79,8 +88,8 @@ const anzahl = jobs.length;
         <p>
           purus ist ein Familienunternehmen aus Wiesbaden, keine Konzernzentrale
           mit Ticketsystem. Wenn du anrufst, sprichst du mit jemandem, der deine
-          Bewerbung kennt — Montag bis Freitag von 08:30 bis 17:30 Uhr unter
-          <a class="mono" href={`tel:${SITE.telefon.e164}`}>{SITE.telefon.anzeige}</a>.
+          Bewerbung kennt — Montag bis Freitag von 08:30 bis 17:30 Uhr
+          unter <a class="mono" href={`tel:${SITE.telefon.e164}`}>{SITE.telefon.anzeige}</a>.
         </p>
 
         <h3>Einstieg auch ohne Ausbildung</h3>

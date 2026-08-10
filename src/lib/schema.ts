@@ -10,6 +10,9 @@ import { absUrl, canonical } from './seo';
 
 export const ORG_ID = `${SITE.domain}/#organization`;
 
+/** Eine Logo-Quelle für Organization und JobPosting — nicht doppelt pflegen. */
+const LOGO_PFAD = '/brand/logos/purus-green.svg';
+
 function postalAddress(standort: Standort) {
   return {
     '@type': 'PostalAddress',
@@ -39,11 +42,16 @@ export function buildOrganization(): object {
     name: SITE.name,
     legalName: SITE.name,
     url: `${SITE.domain}/`,
-    logo: absUrl('/brand/logos/purus-green.svg'),
+    logo: absUrl(LOGO_PFAD),
     slogan: SITE.claim,
     foundingDate: SITE.gruendungsjahr,
     founder: { '@type': 'Person', name: SITE.gruender },
     address: postalAddress(zentrale),
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: zentrale.geo.lat,
+      longitude: zentrale.geo.lng,
+    },
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'customer service',
@@ -54,7 +62,9 @@ export function buildOrganization(): object {
     },
     vatID: SITE.register.ustId,
   };
-  // sameAs nur ausgeben, wenn verifizierte Profil-URLs vorliegen (siehe site.ts).
+  // TODO: sameAs nur ausgeben, wenn verifizierte Profil-URLs vorliegen —
+  // SOCIALS in site.ts ist bewusst leer, bis die URLs geprüft sind. Hier
+  // NICHTS mit ungeprüften Profil-Links füllen.
   if (SOCIALS.length > 0) {
     org.sameAs = SOCIALS.map((s) => s.url);
   }
@@ -125,6 +135,22 @@ const EMPLOYMENT_TYPE_MAP: Record<string, string> = {
 /** Stellenanzeigen laufen 30 Tage ab Build — danach erzwingt der nächste Build ein frisches Datum. */
 const JOBPOSTING_GUELTIG_TAGE = 30;
 
+/**
+ * PLZ des Einsatzortes aus dem LinkSlug. zvoove baut die Slugs als
+ * "titel-plz-ort"; die PLZ darin ist verbatim das Listenfeld `EinsatzortPlz`
+ * der API, das der Job-Kontrakt in zvoove.ts (und damit der Snapshot) derzeit
+ * nicht durchreicht. Genommen wird die LETZTE alleinstehende fünfstellige
+ * Zahl, damit Zahlen im Titel ("Verdienst bis zu 1805") nicht greifen.
+ * TODO: Sobald zvoove.ts `EinsatzortPlz` als eigenes Job-Feld mappt, dieses
+ * Slug-Parsing durch das Feld ersetzen.
+ */
+function plzAusSlug(slug: string): string | null {
+  const treffer = slug.match(/(?:^|-)\d{5}(?=-|$)/g);
+  if (!treffer || treffer.length === 0) return null;
+  const plz = treffer[treffer.length - 1].match(/\d{5}/);
+  return plz ? plz[0] : null;
+}
+
 /** JobPosting — für jede Stellen-Detailseite (/bewerber/[slug]/). */
 export function buildJobPosting(job: Job): object {
   const validThrough = new Date(Date.now() + JOBPOSTING_GUELTIG_TAGE * 24 * 60 * 60 * 1000)
@@ -136,6 +162,8 @@ export function buildJobPosting(job: Job): object {
     addressCountry: 'DE',
   };
   if (job.ort.length > 0) address.addressLocality = job.ort;
+  const plz = plzAusSlug(job.slug);
+  if (plz) address.postalCode = plz;
 
   const posting: Record<string, unknown> = {
     '@context': 'https://schema.org',
@@ -144,7 +172,17 @@ export function buildJobPosting(job: Job): object {
     description: job.beschreibungHtml,
     datePosted: job.datePosted,
     validThrough,
-    hiringOrganization: { '@id': ORG_ID },
+    // Inline statt bloßer @id-Referenz: Google liest hiringOrganization aus
+    // dem JobPosting-Block selbst — Name, Logo und sameAs müssen hier stehen,
+    // damit sie in den Job-Ergebnissen ankommen. Das @id verknüpft zusätzlich
+    // mit der Organisation aus dem BaseLayout.
+    hiringOrganization: {
+      '@type': 'Organization',
+      '@id': ORG_ID,
+      name: SITE.name,
+      sameAs: `${SITE.domain}/`,
+      logo: absUrl(LOGO_PFAD),
+    },
     jobLocation: { '@type': 'Place', address },
     directApply: false,
     url: canonical(`/bewerber/${job.slug}/`),

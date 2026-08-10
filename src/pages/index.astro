@@ -7,6 +7,22 @@ import { buildWebSite } from '../lib/schema';
 
 const wiesbaden = STANDORTE.find((s) => s.id === 'wiesbaden')!;
 const kelsterbach = STANDORTE.find((s) => s.id === 'kelsterbach')!;
+
+/**
+ * Vertiefung je Geschäftsbereich für die Startseite — Copy verbindlich in
+ * content/content-library.md (Seite: /, "Vier Geschäftsbereiche") gepflegt.
+ * Kondensiert aus den Bereichsseiten, bewusst nicht wortgleich.
+ */
+const bereichVertiefung: Record<string, string> = {
+  'personal-services':
+    'Das reicht von der kurzfristigen Verstärkung in Produktion und Lager bis zur dauerhaften Besetzung kaufmännischer Stellen — als Überlassung, mit Übernahmeoption oder als Vermittlung zur Direkteinstellung. Die Erlaubnis zur Arbeitnehmerüberlassung hält purus seit 2006, erteilt von der Regionaldirektion Hessen der Bundesagentur für Arbeit.',
+  'facility-services':
+    'Mit diesem Bereich hat 1987 alles angefangen, und er setzt bis heute den Qualitätsmaßstab des Hauses: klare Leistungsverzeichnisse, regelmäßige, dokumentierte Objektkontrollen und ein fester Objektleiter statt wechselnder Zuständigkeiten. purus bildet außerdem selbst im Gebäudereiniger-Handwerk aus.',
+  'airport-services':
+    'Am Flughafen geben Frachtfenster, Schichtpläne und Sicherheitsanforderungen den Takt vor — wer hier Personal stellt, muss den Standort kennen. purus arbeitet seit 2006 in diesem Umfeld und steuert die Einsätze aus Kelsterbach, wenige Minuten vom Vorfeld entfernt. Das hält die Wege kurz, auch wenn eine Lücke im Dienstplan schnell geschlossen werden muss.',
+  'call-center-services':
+    'Ob ausgelagerte Telefonie funktioniert, entscheidet sich selten an der Technik und fast immer am Ton. Deshalb übernehmen die Teams erst dann Gespräche, wenn sie Produkte, Abläufe und Kommunikationsstandards des Auftraggebers kennen — für einzelne Spitzen, ganze Zeitfenster oder das Backoffice. Den Bereich gibt es seit 2009.',
+};
 ---
 
 <BaseLayout
@@ -89,6 +105,7 @@ const kelsterbach = STANDORTE.find((s) => s.id === 'kelsterbach')!;
                 </a>
               </h3>
               <p class="bereiche__text">{bereich.kurz}</p>
+              <p class="bereiche__text">{bereichVertiefung[bereich.slug]}</p>
               <span class="bereiche__pfeil" aria-hidden="true">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M5 12h14" />
@@ -99,6 +116,36 @@ const kelsterbach = STANDORTE.find((s) => s.id === 'kelsterbach')!;
           ))}
         </ul>
       </div>
+    </div>
+  </section>
+
+  <!-- Herkunft: dichte weiße Section, erzählend (E-E-A-T) -->
+  <section class="section--dicht herkunft">
+    <div class="container">
+      <h2>Seit 1987 in Wiesbaden</h2>
+      <p>
+        Die purus AG ist kein Zusammenschluss und keine Ausgründung, sondern
+        gewachsen: 1987 gründete Haci Güventürk — damals 21 Jahre alt und
+        Student — in Wiesbaden einen Ein-Mann-Reinigungsbetrieb. 1992 wurde
+        daraus die purus Gebäudereinigung GmbH, seine Brüder Ahmet und Ilhami
+        stiegen ein, und schon ein Jahr später arbeiteten über 100
+        Mitarbeitende für das Unternehmen. 2006 kamen die Personal Services
+        und die Airport Services am Frankfurter Flughafen dazu, 2009 die Call
+        Center Services, 2010 wurde aus der GmbH die purus AG. Die Führung ist
+        dabei in der Familie geblieben: Haci Güventürk ist bis heute
+        Vorstandsvorsitzender.
+      </p>
+      <p>
+        Zur Geschichte gehört auch die Arbeitsweise. Seit 2007 lässt purus
+        sein Qualitäts- und Umweltmanagement vom TÜV Süd nach ISO 9001 und
+        ISO 14001 zertifizieren. Praktisch bedeutet das: Abläufe, Kontrollen
+        und Zuständigkeiten sind schriftlich festgelegt und werden regelmäßig
+        von externer Stelle geprüft — Qualität hängt hier nicht an einzelnen
+        Personen, sondern an einem System, das Bestand hat.
+      </p>
+      <p class="herkunft__link">
+        <a href="/ueber-uns/">Die ganze Geschichte lesen</a>
+      </p>
     </div>
   </section>
 
@@ -135,7 +182,7 @@ const kelsterbach = STANDORTE.find((s) => s.id === 'kelsterbach')!;
       </p>
       <ul class="leitliste standorte">
         <li>
-          <h3 class="standort__ort">{wiesbaden.name}</h3>
+          <h3 class="standort__ort"><a href={wiesbaden.pfad}>{wiesbaden.name}</a></h3>
           <address class="standort__adresse">
             {wiesbaden.strasse}, {wiesbaden.plz} {wiesbaden.ort}
           </address>
@@ -146,7 +193,7 @@ const kelsterbach = STANDORTE.find((s) => s.id === 'kelsterbach')!;
           </div>
         </li>
         <li>
-          <h3 class="standort__ort">{kelsterbach.name}</h3>
+          <h3 class="standort__ort"><a href={kelsterbach.pfad}>{kelsterbach.name}</a></h3>
           <address class="standort__adresse">
             {kelsterbach.strasse}, {kelsterbach.plz} {kelsterbach.ort} — {kelsterbach.hinweis}
           </address>
@@ -154,6 +201,19 @@ const kelsterbach = STANDORTE.find((s) => s.id === 'kelsterbach')!;
             <span class="mono">Erreichbar über die Zentrale:</span>
             <a href={`tel:${SITE.telefon.e164}`}>{SITE.telefon.anzeige}</a>
           </div>
+        </li>
+        <li>
+          <h3 class="standort__ort"><a href="/standorte/rhein-main/">Einsatzgebiet Rhein-Main</a></h3>
+          <p class="standort__region">
+            Gearbeitet wird weit über die beiden Adressen hinaus. Die offenen
+            Stellen in der Jobbörse zeigen, wo purus tatsächlich im Einsatz
+            ist: in Taunusstein, Bad Schwalbach und Niedernhausen im
+            Untertaunus, in Eppstein und Hochheim am Main, in Budenheim bei
+            Mainz, in Frankfurt am Main und am Frankfurter Flughafen —
+            einzelne Einsätze reichen bis Limburg. Eigene Niederlassungen
+            unterhält purus dort bewusst nicht: zwei Standorte, kurze Wege,
+            eine Nummer.
+          </p>
         </li>
       </ul>
       <p class="standorte-link">
@@ -170,7 +230,7 @@ const kelsterbach = STANDORTE.find((s) => s.id === 'kelsterbach')!;
         <div>
           <h3>Für Bewerber</h3>
           <p>
-            Sieh dir die offenen Stellen an oder ruf einfach an:
+            Sieh dir die offenen Stellen an oder ruf einfach an:{' '}
             <a class="mono" href={`tel:${SITE.telefon.e164}`}>{SITE.telefon.anzeige}</a>,
             Montag bis Freitag von 08:30 bis 17:30 Uhr. Wenn keine passende
             Stelle dabei ist, kannst du dich auch initiativ melden.
@@ -180,8 +240,8 @@ const kelsterbach = STANDORTE.find((s) => s.id === 'kelsterbach')!;
         <div>
           <h3>Für Unternehmen</h3>
           <p>
-            Schildern Sie uns Ihren Bedarf — telefonisch unter
-            <a class="mono" href={`tel:${SITE.telefon.e164}`}>{SITE.telefon.anzeige}</a>
+            Schildern Sie uns Ihren Bedarf — telefonisch unter{' '}
+            <a class="mono" href={`tel:${SITE.telefon.e164}`}>{SITE.telefon.anzeige}</a>{' '}
             oder über das Kontaktformular. Sie erhalten eine klare Einschätzung
             statt einer Standardantwort.
           </p>
@@ -239,6 +299,24 @@ const kelsterbach = STANDORTE.find((s) => s.id === 'kelsterbach')!;
     }
   }
 
+  /* Herkunft: erzählende Absätze, Lesemaß begrenzen */
+  .herkunft h2 {
+    margin-bottom: var(--raum-s);
+  }
+
+  .herkunft p {
+    color: var(--schiefer);
+    max-width: 70ch;
+  }
+
+  .herkunft p + p {
+    margin-top: var(--raum-m);
+  }
+
+  .herkunft__link {
+    margin-top: var(--raum-m);
+  }
+
   /* Vertrauen */
   .vertrauen-text {
     margin-bottom: var(--raum-xl);
@@ -251,6 +329,12 @@ const kelsterbach = STANDORTE.find((s) => s.id === 'kelsterbach')!;
   /* Standorte */
   .standorte-intro {
     margin-bottom: var(--raum-l);
+  }
+
+  .standort__region {
+    color: var(--schiefer);
+    margin-top: var(--raum-xs);
+    max-width: 65ch;
   }
 
   .standorte-link {

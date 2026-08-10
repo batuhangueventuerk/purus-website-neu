@@ -161,6 +161,14 @@ ol[class] {
   padding: 0;
 }
 
+/* Das hidden-Attribut gewinnt IMMER — auch gegen display-Regeln von
+   Komponenten (z. B. .feld__fehlermeldung { display: flex }). Wer etwas
+   einblendet, entfernt das Attribut per JS (Header-Toggle, Jobfilter,
+   Formular-Fehlermeldungen) — nie per CSS übersteuern. */
+[hidden] {
+  display: none !important;
+}
+
 /* --------------------------------------------------------------------------
    3. Typografie-Basis
    -------------------------------------------------------------------------- */
@@ -176,6 +184,10 @@ h4 {
   letter-spacing: -0.01em;
   text-wrap: balance;
   color: var(--tinte);
+  /* Lange Komposita („Gebäudereinigung") dürfen auf schmalen Viewports
+     trennen statt horizontal zu scrollen (html lang="de" ist gesetzt). */
+  hyphens: auto;
+  overflow-wrap: break-word;
 }
 
 h1 { font-size: var(--text-3xl); }
@@ -217,6 +229,13 @@ a:hover {
   font-weight: 400;
   letter-spacing: 0;
   font-variant-numeric: tabular-nums;
+}
+
+/* E-Mail-Adressen und ausgeschriebene URLs haben keine Umbruchstellen —
+   notfalls überall umbrechen lassen, nie die Seite horizontal scrollen. */
+a[href^="mailto:"],
+a[href^="http"] {
+  overflow-wrap: anywhere;
 }
 
 /* Eyebrow (sparsam!): Archivo verbreitert, Versalien. Nicht über jeder
@@ -665,6 +684,8 @@ a:hover {
   font-weight: 660;
   font-size: var(--text-xl);
   line-height: 1.15;
+  hyphens: auto;
+  overflow-wrap: break-word;
 }
 
 .bereiche__eintrag {
@@ -808,6 +829,8 @@ li.bereiche__eintrag:focus-within::before {
   font-weight: 620;
   font-size: var(--text-l);
   line-height: 1.2;
+  hyphens: auto;
+  overflow-wrap: break-word;
 }
 
 .job-karte__titel a {
@@ -983,6 +1006,12 @@ li.bereiche__eintrag:focus-within::before {
   color: var(--fehler);
   font-size: var(--text-s);
   font-weight: 600;
+}
+
+/* Beim Erstaufruf sind die Meldungen per hidden-Attribut versteckt —
+   display:flex oben darf das nicht übersteuern (s. auch [hidden] im Reset). */
+.feld__fehlermeldung[hidden] {
+  display: none;
 }
 
 /* --------------------------------------------------------------------------

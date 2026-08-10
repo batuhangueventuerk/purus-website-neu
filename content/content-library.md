@@ -81,6 +81,13 @@ Arbeitnehmerüberlassung und Personalvermittlung für gewerblich-technische,
 kaufmännische sowie Hilfs- und Anlerntätigkeiten. Wir klären erst das
 Anforderungsprofil, dann beginnt die Suche.
 
+**Vertiefung (Startseite):**
+Das reicht von der kurzfristigen Verstärkung in Produktion und Lager bis zur
+dauerhaften Besetzung kaufmännischer Stellen — als Überlassung, mit
+Übernahmeoption oder als Vermittlung zur Direkteinstellung. Die Erlaubnis zur
+Arbeitnehmerüberlassung hält purus seit 2006, erteilt von der
+Regionaldirektion Hessen der Bundesagentur für Arbeit.
+
 **CTA:** Zu den Personal Services → /unternehmen/personal-services/
 
 **H3:** Facility Services
@@ -89,12 +96,25 @@ Unterhalts-, Industrie-, Glas- und Grundreinigung, dazu Grünflächenpflege,
 Winterdienst, Baureinigung und Hausmeisterservice. Dokumentiert nach ISO 9001
 und ISO 14001.
 
+**Vertiefung (Startseite):**
+Mit diesem Bereich hat 1987 alles angefangen, und er setzt bis heute den
+Qualitätsmaßstab des Hauses: klare Leistungsverzeichnisse, regelmäßige,
+dokumentierte Objektkontrollen und ein fester Objektleiter statt wechselnder
+Zuständigkeiten. purus bildet außerdem selbst im Gebäudereiniger-Handwerk aus.
+
 **CTA:** Zu den Facility Services → /unternehmen/facility-services/
 
 **H3:** Airport Services
 
 Seit 2006 am Frankfurter Flughafen: Personal für Frachtabfertigung und
 Bodenverkehrsdienste, auch wenn es kurzfristig sein muss.
+
+**Vertiefung (Startseite):**
+Am Flughafen geben Frachtfenster, Schichtpläne und Sicherheitsanforderungen
+den Takt vor — wer hier Personal stellt, muss den Standort kennen. purus
+arbeitet seit 2006 in diesem Umfeld und steuert die Einsätze aus Kelsterbach,
+wenige Minuten vom Vorfeld entfernt. Das hält die Wege kurz, auch wenn eine
+Lücke im Dienstplan schnell geschlossen werden muss.
 
 **CTA:** Zu den Airport Services → /unternehmen/airport-services/
 
@@ -103,7 +123,38 @@ Bodenverkehrsdienste, auch wenn es kurzfristig sein muss.
 Inbound, Outbound, Beschwerdemanagement und Backoffice — mit Mitarbeitenden,
 die auf Ihre Prozesse eingearbeitet werden, bevor sie das erste Gespräch führen.
 
+**Vertiefung (Startseite):**
+Ob ausgelagerte Telefonie funktioniert, entscheidet sich selten an der
+Technik und fast immer am Ton. Deshalb übernehmen die Teams erst dann
+Gespräche, wenn sie Produkte, Abläufe und Kommunikationsstandards des
+Auftraggebers kennen — für einzelne Spitzen, ganze Zeitfenster oder das
+Backoffice. Den Bereich gibt es seit 2009.
+
 **CTA:** Zu den Call Center Services → /unternehmen/call-center-services/
+
+### Seit 1987 in Wiesbaden
+
+**H2:** Seit 1987 in Wiesbaden
+
+**Fließtext (neutral, keine direkte Anrede):**
+Die purus AG ist kein Zusammenschluss und keine Ausgründung, sondern
+gewachsen: 1987 gründete Haci Güventürk — damals 21 Jahre alt und Student —
+in Wiesbaden einen Ein-Mann-Reinigungsbetrieb. 1992 wurde daraus die purus
+Gebäudereinigung GmbH, seine Brüder Ahmet und Ilhami stiegen ein, und schon
+ein Jahr später arbeiteten über 100 Mitarbeitende für das Unternehmen. 2006
+kamen die Personal Services und die Airport Services am Frankfurter Flughafen
+dazu, 2009 die Call Center Services, 2010 wurde aus der GmbH die purus AG.
+Die Führung ist dabei in der Familie geblieben: Haci Güventürk ist bis heute
+Vorstandsvorsitzender.
+
+Zur Geschichte gehört auch die Arbeitsweise. Seit 2007 lässt purus sein
+Qualitäts- und Umweltmanagement vom TÜV Süd nach ISO 9001 und ISO 14001
+zertifizieren. Praktisch bedeutet das: Abläufe, Kontrollen und
+Zuständigkeiten sind schriftlich festgelegt und werden regelmäßig von
+externer Stelle geprüft — Qualität hängt hier nicht an einzelnen Personen,
+sondern an einem System, das Bestand hat.
+
+**CTA:** Die ganze Geschichte lesen → /ueber-uns/
 
 ### Vertrauen und Zertifikate
 
@@ -136,6 +187,18 @@ Die Zentrale liegt in der Hagenauer Straße 1 in Wiesbaden, der zweite Standort
 Am Weiher 2 in Kelsterbach, wenige Minuten vom Frankfurter Flughafen. Von dort
 aus betreut purus Einsätze und Objekte in der ganzen Region — von Taunusstein
 über Hochheim bis Frankfurt.
+
+Die Standort-Namen im Block verlinken auf /standorte/wiesbaden/ und
+/standorte/kelsterbach/. Dritter Eintrag an der Leitlinie:
+
+**H3:** Einsatzgebiet Rhein-Main (verlinkt auf /standorte/rhein-main/)
+
+Gearbeitet wird weit über die beiden Adressen hinaus. Die offenen Stellen in
+der Jobbörse zeigen, wo purus tatsächlich im Einsatz ist: in Taunusstein,
+Bad Schwalbach und Niedernhausen im Untertaunus, in Eppstein und Hochheim am
+Main, in Budenheim bei Mainz, in Frankfurt am Main und am Frankfurter
+Flughafen — einzelne Einsätze reichen bis Limburg. Eigene Niederlassungen
+unterhält purus dort bewusst nicht: zwei Standorte, kurze Wege, eine Nummer.
 
 **CTA:** Standorte und Anfahrt ansehen → /standorte/
 
@@ -265,6 +328,30 @@ schicken.
 
 **CTA primär:** Alle offenen Stellen ansehen → [Link zur Jobbörse]
 **CTA sekundär:** Fragen zur Bewerbung stellen → /kontakt/
+
+### Stellen-Detailseiten /bewerber/[slug]/ (generiert aus zvoove)
+
+Der Anzeigentext kommt aus zvoove; die folgenden Bausteine sind der
+redaktionelle Rahmen jeder Stellenseite:
+
+- **Title-Muster:** [Stellentitel] [Einsatzort] | purus AG
+- **Meta-Description:** aus zvoove, abgesichert — ist die gelieferte
+  Description kürzer als 120 Zeichen oder fehlt der Einsatzort der Stelle
+  darin (Duplikat-Anzeigen tragen teils den Text eines anderen Ortes), wird
+  sie nach diesem Muster aus den echten Eckdaten gebaut (max. 160 Zeichen):
+  "[Stellentitel] in [Einsatzort] bei der purus AG. [Vertragsart(en), ggf.
+  freigegebener Verdienst]. Bewirb dich mit deinem Lebenslauf — deine
+  Bewerbung landet bei Menschen, die sie lesen."
+- **Hinweiszeile im Stellenkopf:** Fragen vorab? Ruf die Zentrale an:
+  0611 98635-0, Mo.–Fr. 08:30–17:30 Uhr.
+- **Block "Passt zu dieser Stelle":** Link auf die Branchenseite
+  ("Alle Jobs in [Branche] ansehen") plus genau ein Standort-Link:
+  - Einsatzort Wiesbaden → purus in Wiesbaden kennenlernen → /standorte/wiesbaden/
+  - Flughafenumfeld → purus in Kelsterbach und am Frankfurter Flughafen kennenlernen → /standorte/kelsterbach/
+  - alle übrigen Einsatzorte (Taunusstein, Bad Schwalbach, Hochheim, Niedernhausen, Frankfurt, Limburg, Eppstein, Budenheim, …) → purus im Rhein-Main-Gebiet kennenlernen → /standorte/rhein-main/
+- **Abschluss-CTA:** H2 "Klingt nach deinem Job?" — Für den Anfang reicht dein
+  Lebenslauf — Zeugnisse kannst du nachreichen. Deine Bewerbung landet bei
+  Menschen, die sie auch lesen. CTA: Jetzt auf diese Stelle bewerben.
 
 ---
 
@@ -1363,8 +1450,8 @@ tatsächlich arbeitet.
 
 ## Seite: /standorte/wiesbaden/
 
-- **Title:** Standort Wiesbaden | purus AG
-- **Meta-Description:** Die Zentrale der purus AG in Wiesbaden: Hagenauer Straße 1, 65203 Wiesbaden. Seit 1987 in der Stadt — Jobs, Dienstleistungen, Anfahrt und Kontakt.
+- **Title:** Zeitarbeit & Personaldienstleister Wiesbaden | purus AG
+- **Meta-Description:** Zeitarbeit und Personaldienstleistungen in Wiesbaden: Die purus AG sitzt seit 1987 in der Stadt, seit 2007 in Schierstein. Jobs, Dienstleistungen, Kontakt.
 - **Canonical:** https://www.purus.de/standorte/wiesbaden/
 - **H1:** purus AG in Wiesbaden: die Zentrale
 - **Ansprache:** gemischt, Blöcke getrennt
@@ -1464,8 +1551,8 @@ die ganze Geschichte auf der Über-uns-Seite.
 
 ## Seite: /standorte/kelsterbach/
 
-- **Title:** Standort Kelsterbach | purus AG
-- **Meta-Description:** purus AG in Kelsterbach: Am Weiher 2, 65451 Kelsterbach — wenige Minuten vom Frankfurter Flughafen. Basis der Airport Services, Jobs am Flughafen, Kontakt.
+- **Title:** Zeitarbeit Kelsterbach am Frankfurter Flughafen | purus AG
+- **Meta-Description:** Zeitarbeit am Frankfurter Flughafen: purus in Kelsterbach organisiert Personal für Frachtabfertigung, Reinigung und Gastronomie-Zuarbeit. Jobs und Kontakt.
 - **Canonical:** https://www.purus.de/standorte/kelsterbach/
 - **H1:** purus AG in Kelsterbach: nah am Frankfurter Flughafen
 - **Ansprache:** gemischt, Blöcke getrennt
@@ -1555,8 +1642,8 @@ landet das Anliegen dann automatisch am richtigen Standort.
 
 ## Seite: /standorte/rhein-main/
 
-- **Title:** Einsatzgebiet Rhein-Main | purus AG
-- **Meta-Description:** purus im Rhein-Main-Gebiet: echte Einsatzorte von Taunusstein über Bad Schwalbach, Niedernhausen und Hochheim bis Frankfurt. Jobs und Services in der Region.
+- **Title:** Zeitarbeit Rhein-Main | purus AG
+- **Meta-Description:** Zeitarbeit im Rhein-Main-Gebiet: purus besetzt Stellen von Taunusstein über Bad Schwalbach und Hochheim bis Frankfurt — gesteuert aus Wiesbaden und Kelsterbach.
 - **Canonical:** https://www.purus.de/standorte/rhein-main/
 - **H1:** Das Rhein-Main-Gebiet: Einsatzgebiet der purus AG
 - **Ansprache:** gemischt, Blöcke getrennt
@@ -2376,6 +2463,7 @@ Verbindliche Formulierungen — Buttons benennen konkret, was passiert.
 - Auf diese Stelle bewerben
 - Fragen zur Bewerbung stellen
 - Direkt anrufen: 0611 98635-0
+- purus in Wiesbaden kennenlernen / purus in Kelsterbach und am Frankfurter Flughafen kennenlernen / purus im Rhein-Main-Gebiet kennenlernen (Stellen-Detailseite → Standortseite)
 
 **Unternehmen (Sie):**
 - Personal oder Services anfragen

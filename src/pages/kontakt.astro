@@ -150,7 +150,7 @@ const contactPage = {
         >
           <p>
             <strong>Nachricht gesendet.</strong> Wir melden uns innerhalb der
-            Geschäftszeiten (Mo.–Fr. 08:30–17:30 Uhr). Wenn es eilt:
+            Geschäftszeiten (Mo.–Fr. 08:30–17:30 Uhr). Wenn es eilt:{' '}
             <a href={`tel:${SITE.telefon.e164}`}>0611 98635-0</a>.
           </p>
         </div>
@@ -162,7 +162,7 @@ const contactPage = {
         >
           <p>
             Die Nachricht konnte nicht gesendet werden. Bitte später erneut
-            versuchen oder direkt an
+            versuchen oder direkt an{' '}
             <a href={`mailto:${SITE.email}`}>info@purus.de</a> schreiben.
           </p>
         </div>
@@ -281,7 +281,7 @@ const contactPage = {
             <div class="feld__checkbox-zeile">
               <input type="checkbox" id="k-datenschutz" name="privacy" required />
               <label for="k-datenschutz">
-                Ich habe die <a href="/datenschutz/">Datenschutzerklärung</a>
+                Ich habe die <a href="/datenschutz/">Datenschutzerklärung</a>{' '}
                 gelesen und bin damit einverstanden, dass meine Angaben zur
                 Bearbeitung meiner Anfrage verarbeitet werden. (Pflicht)
               </label>
@@ -299,14 +299,14 @@ const contactPage = {
 
         <!-- Sichtbarer Fallback ohne Formular -->
         <p class="formular__fallback">
-          Lieber ohne Formular? Direkt an
+          Lieber ohne Formular? Direkt an{' '}
           <a href={`mailto:${SITE.email}`}>{SITE.email}</a> schreiben oder
-          anrufen: <a href={`tel:${SITE.telefon.e164}`} class="mono">{SITE.telefon.anzeige}</a>
+          anrufen: <a href={`tel:${SITE.telefon.e164}`} class="mono">{SITE.telefon.anzeige}</a>{' '}
           ({SITE.oeffnungszeiten.anzeige}).
         </p>
         <p class="formular__datenschutz">
           Deine bzw. Ihre Angaben werden ausschließlich zur Bearbeitung der
-          Anfrage verwendet. Details stehen in der
+          Anfrage verwendet. Details stehen in der{' '}
           <a href="/datenschutz/">Datenschutzerklärung</a>.
         </p>
       </div>

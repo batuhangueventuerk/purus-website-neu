@@ -1,5 +1,5 @@
 {
- "erstelltAm": "2026-08-10T11:39:41.330Z",
+ "erstelltAm": "2026-08-10T12:36:49.622Z",
  "firstSeen": {
   "0f6ee2c2-8355-4be5-98f8-05348f5bf68e": "2026-08-10",
   "e36ca4cf-2e63-4ef6-8aad-543506d8e5f2": "2026-08-10",
@@ -550,6 +550,47 @@
   },
   {
    "liste": {
+    "StelleUuid": "b26e3f72-9be5-4957-9b54-1b5f84b4a33a",
+    "LinkSlug": "produktionsmitarbeiter-m-w-d-verdienst-bis-zu-1805-stunde-mit-moeglicher-kundenuebernahme-55257-budenheim",
+    "Bezeichnung": "Produktionsmitarbeiter (m/w/d) Verdienst bis zu 18,05 €/Stunde mit möglicher Kundenübernahme",
+    "BezeichnungAusschreibung": "Produktionsmitarbeiter (m/w/d) Verdienst bis zu 18,05 €/Stunde mit möglicher Kundenübernahme",
+    "EinsatzortOrt": "Budenheim",
+    "Vertragsarten": [
+     {
+      "Bezeichnung": "Schicht / Nacht / Wochenende"
+     },
+     {
+      "Bezeichnung": "Vollzeit"
+     }
+    ]
+   },
+   "detail": {
+    "StelleBewerbungUrl": "https://purus.europersonal.com/karriere/purus-ag/bewerbung/584193ab-4356-4a1e-b027-ae35bd9c59b4",
+    "Stellenziel": "<p style=\"margin-bottom:11px;\" id=\"isPasted\"><strong>Produktionsmitarbeiter (m/w/d) Verdienst bis zu 18,05 &euro;/Stunde mit m&ouml;glicher Kunden&uuml;bernahme</strong><strong><span style=\"font-size: 18px;\"> </span></strong><br><br><strong><span style=\"font-size: 14px;\"><span style=\"line-height: 107%; font-family: Arial, Helvetica, sans-serif;\">purus ist f&uuml;r Sie da!</span></span></strong><span style=\"font-family: Arial, Helvetica, sans-serif; font-size: 14px;\"><br></span><span style=\"font-size: 14px;\"><span style=\"line-height: 107%; font-family: Arial, Helvetica, sans-serif;\">Sie leisten gute Arbeit. Das honorieren wir gerne mit einem sicheren Arbeitsplatz, einem festen Gehalt und einem Job, den Sie gut finden.</span></span></p>",
+    "Aufgaben": "<ul type=\"disc\" id=\"isPasted\"><li>Bedienen der Produktionsanlagen</li><li>Umr&uuml;sten der Anlagen</li><li>Durchf&uuml;hren von kleinen Reparaturt&auml;tigkeiten und Wartungsarbeiten</li><li>Durchf&uuml;hren von Dokumentationen&nbsp;</li></ul>",
+    "FachlicheAnforderungen": "<ul type=\"disc\" id=\"isPasted\"><li>Abgeschlossene Berufsausbildung als Produktionsfachkraft oder vergleichbare technische Ausbildung (z. B. als Industriemechaniker, Schlosser) w&uuml;nschenswert</li><li>Berufserfahrung von Vorteil&nbsp;</li><li>Bereitschaft zur vollkontinuierlichen Wechselschicht (Fr&uuml;h-, Sp&auml;t-, Nachtschicht und Wochenendarbeit)</li><li>Gute Deutschkenntnisse w&uuml;nschenswert</li><li>PKW erforderlich bzgl. der &ouml;rtlichen Erreichbarkeit des Kunden&nbsp;</li><li style=\"font-weight: bold;\"><strong>Verdienst: ab Einsatzbeginn: 17,51 &euro;/Stunde; nach dem dritten Monat: 18,05 &euro;/Stunde</strong></li><li style=\"font-weight: bold;\"><strong>Schichtzulagen f&uuml;r Mehr-, Nacht-, Sonntags- und Feiertagsarbeit</strong></li><li style=\"font-weight: bold;\"><strong>Kunden&uuml;bernahme evtl. m&ouml;glich&nbsp;</strong></li></ul><p><br></p><p>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;</p><p>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;</p><p><br></p>",
+    "PersoenlicheAnforderungen": null,
+    "Arbeitgeberleistung": null,
+    "Perspektiven": null,
+    "Arbeitgebervorstellung": null,
+    "Unternehmensbedeutung": null,
+    "IncludeStellenziel": true,
+    "IncludeAufgaben": true,
+    "IncludeFachlicheAnforderungen": true,
+    "IncludePersoenlicheAnforderungen": false,
+    "IncludeArbeitgeberleistung": false,
+    "IncludePerspektiven": false,
+    "IncludeArbeitgebervorstellung": false,
+    "IncludeUnternehmensbedeutung": false,
+    "IncludeGehaltsspektrum": true,
+    "Gehalt": 17.51,
+    "GehaltBis": 18.05,
+    "GehaltZeitraum": "HOUR",
+    "MetaDescription": "In Budenheim."
+   }
+  },
+  {
+   "liste": {
     "StelleUuid": "aba35c54-509a-481e-9bf4-3c211e17562f",
     "LinkSlug": "helfer-m-w-d-mit-oder-ohne-berufserfahrung-in-der-gebaeudetechnik-60549-frankfurt-am-main",
     "Bezeichnung": "Helfer (m/w/d) mit oder ohne Berufserfahrung in der Gebäudetechnik !",
@@ -587,6 +628,44 @@
     "GehaltBis": null,
     "GehaltZeitraum": null,
     "MetaDescription": "Wartung, Reparatur, Instandhaltung in Frankfurt am Main."
+   }
+  },
+  {
+   "liste": {
+    "StelleUuid": "c3d20c13-8994-40bf-97a8-f5791681a127",
+    "LinkSlug": "baecker-konditor-metzger-m-w-d-fuer-die-industrielle-herstellung-von-produkten-65239-hochheim-am-main",
+    "Bezeichnung": "Bäcker/Konditor/Metzger (m/w/d) für die industrielle Herstellung von Produkten mit freien Wochenenden und Schichtzulagen mit Option auf Kundenübernahme",
+    "BezeichnungAusschreibung": "Bäcker/Konditor/Metzger (m/w/d) für die industrielle Herstellung von Produkten ",
+    "EinsatzortOrt": "Hochheim am Main",
+    "Vertragsarten": [
+     {
+      "Bezeichnung": "Vollzeit"
+     }
+    ]
+   },
+   "detail": {
+    "StelleBewerbungUrl": "https://purus.europersonal.com/karriere/purus-ag/bewerbung/4b20fe2b-eb42-4225-b6f2-c14ddb063db6",
+    "Stellenziel": "<p><strong>B&auml;cker/Konditor/Metzger (m/w/d) f&uuml;r die industrielle Herstellung von Produkten mit freien Wochenenden und Schichtzulagen mit Option auf Kunden&uuml;bernahme</strong></p><p><strong><strong id=\"isPasted\">16,50 Euro + Schichtzulage &ndash; Wochenende frei</strong></strong></p>",
+    "Aufgaben": "<ul type=\"disc\" id=\"isPasted\"><li>Bedienung, &Uuml;berwachung und Kontrolle von Produktionsanlagen</li><li>Wartung der Maschinen und Durchf&uuml;hrung von kleinen Reparaturma&szlig;nahmen</li><li>Wiegen, Beschriften und Verpacken der Waren</li><li>Qualit&auml;tskontrolle und Dokumentation</li></ul>",
+    "FachlicheAnforderungen": null,
+    "PersoenlicheAnforderungen": null,
+    "Arbeitgeberleistung": null,
+    "Perspektiven": "<ul type=\"disc\" id=\"isPasted\"><li>Abgeschlossene Ausbildung als B&auml;cker/Konditor/Metzger oder eine vergleichbare Qualifikation</li><li>Erste Erfahrungen in der Maschinenbedienung erforderlich&nbsp;</li><li><strong>Deutschkenntnisse: B 1</strong></li><li>K&ouml;rperliche Belastbarkeit&nbsp;</li><li>Schichtarbeit im 3-Schichtsystem&nbsp;</li><li><strong>Arbeitszeiten von Montag bis Freitag:&nbsp;</strong></li></ul><p>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Fr&uuml;hschicht: 06:00 &ndash; 14:00 Uhr&nbsp;</p><p>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Sp&auml;tschicht: 14:00 &ndash; 22:00 Uhr&nbsp;</p><p>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Nachtschicht: 22:00 &ndash; 06:00 Uhr</p><p><strong>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Wochenende: Frei</strong></p><p>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Stundenlohn 16,50 Euro + Schichtzulagen</p>",
+    "Arbeitgebervorstellung": null,
+    "Unternehmensbedeutung": null,
+    "IncludeStellenziel": true,
+    "IncludeAufgaben": true,
+    "IncludeFachlicheAnforderungen": false,
+    "IncludePersoenlicheAnforderungen": false,
+    "IncludeArbeitgeberleistung": false,
+    "IncludePerspektiven": true,
+    "IncludeArbeitgebervorstellung": false,
+    "IncludeUnternehmensbedeutung": false,
+    "IncludeGehaltsspektrum": true,
+    "Gehalt": 16.5,
+    "GehaltBis": null,
+    "GehaltZeitraum": "HOUR",
+    "MetaDescription": "In Hochheim am Main."
    }
   },
   {
@@ -707,6 +786,47 @@
     "GehaltBis": null,
     "GehaltZeitraum": null,
     "MetaDescription": "Nachtschicht, Frühschicht, Spätschicht, Schichtbereitschaft, Zuverlässigkeitsüberprüfung (Intern), Vorfeldführerschein in Frankfurt Flughafen."
+   }
+  },
+  {
+   "liste": {
+    "StelleUuid": "7323314e-dd00-4c7a-a735-a627ecb91f61",
+    "LinkSlug": "produktionsmitarbeiter-als-maschinenbediener-m-w-d-60388-frankfurt-am-main",
+    "Bezeichnung": "Produktionsmitarbeiter als Maschinenbediener (m/w/d)",
+    "BezeichnungAusschreibung": "Produktionsmitarbeiter als Maschinenbediener (m/w/d)",
+    "EinsatzortOrt": "Frankfurt am Main",
+    "Vertragsarten": [
+     {
+      "Bezeichnung": "Schicht"
+     },
+     {
+      "Bezeichnung": "Vollzeit"
+     }
+    ]
+   },
+   "detail": {
+    "StelleBewerbungUrl": "https://purus.europersonal.com/karriere/purus-ag/bewerbung/668f082b-81a5-46d4-9a6a-f812d41cf87e",
+    "Stellenziel": "<p style=\"margin-bottom:11px;\"><strong>Produktionsmitarbeiter als Maschinenbediener (m/w/d)</strong></p><p style=\"margin-bottom:11px;\"><strong><span style=\"font-size:11pt;\"><span style=\"line-height:107%;\"><span style=\"font-family:Calibri,sans-serif;\">purus ist f&uuml;r Sie da!</span></span></span></strong></p><p style=\"margin-bottom:11px;\"><span style=\"font-size:11pt;\"><span style=\"line-height:107%;\"><span style=\"font-family:Calibri,sans-serif;\">Sie leisten gute Arbeit. Das honorieren wir gerne mit einem sicheren Arbeitsplatz, einem festen Gehalt und einem Job, den Sie gut finden.</span></span></span></p>",
+    "Aufgaben": "<ul><li>Herstellung und Abf&uuml;llung nach Rezeptvorgaben</li><li>Bestellung von Rohstoffen</li><li>Einwiegen von Rohstoffen nach Rezeptvorgabe&nbsp;</li><li>Bedienung von Anlagen</li><li>F&uuml;hren von Produktionsprotokollen</li><li>Vorbereiten und Pr&uuml;fen von Proben zur Qualit&auml;tssicherung</li><li>Ab- und Umf&uuml;llen von Vor- und Fertigprodukten&nbsp;</li><li>Einhalten von Sauberkeit und Ordnung (5 S und Kanban)</li></ul>",
+    "FachlicheAnforderungen": null,
+    "PersoenlicheAnforderungen": null,
+    "Arbeitgeberleistung": null,
+    "Perspektiven": "<ul id=\"isPasted\"><li>abgeschlossene Ausbildung als Maschinen- und Anlagenf&uuml;hrer oder vergleichbare Ausbildung w&uuml;nschenswert&nbsp;</li><li>Berufserfahrung von Vorteil&nbsp;</li><li>gute Deutschkenntnisse in Wort und Schrift&nbsp;</li><li style=\"font-weight: bold;\"><strong>Bereitschaft zur Wechselschichtarbeit:</strong><p><strong>Fr&uuml;hschicht: &nbsp; &nbsp; &nbsp; 06:00 Uhr &ndash; 14:15 Uhr</strong></p><p><strong>Sp&auml;tschicht: &nbsp; &nbsp; &nbsp; 14:00 Uhr &ndash; 22:15 Uhr</strong></p></li></ul><p><strong>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Nachtschicht<strong id=\"isPasted\">:&nbsp; &nbsp; &nbsp; &nbsp; 22:00 Uhr &ndash; 06:15 Uhr</strong></strong></p>",
+    "Arbeitgebervorstellung": null,
+    "Unternehmensbedeutung": null,
+    "IncludeStellenziel": true,
+    "IncludeAufgaben": true,
+    "IncludeFachlicheAnforderungen": false,
+    "IncludePersoenlicheAnforderungen": false,
+    "IncludeArbeitgeberleistung": false,
+    "IncludePerspektiven": true,
+    "IncludeArbeitgebervorstellung": false,
+    "IncludeUnternehmensbedeutung": false,
+    "IncludeGehaltsspektrum": true,
+    "Gehalt": 22.75,
+    "GehaltBis": null,
+    "GehaltZeitraum": "HOUR",
+    "MetaDescription": "Job: EDV-Sachbearbeiter/EDV-Sachbearbeiterin (Mischen, Abfüllen, Chemische Untersuchungs- und Messverfahren) in Frankfurt am Main."
    }
   },
   {
@@ -1064,47 +1184,6 @@
   },
   {
    "liste": {
-    "StelleUuid": "b26e3f72-9be5-4957-9b54-1b5f84b4a33a",
-    "LinkSlug": "produktionsmitarbeiter-m-w-d-verdienst-bis-zu-1805-stunde-mit-moeglicher-kundenuebernahme-55257-budenheim",
-    "Bezeichnung": "Produktionsmitarbeiter (m/w/d) Verdienst bis zu 18,05 €/Stunde mit möglicher Kundenübernahme",
-    "BezeichnungAusschreibung": "Produktionsmitarbeiter (m/w/d) Verdienst bis zu 18,05 €/Stunde mit möglicher Kundenübernahme",
-    "EinsatzortOrt": "Budenheim",
-    "Vertragsarten": [
-     {
-      "Bezeichnung": "Schicht / Nacht / Wochenende"
-     },
-     {
-      "Bezeichnung": "Vollzeit"
-     }
-    ]
-   },
-   "detail": {
-    "StelleBewerbungUrl": "https://purus.europersonal.com/karriere/purus-ag/bewerbung/584193ab-4356-4a1e-b027-ae35bd9c59b4",
-    "Stellenziel": "<p style=\"margin-bottom:11px;\" id=\"isPasted\"><strong>Produktionsmitarbeiter (m/w/d) Verdienst bis zu 18,05 &euro;/Stunde mit m&ouml;glicher Kunden&uuml;bernahme</strong><strong><span style=\"font-size: 18px;\"> </span></strong><br><br><strong><span style=\"font-size: 14px;\"><span style=\"line-height: 107%; font-family: Arial, Helvetica, sans-serif;\">purus ist f&uuml;r Sie da!</span></span></strong><span style=\"font-family: Arial, Helvetica, sans-serif; font-size: 14px;\"><br></span><span style=\"font-size: 14px;\"><span style=\"line-height: 107%; font-family: Arial, Helvetica, sans-serif;\">Sie leisten gute Arbeit. Das honorieren wir gerne mit einem sicheren Arbeitsplatz, einem festen Gehalt und einem Job, den Sie gut finden.</span></span></p>",
-    "Aufgaben": "<ul type=\"disc\" id=\"isPasted\"><li>Bedienen der Produktionsanlagen</li><li>Umr&uuml;sten der Anlagen</li><li>Durchf&uuml;hren von kleinen Reparaturt&auml;tigkeiten und Wartungsarbeiten</li><li>Durchf&uuml;hren von Dokumentationen&nbsp;</li></ul>",
-    "FachlicheAnforderungen": "<ul type=\"disc\" id=\"isPasted\"><li>Abgeschlossene Berufsausbildung als Produktionsfachkraft oder vergleichbare technische Ausbildung (z. B. als Industriemechaniker, Schlosser) w&uuml;nschenswert</li><li>Berufserfahrung von Vorteil&nbsp;</li><li>Bereitschaft zur vollkontinuierlichen Wechselschicht (Fr&uuml;h-, Sp&auml;t-, Nachtschicht und Wochenendarbeit)</li><li>Gute Deutschkenntnisse w&uuml;nschenswert</li><li>PKW erforderlich bzgl. der &ouml;rtlichen Erreichbarkeit des Kunden&nbsp;</li><li style=\"font-weight: bold;\"><strong>Verdienst: ab Einsatzbeginn: 17,51 &euro;/Stunde; nach dem dritten Monat: 18,05 &euro;/Stunde</strong></li><li style=\"font-weight: bold;\"><strong>Schichtzulagen f&uuml;r Mehr-, Nacht-, Sonntags- und Feiertagsarbeit</strong></li><li style=\"font-weight: bold;\"><strong>Kunden&uuml;bernahme evtl. m&ouml;glich&nbsp;</strong></li></ul><p><br></p><p>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;</p><p>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;</p><p><br></p>",
-    "PersoenlicheAnforderungen": null,
-    "Arbeitgeberleistung": null,
-    "Perspektiven": null,
-    "Arbeitgebervorstellung": null,
-    "Unternehmensbedeutung": null,
-    "IncludeStellenziel": true,
-    "IncludeAufgaben": true,
-    "IncludeFachlicheAnforderungen": true,
-    "IncludePersoenlicheAnforderungen": false,
-    "IncludeArbeitgeberleistung": false,
-    "IncludePerspektiven": false,
-    "IncludeArbeitgebervorstellung": false,
-    "IncludeUnternehmensbedeutung": false,
-    "IncludeGehaltsspektrum": true,
-    "Gehalt": 17.51,
-    "GehaltBis": 18.05,
-    "GehaltZeitraum": "HOUR",
-    "MetaDescription": "In Budenheim."
-   }
-  },
-  {
-   "liste": {
     "StelleUuid": "6ca405af-0192-499a-80fc-e031eb5d0e02",
     "LinkSlug": "staplerfahrer-mit-staplerschein-und-fuehrerschein-m-w-d-65307-bad-schwalbach",
     "Bezeichnung": "Staplerfahrer mit Staplerschein und Führerschein (m/w/d)",
@@ -1258,85 +1337,6 @@
     "GehaltBis": null,
     "GehaltZeitraum": "HOUR",
     "MetaDescription": "In Eppstein."
-   }
-  },
-  {
-   "liste": {
-    "StelleUuid": "c3d20c13-8994-40bf-97a8-f5791681a127",
-    "LinkSlug": "baecker-konditor-metzger-m-w-d-fuer-die-industrielle-herstellung-von-produkten-65239-hochheim-am-main",
-    "Bezeichnung": "Bäcker/Konditor/Metzger (m/w/d) für die industrielle Herstellung von Produkten mit freien Wochenenden und Schichtzulagen mit Option auf Kundenübernahme",
-    "BezeichnungAusschreibung": "Bäcker/Konditor/Metzger (m/w/d) für die industrielle Herstellung von Produkten ",
-    "EinsatzortOrt": "Hochheim am Main",
-    "Vertragsarten": [
-     {
-      "Bezeichnung": "Vollzeit"
-     }
-    ]
-   },
-   "detail": {
-    "StelleBewerbungUrl": "https://purus.europersonal.com/karriere/purus-ag/bewerbung/4b20fe2b-eb42-4225-b6f2-c14ddb063db6",
-    "Stellenziel": "<p><strong>B&auml;cker/Konditor/Metzger (m/w/d) f&uuml;r die industrielle Herstellung von Produkten mit freien Wochenenden und Schichtzulagen mit Option auf Kunden&uuml;bernahme</strong></p><p><strong><strong id=\"isPasted\">16,50 Euro + Schichtzulage &ndash; Wochenende frei</strong></strong></p>",
-    "Aufgaben": "<ul type=\"disc\" id=\"isPasted\"><li>Bedienung, &Uuml;berwachung und Kontrolle von Produktionsanlagen</li><li>Wartung der Maschinen und Durchf&uuml;hrung von kleinen Reparaturma&szlig;nahmen</li><li>Wiegen, Beschriften und Verpacken der Waren</li><li>Qualit&auml;tskontrolle und Dokumentation</li></ul>",
-    "FachlicheAnforderungen": null,
-    "PersoenlicheAnforderungen": null,
-    "Arbeitgeberleistung": null,
-    "Perspektiven": "<ul type=\"disc\" id=\"isPasted\"><li>Abgeschlossene Ausbildung als B&auml;cker/Konditor/Metzger oder eine vergleichbare Qualifikation</li><li>Erste Erfahrungen in der Maschinenbedienung erforderlich&nbsp;</li><li><strong>Deutschkenntnisse: B 1</strong></li><li>K&ouml;rperliche Belastbarkeit&nbsp;</li><li>Schichtarbeit im 3-Schichtsystem&nbsp;</li><li><strong>Arbeitszeiten von Montag bis Freitag:&nbsp;</strong></li></ul><p>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Fr&uuml;hschicht: 06:00 &ndash; 14:00 Uhr&nbsp;</p><p>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Sp&auml;tschicht: 14:00 &ndash; 22:00 Uhr&nbsp;</p><p>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Nachtschicht: 22:00 &ndash; 06:00 Uhr</p><p><strong>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Wochenende: Frei</strong></p><p>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Stundenlohn 16,50 Euro + Schichtzulagen</p>",
-    "Arbeitgebervorstellung": null,
-    "Unternehmensbedeutung": null,
-    "IncludeStellenziel": true,
-    "IncludeAufgaben": true,
-    "IncludeFachlicheAnforderungen": false,
-    "IncludePersoenlicheAnforderungen": false,
-    "IncludeArbeitgeberleistung": false,
-    "IncludePerspektiven": true,
-    "IncludeArbeitgebervorstellung": false,
-    "IncludeUnternehmensbedeutung": false,
-    "IncludeGehaltsspektrum": true,
-    "Gehalt": 16.5,
-    "GehaltBis": null,
-    "GehaltZeitraum": "HOUR",
-    "MetaDescription": "In Hochheim am Main."
-   }
-  },
-  {
-   "liste": {
-    "StelleUuid": "7323314e-dd00-4c7a-a735-a627ecb91f61",
-    "LinkSlug": "produktionsmitarbeiter-als-maschinenbediener-m-w-d-60388-frankfurt-am-main",
-    "Bezeichnung": "Produktionsmitarbeiter als Maschinenbediener (m/w/d)",
-    "BezeichnungAusschreibung": "Produktionsmitarbeiter als Maschinenbediener (m/w/d)",
-    "EinsatzortOrt": "Frankfurt am Main",
-    "Vertragsarten": [
-     {
-      "Bezeichnung": "Schicht"
-     },
-     {
-      "Bezeichnung": "Vollzeit"
-     }
-    ]
-   },
-   "detail": {
-    "StelleBewerbungUrl": "https://purus.europersonal.com/karriere/purus-ag/bewerbung/668f082b-81a5-46d4-9a6a-f812d41cf87e",
-    "Stellenziel": "<p style=\"margin-bottom:11px;\"><strong>Produktionsmitarbeiter als Maschinenbediener (m/w/d)</strong></p><p style=\"margin-bottom:11px;\"><strong><span style=\"font-size:11pt;\"><span style=\"line-height:107%;\"><span style=\"font-family:Calibri,sans-serif;\">purus ist f&uuml;r Sie da!</span></span></span></strong></p><p style=\"margin-bottom:11px;\"><span style=\"font-size:11pt;\"><span style=\"line-height:107%;\"><span style=\"font-family:Calibri,sans-serif;\">Sie leisten gute Arbeit. Das honorieren wir gerne mit einem sicheren Arbeitsplatz, einem festen Gehalt und einem Job, den Sie gut finden.</span></span></span></p>",
-    "Aufgaben": "<ul><li>Herstellung und Abf&uuml;llung nach Rezeptvorgaben</li><li>Bestellung von Rohstoffen</li><li>Einwiegen von Rohstoffen nach Rezeptvorgabe&nbsp;</li><li>Bedienung von Anlagen</li><li>F&uuml;hren von Produktionsprotokollen</li><li>Vorbereiten und Pr&uuml;fen von Proben zur Qualit&auml;tssicherung</li><li>Ab- und Umf&uuml;llen von Vor- und Fertigprodukten&nbsp;</li><li>Einhalten von Sauberkeit und Ordnung (5 S und Kanban)</li></ul>",
-    "FachlicheAnforderungen": null,
-    "PersoenlicheAnforderungen": null,
-    "Arbeitgeberleistung": null,
-    "Perspektiven": "<ul id=\"isPasted\"><li>abgeschlossene Ausbildung als Maschinen- und Anlagenf&uuml;hrer oder vergleichbare Ausbildung w&uuml;nschenswert&nbsp;</li><li>Berufserfahrung von Vorteil&nbsp;</li><li>gute Deutschkenntnisse in Wort und Schrift&nbsp;</li><li style=\"font-weight: bold;\"><strong>Bereitschaft zur Wechselschichtarbeit:</strong><p><strong>Fr&uuml;hschicht: &nbsp; &nbsp; &nbsp; 06:00 Uhr &ndash; 14:15 Uhr</strong></p><p><strong>Sp&auml;tschicht: &nbsp; &nbsp; &nbsp; 14:00 Uhr &ndash; 22:15 Uhr</strong></p></li></ul><p><strong>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Nachtschicht<strong id=\"isPasted\">:&nbsp; &nbsp; &nbsp; &nbsp; 22:00 Uhr &ndash; 06:15 Uhr</strong></strong></p>",
-    "Arbeitgebervorstellung": null,
-    "Unternehmensbedeutung": null,
-    "IncludeStellenziel": true,
-    "IncludeAufgaben": true,
-    "IncludeFachlicheAnforderungen": false,
-    "IncludePersoenlicheAnforderungen": false,
-    "IncludeArbeitgeberleistung": false,
-    "IncludePerspektiven": true,
-    "IncludeArbeitgebervorstellung": false,
-    "IncludeUnternehmensbedeutung": false,
-    "IncludeGehaltsspektrum": true,
-    "Gehalt": 22.75,
-    "GehaltBis": null,
-    "GehaltZeitraum": "HOUR",
-    "MetaDescription": "Job: EDV-Sachbearbeiter/EDV-Sachbearbeiterin (Mischen, Abfüllen, Chemische Untersuchungs- und Messverfahren) in Frankfurt am Main."
    }
   },
   {
